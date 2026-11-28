@@ -72,10 +72,25 @@ export function CarneIcon() {
 export function PolloIcon() {
   return (
     <Dibujo>
-      <path d="M26 12c4-4 11-3 13 2 2 6-3 11-9 11-3 0-5-1-7-3" />
-      <path d="m23 22-8 8" />
-      <path d="M15 30c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5Z" />
-      <path d="M31 15h.01" />
+      <path d="M30 7c7 0 12 5 12 12s-5 12-12 12c-4 0-7-2-9-5-2-3-2-7 0-10 2-4 5-9 9-9Z" />
+      <path d="M21 26 13 34" />
+      <circle cx="11" cy="37" r="4" />
+      <circle cx="18" cy="34" r="4" />
+      <path d="M33 14h.01" />
+    </Dibujo>
+  );
+}
+
+export function MilanesaIcon() {
+  return (
+    <Dibujo>
+      <path d="M11 25c-2-6 2-13 9-15 5-2 9 1 13 3 5 3 8 8 6 14-2 6-8 9-14 9-7 0-12-4-14-11Z" />
+      <circle cx="17" cy="18" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="24" cy="15" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="30" cy="20" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="20" cy="25" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="27" cy="28" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="30" r="1.4" fill="currentColor" stroke="none" />
     </Dibujo>
   );
 }
