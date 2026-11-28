@@ -2,7 +2,6 @@ import {
   faBacon,
   faBeer,
   faBowlFood,
-  faBreadSlice,
   faBurger,
   faCakeCandles,
   faCloudMeatball,
@@ -21,13 +20,14 @@ import {
   faWineGlass,
 } from "@fortawesome/free-solid-svg-icons";
 import { Utensils } from "lucide-react";
+import EmpanadaIcon from "./EmpanadaIcon";
 
 // Iconos de Font Awesome Free (solid) y Lucide por categoría de la carta.
 const VISUALES = [
   { nombre: "Pastas", icono: faBowlFood, color: "#c98a1e", fondo: "#fdf4e2" },
   { nombre: "Salsas", icono: faJarWheat, color: "#b85c38", fondo: "#fbece5" },
   { nombre: "De Mar", icono: faFish, color: "#2a8fa8", fondo: "#e6f5f8" },
-  { nombre: "Empanadas", icono: faBreadSlice, color: "#d99a2b", fondo: "#fdf2df" },
+  { nombre: "Empanadas", icono: EmpanadaIcon, color: "#d99a2b", fondo: "#fdf2df" },
   { nombre: "Celiacos", icono: faWheatAwnCircleExclamation, color: "#6f9e4a", fondo: "#edf6e7" },
   { nombre: "Pizzas", icono: faPizzaSlice, color: "#c6544f", fondo: "#fdeceb" },
   { nombre: "Ensaladas", icono: faLeaf, color: "#6c9e3f", fondo: "#eef6e7" },
