@@ -23,11 +23,37 @@
   border-right: 0;
 }
 
+.menu-category-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: -24px -24px 18px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--menu-linea);
+  background: var(--cat-fondo, #f6f0e8);
+}
+
+.menu-category-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--cat-color, #8b6f47);
+}
+
+.menu-category-icono svg {
+  width: 32px;
+  height: 32px;
+}
+
 .menu-category h3 {
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--color-cantina-espresso);
+  color: var(--cat-color, var(--color-cantina-espresso));
 }
 
 .menu-category-note {

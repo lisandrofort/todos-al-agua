@@ -3,6 +3,7 @@ import { apiMenu } from "../api/client";
 import { formatPrice } from "../utils/formatPrice";
 import menuData from "../data/menu.json";
 import SectionHeading from "../ui/SectionHeading";
+import { categoriaVisual } from "../ui/menuCategorias";
 import "./MenuList.css";
 
 function ItemPrice({ item }) {
@@ -38,13 +39,28 @@ export default function MenuList() {
         />
 
         <div className="menu-grid">
-          {menu.map((category) => (
-            <article className="menu-category" key={category.categoria}>
-              <h3>{category.categoria}</h3>
+          {menu.map((category) => {
+            const visual = categoriaVisual(category.categoria);
+            const Icono = visual.Icono;
 
-              {category.nota_guarnicion && (
-                <p className="menu-category-note">{category.nota_guarnicion}</p>
-              )}
+            return (
+            <article
+              className="menu-category"
+              key={category.categoria}
+              style={{ "--cat-color": visual.color, "--cat-fondo": visual.fondo }}
+            >
+              <div className="menu-category-cabecera">
+                <span className="menu-category-icono">
+                  <Icono />
+                </span>
+                <div>
+                  <h3>{category.categoria}</h3>
+
+                  {category.nota_guarnicion && (
+                    <p className="menu-category-note">{category.nota_guarnicion}</p>
+                  )}
+                </div>
+              </div>
 
               <ul className="menu-items">
                 {category.items.map((item) => (
@@ -64,7 +80,8 @@ export default function MenuList() {
                 ))}
               </ul>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
