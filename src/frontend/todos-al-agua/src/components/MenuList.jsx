@@ -42,6 +42,7 @@ export default function MenuList() {
         <div className="menu-grid">
           {menu.map((category) => {
             const visual = categoriaVisual(category.categoria);
+            const IconoLucide = visual.icono?.prefix ? null : visual.icono;
             return (
             <article
               className="menu-category"
@@ -50,7 +51,11 @@ export default function MenuList() {
             >
               <div className="menu-category-cabecera">
                 <span className="menu-category-icono" data-icono={visual.nombre}>
-                  <FontAwesomeIcon icon={visual.icono} />
+                  {IconoLucide ? (
+                    <IconoLucide />
+                  ) : (
+                    <FontAwesomeIcon icon={visual.icono} />
+                  )}
                 </span>
                 <div>
                   <h3>{category.categoria}</h3>
