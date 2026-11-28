@@ -4,6 +4,7 @@ import { formatPrice } from "../utils/formatPrice";
 import menuData from "../data/menu.json";
 import SectionHeading from "../ui/SectionHeading";
 import { categoriaVisual } from "../ui/menuCategorias";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import "./MenuList.css";
 
 function ItemPrice({ item }) {
@@ -41,8 +42,6 @@ export default function MenuList() {
         <div className="menu-grid">
           {menu.map((category) => {
             const visual = categoriaVisual(category.categoria);
-            const Icono = visual.Icono;
-
             return (
             <article
               className="menu-category"
@@ -51,7 +50,7 @@ export default function MenuList() {
             >
               <div className="menu-category-cabecera">
                 <span className="menu-category-icono" data-icono={visual.nombre}>
-                  <Icono />
+                  <FontAwesomeIcon icon={visual.icono} />
                 </span>
                 <div>
                   <h3>{category.categoria}</h3>
