@@ -50,7 +50,7 @@ export default function MenuList() {
               style={{ "--cat-color": visual.color, "--cat-fondo": visual.fondo }}
             >
               <div className="menu-category-cabecera">
-                <span className="menu-category-icono">
+                <span className="menu-category-icono" data-icono={visual.nombre}>
                   <Icono />
                 </span>
                 <div>
