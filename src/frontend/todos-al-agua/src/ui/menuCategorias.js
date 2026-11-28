@@ -17,10 +17,22 @@ import {
   faMugHot,
   faPizzaSlice,
   faPlateWheat,
-  faUtensils,
   faWheatAwnCircleExclamation,
   faWineGlass,
 } from "@fortawesome/free-solid-svg-icons";
+
+// Equivalente local de "plate-utensils" (icono Pro): plato + cubiertos.
+const faPlateUtensils = {
+  prefix: "fas",
+  iconName: "plate-utensils",
+  icon: [
+    48,
+    48,
+    [],
+    "f000",
+    "M24 8a16 16 0 1 0 0 32 16 16 0 0 0 0-32Zm0 6a10 10 0 1 1 0 20 10 10 0 0 1 0-20ZM8 6v10M12 6v10M16 6v10M8 16c0 4 8 4 8 0v26M38 6c2 5 1 11-4 15V6h4ZM34 21v21",
+  ],
+};
 
 // Iconos de Font Awesome Free (solid) por categoría de la carta.
 const VISUALES = [
@@ -31,7 +43,7 @@ const VISUALES = [
   { nombre: "Celiacos", icono: faWheatAwnCircleExclamation, color: "#6f9e4a", fondo: "#edf6e7" },
   { nombre: "Pizzas", icono: faPizzaSlice, color: "#c6544f", fondo: "#fdeceb" },
   { nombre: "Ensaladas", icono: faLeaf, color: "#6c9e3f", fondo: "#eef6e7" },
-  { nombre: "Nuestros Platos", icono: faUtensils, color: "#8b6f47", fondo: "#f6f0e8" },
+  { nombre: "Nuestros Platos", icono: faPlateUtensils, color: "#8b6f47", fondo: "#f6f0e8" },
   { nombre: "Hamburguesas", icono: faBurger, color: "#c46b2f", fondo: "#fbeee4" },
   { nombre: "Milanesas (Carne)", icono: faCow, color: "#b84b4b", fondo: "#fbeaea" },
   { nombre: "Milanesas (Pollo)", icono: faDrumstickBite, color: "#c79a37", fondo: "#fbf4e3" },
