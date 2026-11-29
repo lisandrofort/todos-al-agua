@@ -7,7 +7,40 @@ const {
   validarItem,
 } = require("../lib/validacion.js");
 
-const CATEGORY_FIELDS = ["categoria", "items", "nota_guarnicion"];
+const CATEGORY_FIELDS = ["categoria", "items", "nota_guarnicion", "icono"];
+
+// Claves permitidas para el icono opcional de cada categoría.
+const ICONOS_PERMITIDOS = new Set([
+  "",
+  "bowl-food",
+  "jar-wheat",
+  "fish",
+  "empanada",
+  "wheat-awn-circle-exclamation",
+  "pizza-slice",
+  "leaf",
+  "utensils",
+  "plate-wheat",
+  "burger",
+  "cow",
+  "drumstick-bite",
+  "bacon",
+  "hotdog",
+  "cloud-meatball",
+  "cookie-bite",
+  "mug-hot",
+  "cake-candles",
+  "wine-glass",
+  "beer-mug-empty",
+  "glass-water",
+]);
+
+function validarIcono(valor) {
+  if (typeof valor !== "string" || !ICONOS_PERMITIDOS.has(valor)) {
+    throw falla("El icono de la categoría no es válido");
+  }
+  return valor;
+}
 
 function normalize(value) {
   return String(value ?? "").trim().toLowerCase();
@@ -54,6 +87,9 @@ async function createCategory(data = {}) {
   if (data.nota_guarnicion !== undefined) {
     categoryData.nota_guarnicion = textoOpcional(data.nota_guarnicion, 300);
   }
+  if (data.icono !== undefined) {
+    categoryData.icono = validarIcono(data.icono);
+  }
 
   const allMenu = new Menu();
   return await allMenu.create(categoryData);
@@ -88,6 +124,9 @@ async function updateCategory(id, data = {}) {
       updateData.nota_guarnicion,
       300,
     );
+  }
+  if (updateData.icono !== undefined) {
+    updateData.icono = validarIcono(updateData.icono);
   }
   if (Object.keys(updateData).length === 0) {
     throw falla("No hay campos válidos para actualizar");

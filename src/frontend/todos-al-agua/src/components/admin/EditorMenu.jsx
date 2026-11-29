@@ -2,6 +2,9 @@ import CategorySidebar from "./CategorySidebar";
 import DishTable from "./DishTable";
 import DishCards from "./DishCards";
 import useMenuEditor from "./useMenuEditor";
+import { ICONOS_CARTA } from "../../ui/iconosCarta";
+import IconoCarta from "../../ui/IconoCarta";
+import { categoriaVisual } from "../../ui/menuCategorias";
 
 // El editor real. Se monta cuando el menú ya vino de Firestore (tiene IDs).
 export default function EditorMenu({ menu, setMenu, puedeEditar }) {
@@ -100,6 +103,48 @@ export default function EditorMenu({ menu, setMenu, puedeEditar }) {
                     Eliminar categoría
                   </button>
                 </div>
+
+                <details className="admin-icon-picker">
+                  <summary>
+                    <span className="admin-field-label">Icono (opcional)</span>
+                    <span className="admin-icon-picker-actual">
+                      <IconoCarta
+                        clave={
+                          selected.icono || categoriaVisual(selected.categoria).clave
+                        }
+                      />
+                      {selected.icono
+                        ? ICONOS_CARTA.find(
+                            (opcion) => opcion.clave === selected.icono,
+                          )?.etiqueta
+                        : "Automático"}
+                    </span>
+                  </summary>
+                  <div className="admin-icon-grid">
+                    <button
+                      type="button"
+                      className={!selected.icono ? "is-activo" : ""}
+                      onClick={() => updateCategory(selectedIndex, { icono: "" })}
+                    >
+                      <span aria-hidden="true">↺</span>
+                      <small>Automático</small>
+                    </button>
+                    {ICONOS_CARTA.map((opcion) => (
+                      <button
+                        key={opcion.clave}
+                        type="button"
+                        className={selected.icono === opcion.clave ? "is-activo" : ""}
+                        title={opcion.etiqueta}
+                        onClick={() =>
+                          updateCategory(selectedIndex, { icono: opcion.clave })
+                        }
+                      >
+                        <IconoCarta clave={opcion.clave} />
+                        <small>{opcion.etiqueta}</small>
+                      </button>
+                    ))}
+                  </div>
+                </details>
 
                 <div className="admin-items-head">
                   <h3>

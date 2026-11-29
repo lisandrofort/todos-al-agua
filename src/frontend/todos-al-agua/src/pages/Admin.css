@@ -642,6 +642,90 @@
   font-weight: 500;
 }
 
+.admin-icon-picker {
+  margin-top: 14px;
+  border: 1px solid var(--admin-line);
+  border-radius: 14px;
+  background: var(--admin-paper);
+}
+
+.admin-icon-picker summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.admin-icon-picker summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-icon-picker-actual {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--admin-accent-dark);
+}
+
+.admin-icon-picker-actual svg {
+  width: 20px;
+  height: 20px;
+}
+
+.admin-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+
+.admin-icon-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 76px;
+  padding: 10px 6px;
+  border: 1px solid var(--admin-line);
+  border-radius: 12px;
+  background: var(--admin-paper);
+  color: var(--admin-ink);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin-icon-grid button:hover {
+  border-color: var(--admin-accent);
+}
+
+.admin-icon-grid button.is-activo {
+  border-color: var(--admin-accent);
+  background: var(--admin-tint);
+}
+
+.admin-icon-grid button svg {
+  width: 24px;
+  height: 24px;
+  color: var(--admin-accent);
+}
+
+.admin-icon-grid small {
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--admin-muted);
+}
+
+.admin-icon-grid button:focus-visible {
+  outline: 3px solid var(--admin-focus);
+  outline-offset: 2px;
+}
+
 .admin-items-table th:last-child,
 .admin-items-table td:last-child {
   width: 44px;

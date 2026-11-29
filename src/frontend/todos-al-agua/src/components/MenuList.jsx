@@ -4,7 +4,7 @@ import { formatPrice } from "../utils/formatPrice";
 import menuData from "../data/menu.json";
 import SectionHeading from "../ui/SectionHeading";
 import { categoriaVisual } from "../ui/menuCategorias";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import IconoCarta from "../ui/IconoCarta";
 import "./MenuList.css";
 
 function ItemPrice({ item }) {
@@ -42,7 +42,7 @@ export default function MenuList() {
         <div className="menu-grid">
           {menu.map((category) => {
             const visual = categoriaVisual(category.categoria);
-            const IconoLucide = visual.icono?.prefix ? null : visual.icono;
+            const claveIcono = category.icono || visual.clave;
             return (
             <article
               className="menu-category"
@@ -50,12 +50,8 @@ export default function MenuList() {
               style={{ "--cat-color": visual.color, "--cat-fondo": visual.fondo }}
             >
               <div className="menu-category-cabecera">
-                <span className="menu-category-icono" data-icono={visual.nombre}>
-                  {IconoLucide ? (
-                    <IconoLucide />
-                  ) : (
-                    <FontAwesomeIcon icon={visual.icono} />
-                  )}
+                <span className="menu-category-icono" data-icono={claveIcono}>
+                  <IconoCarta clave={claveIcono} />
                 </span>
                 <div>
                   <h3>{category.categoria}</h3>
