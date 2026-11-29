@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import "./LoadingScreen.css";
 
 const SESSION_KEY = "taa_loading:v1";
-const FADE_MS = 400;
+const MIN_VISIBLE_MS = 600;
+const FADE_MS = 350;
 
 export default function LoadingScreen() {
   const [visible, setVisible] = useState(() => {
@@ -22,14 +23,26 @@ export default function LoadingScreen() {
   // 1 = el propio arranque de React; se libera en el primer paint.
   const pendientes = useRef(1);
   const saliendoRef = useRef(false);
+  const inicioRef = useRef(0);
 
   useEffect(() => {
     if (!visible) return undefined;
 
+    inicioRef.current = performance.now();
     let fadeTimer;
+    let verificarTimer;
 
     function terminar() {
       if (pendientes.current > 0 || saliendoRef.current) return;
+
+      // Mínimo breve para que se vea la animación; nunca espera de más
+      // si las peticiones ya terminaron antes.
+      const restante = MIN_VISIBLE_MS - (performance.now() - inicioRef.current);
+      if (restante > 0) {
+        verificarTimer = window.setTimeout(terminar, restante);
+        return;
+      }
+
       saliendoRef.current = true;
       setSaliendo(true);
       fadeTimer = window.setTimeout(() => {
@@ -46,6 +59,7 @@ export default function LoadingScreen() {
 
     function saltar() {
       window.clearTimeout(fadeTimer);
+      window.clearTimeout(verificarTimer);
       sessionStorage.setItem(SESSION_KEY, "1");
       setVisible(false);
     }
@@ -61,6 +75,7 @@ export default function LoadingScreen() {
     return () => {
       cancelAnimationFrame(frame);
       window.clearTimeout(fadeTimer);
+      window.clearTimeout(verificarTimer);
       window.removeEventListener("taa:carga", alCargar);
       document.removeEventListener("keydown", saltar);
     };
