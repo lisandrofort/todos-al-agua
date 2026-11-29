@@ -4,16 +4,13 @@ const HOME = { href: "/", label: "Home" };
 const CANTINA = { href: "/cantina", label: "Cantina" };
 const PANIFICADORA = { href: "/panificadora", label: "Panificadora" };
 const HUERTA = { href: "/huerta", label: "Huerta" };
-const LOGIN = { href: "/login", label: "Iniciar sesión" };
-const REGISTRO = { href: "/registro", label: "Registrarse" };
 
-// Un único lugar para definir la navegación de cada página.
-export function linksPara(pagina) {
-  if (pagina === "home") return [CANTINA, PANIFICADORA, HUERTA, LOGIN, REGISTRO];
-  if (pagina === "cantina") return [HOME, PANIFICADORA, HUERTA, LOGIN, REGISTRO];
-  if (pagina === "panificadora") return [HOME, CANTINA, HUERTA, LOGIN, REGISTRO];
-  if (pagina === "huerta") return [HOME, CANTINA, PANIFICADORA, LOGIN, REGISTRO];
-  return [HOME, CANTINA, PANIFICADORA, HUERTA];
+// La navegación es la misma en todo el sitio: los botones no se mueven
+// ni desaparecen; NavLink marca cuál está activo.
+const NAV_LINKS = [HOME, CANTINA, PANIFICADORA, HUERTA];
+
+export function linksPara() {
+  return NAV_LINKS;
 }
 
 export function visibleNavLinks(links, user, canAccessAdmin) {
