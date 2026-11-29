@@ -16,10 +16,23 @@ const productos = [
   {
     nombre: "Panes y pizzetas",
     texto: "Elaborados en cocina exclusiva sin TACC.",
+    imagen: "/panificadora/flor-de-pan-1.webp",
   },
-  { nombre: "Empanadas", texto: "Variedades saladas del proyecto." },
-  { nombre: "Pepas y cookies", texto: "Clásicos dulces aptos para celíacos." },
-  { nombre: "Brownies y pastafrolas", texto: "Producción propia sin gluten." },
+  {
+    nombre: "Empanadas",
+    texto: "Variedades saladas del proyecto.",
+    imagen: "/panificadora/flor-de-pan-3.webp",
+  },
+  {
+    nombre: "Pepas y cookies",
+    texto: "Clásicos dulces aptos para celíacos.",
+    imagen: "/panificadora/flor-de-pan-2.webp",
+  },
+  {
+    nombre: "Brownies y pastafrolas",
+    texto: "Producción propia sin gluten.",
+    imagen: "/panificadora/flor-de-pan-1.webp",
+  },
 ];
 
 const contacto = [
@@ -79,14 +92,34 @@ export default function Panificadora() {
             <div className="pan-productos">
               {productos.map((producto) => (
                 <article className="pan-producto" key={producto.nombre}>
-                  <span aria-hidden="true">✦</span>
-                  <div>
+                  <div className="pan-producto-img">
+                    <img src={producto.imagen} alt="" loading="lazy" />
+                  </div>
+                  <div className="pan-producto-cuerpo">
                     <h3>{producto.nombre}</h3>
                     <p>{producto.texto}</p>
                   </div>
                 </article>
               ))}
             </div>
+            <p className="pan-fotos-fuente">
+              Fotos del proyecto Flor de Pan:{" "}
+              <a
+                href="https://tsnnecochea.com.ar/generales/se-dedican-a-elaborar-panificados-sin-tacc-y-buscan-instalar-su-producto-en-comercios-locales-227645/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                TSN Necochea ↗
+              </a>{" "}
+              y{" "}
+              <a
+                href="https://diarionecochea.com/2026/06/02/jovenes-con-discapacidad-de-necochea-y-quequen-lanzan-productos-sin-tacc-para-comercios-locales/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Diario Necochea ↗
+              </a>
+            </p>
           </div>
         </section>
 

@@ -104,24 +104,28 @@ html {
 
 .pan-productos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   margin-top: 40px;
 }
 
 .pan-producto {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 22px 24px;
+  overflow: hidden;
   border: 1px solid rgba(111, 74, 47, 0.14);
   border-radius: 18px;
   background: #fff;
+  box-shadow: 0 12px 26px rgba(78, 50, 31, 0.08);
 }
 
-.pan-producto > span {
-  color: var(--color-cantina-terracotta);
-  font-size: 20px;
+.pan-producto-img img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.pan-producto-cuerpo {
+  padding: 16px 18px 20px;
 }
 
 .pan-producto h3 {
@@ -133,6 +137,22 @@ html {
   font-size: 14px;
   line-height: 1.55;
   color: var(--color-cantina-muted);
+}
+
+.pan-fotos-fuente {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--color-cantina-muted);
+}
+
+.pan-fotos-fuente a {
+  color: var(--color-cantina-brown);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pan-fotos-fuente a:hover {
+  text-decoration: underline;
 }
 
 .pan-donde {
@@ -173,6 +193,12 @@ html {
   .panificadora .pan-hero-inner,
   .panificadora .pan-donde {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1000px) {
+  .panificadora .pan-productos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
