@@ -15,17 +15,23 @@
 }
 
 .home-nav {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 112px;
   align-items: center;
   gap: 4px;
+  flex: 0 0 auto;
 }
 
 .home-nav a {
   position: relative;
-  padding: 10px 12px;
+  display: block;
+  width: 100%;
+  padding: 10px 8px;
   border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
+  text-align: center;
   color: #44515a;
   transition:
     background-color 0.2s ease,
@@ -40,7 +46,6 @@
 .home-nav a.is-active {
   background: rgba(0, 168, 232, 0.16);
   color: var(--color-primary);
-  font-weight: 700;
 }
 
 .home-nav a.is-active::after {
@@ -65,8 +70,10 @@
 
 .header-cta {
   min-height: 44px;
-  padding-inline: 20px;
+  width: 132px;
+  padding-inline: 14px;
   font-size: 14px;
+  justify-content: center;
 }
 
 .header-login {
