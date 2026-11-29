@@ -47,7 +47,10 @@ export default function MenuList() {
             <article
               className="menu-category"
               key={category.categoria}
-              style={{ "--cat-color": visual.color, "--cat-fondo": visual.fondo }}
+              style={{
+                "--cat-color": category.color || visual.color,
+                "--cat-fondo": visual.fondo,
+              }}
             >
               <div className="menu-category-cabecera">
                 {claveIcono && (

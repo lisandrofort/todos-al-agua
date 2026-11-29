@@ -4,6 +4,7 @@ import DishCards from "./DishCards";
 import useMenuEditor from "./useMenuEditor";
 import { ICONOS_CARTA } from "../../ui/iconosCarta";
 import IconoCarta from "../../ui/IconoCarta";
+import { categoriaVisual } from "../../ui/menuCategorias";
 
 // El editor real. Se monta cuando el menú ya vino de Firestore (tiene IDs).
 export default function EditorMenu({ menu, setMenu, puedeEditar }) {
@@ -101,6 +102,31 @@ export default function EditorMenu({ menu, setMenu, puedeEditar }) {
                   >
                     Eliminar categoría
                   </button>
+                </div>
+
+                <div className="admin-color-field">
+                  <span className="admin-field-label">Color del texto (opcional)</span>
+                  <div className="admin-color-controls">
+                    <input
+                      type="color"
+                      aria-label="Color del texto de la categoría"
+                      value={selected.color || categoriaVisual(selected.categoria).color}
+                      onChange={(event) =>
+                        updateCategory(selectedIndex, { color: event.target.value })
+                      }
+                    />
+                    <code>
+                      {selected.color || categoriaVisual(selected.categoria).color}
+                    </code>
+                    {selected.color && (
+                      <button
+                        type="button"
+                        onClick={() => updateCategory(selectedIndex, { color: "" })}
+                      >
+                        Restablecer
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 <details className="admin-icon-picker">

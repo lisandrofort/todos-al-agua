@@ -642,6 +642,47 @@
   font-weight: 500;
 }
 
+.admin-color-field {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--admin-line);
+  border-radius: 14px;
+  background: var(--admin-paper);
+}
+
+.admin-color-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.admin-color-controls input[type="color"] {
+  width: 44px;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid var(--admin-line-strong);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.admin-color-controls code {
+  font-size: 12px;
+  color: var(--admin-muted);
+}
+
+.admin-color-controls button {
+  padding: 4px 10px;
+  border: 1px solid var(--admin-line-strong);
+  border-radius: 8px;
+  background: none;
+  color: var(--admin-accent);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
 .admin-icon-picker {
   margin-top: 14px;
   border: 1px solid var(--admin-line);

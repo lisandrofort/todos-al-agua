@@ -7,7 +7,7 @@ const {
   validarItem,
 } = require("../lib/validacion.js");
 
-const CATEGORY_FIELDS = ["categoria", "items", "nota_guarnicion", "icono"];
+const CATEGORY_FIELDS = ["categoria", "items", "nota_guarnicion", "icono", "color"];
 
 // Claves permitidas para el icono opcional de cada categoría.
 const ICONOS_PERMITIDOS = new Set([
@@ -40,6 +40,13 @@ function validarIcono(valor) {
     throw falla("El icono de la categoría no es válido");
   }
   return valor;
+}
+
+function validarColor(valor) {
+  if (typeof valor !== "string" || !/^#[0-9a-fA-F]{6}$/.test(valor)) {
+    throw falla("El color de la categoría debe ser un hexadecimal como #0055a5");
+  }
+  return valor.toLowerCase();
 }
 
 function normalize(value) {
@@ -90,6 +97,9 @@ async function createCategory(data = {}) {
   if (data.icono !== undefined) {
     categoryData.icono = validarIcono(data.icono);
   }
+  if (data.color !== undefined) {
+    categoryData.color = validarColor(data.color);
+  }
 
   const allMenu = new Menu();
   return await allMenu.create(categoryData);
@@ -127,6 +137,9 @@ async function updateCategory(id, data = {}) {
   }
   if (updateData.icono !== undefined) {
     updateData.icono = validarIcono(updateData.icono);
+  }
+  if (updateData.color !== undefined) {
+    updateData.color = validarColor(updateData.color);
   }
   if (Object.keys(updateData).length === 0) {
     throw falla("No hay campos válidos para actualizar");

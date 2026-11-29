@@ -164,14 +164,19 @@ export default function useMenuEditor(menu, setMenu) {
       }
       const porId = new Map(confirmadas.map((c) => [c.id, c]));
       const sinIcono = next.filter((category, index) => {
-        const id = guardadas[index]?.id;
-        const guardada = porId.get(id);
-        if (!guardada) return false;
-        return (guardada.icono || "") !== (category.icono || "");
+        const guardada = porId.get(guardadas[index]?.id);
+        return guardada && (guardada.icono || "") !== (category.icono || "");
       });
-      if (sinIcono.length) {
+      const sinColor = next.filter((category, index) => {
+        const guardada = porId.get(guardadas[index]?.id);
+        return guardada && (guardada.color || "") !== (category.color || "");
+      });
+      if (sinIcono.length || sinColor.length) {
+        const partes = [];
+        if (sinIcono.length) partes.push(`el icono de ${sinIcono.length} categoría(s)`);
+        if (sinColor.length) partes.push(`el color de ${sinColor.length} categoría(s)`);
         throw new Error(
-          `El servidor no guardó el icono de ${sinIcono.length} categoría(s). Verificá que el backend esté actualizado.`,
+          `El servidor no guardó ${partes.join(" y ")}. Verificá que el backend esté actualizado.`,
         );
       }
 
