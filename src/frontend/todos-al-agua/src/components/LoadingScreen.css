@@ -99,13 +99,3 @@
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html:not(.forzar-animacion) .loading-screen,
-  html:not(.forzar-animacion) .loading-logo,
-  html:not(.forzar-animacion) .loading-marca,
-  html:not(.forzar-animacion) .loading-linea span {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-  }
-}
