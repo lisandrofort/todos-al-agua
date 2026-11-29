@@ -4,7 +4,6 @@ import DishCards from "./DishCards";
 import useMenuEditor from "./useMenuEditor";
 import { ICONOS_CARTA } from "../../ui/iconosCarta";
 import IconoCarta from "../../ui/IconoCarta";
-import { categoriaVisual } from "../../ui/menuCategorias";
 
 // El editor real. Se monta cuando el menú ya vino de Firestore (tiene IDs).
 export default function EditorMenu({ menu, setMenu, puedeEditar }) {
@@ -108,16 +107,18 @@ export default function EditorMenu({ menu, setMenu, puedeEditar }) {
                   <summary>
                     <span className="admin-field-label">Icono (opcional)</span>
                     <span className="admin-icon-picker-actual">
-                      <IconoCarta
-                        clave={
-                          selected.icono || categoriaVisual(selected.categoria).clave
-                        }
-                      />
+                      {selected.icono ? (
+                        <IconoCarta clave={selected.icono} />
+                      ) : (
+                        <span className="admin-icon-picker-vacio" aria-hidden="true">
+                          —
+                        </span>
+                      )}
                       {selected.icono
                         ? ICONOS_CARTA.find(
                             (opcion) => opcion.clave === selected.icono,
                           )?.etiqueta
-                        : "Automático"}
+                        : "Sin Icono"}
                     </span>
                   </summary>
                   <div className="admin-icon-grid">
@@ -126,8 +127,8 @@ export default function EditorMenu({ menu, setMenu, puedeEditar }) {
                       className={!selected.icono ? "is-activo" : ""}
                       onClick={() => updateCategory(selectedIndex, { icono: "" })}
                     >
-                      <span aria-hidden="true">↺</span>
-                      <small>Automático</small>
+                      <span aria-hidden="true">—</span>
+                      <small>Sin Icono</small>
                     </button>
                     {ICONOS_CARTA.map((opcion) => (
                       <button

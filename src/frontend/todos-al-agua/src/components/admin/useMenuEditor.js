@@ -169,7 +169,7 @@ export default function useMenuEditor(menu, setMenu) {
 
   function handleDiscard() {
     setDraft(clone(menu));
-    setMessage(null);
+    setMessage({ type: "info", text: "Cambios descartados" });
   }
 
   // Restablece la carta de ejemplo en el servidor, no solo en la pantalla.

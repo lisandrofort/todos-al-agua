@@ -42,7 +42,7 @@ export default function MenuList() {
         <div className="menu-grid">
           {menu.map((category) => {
             const visual = categoriaVisual(category.categoria);
-            const claveIcono = category.icono || visual.clave;
+            const claveIcono = category.icono || "";
             return (
             <article
               className="menu-category"
@@ -50,9 +50,11 @@ export default function MenuList() {
               style={{ "--cat-color": visual.color, "--cat-fondo": visual.fondo }}
             >
               <div className="menu-category-cabecera">
-                <span className="menu-category-icono" data-icono={claveIcono}>
-                  <IconoCarta clave={claveIcono} />
-                </span>
+                {claveIcono && (
+                  <span className="menu-category-icono" data-icono={claveIcono}>
+                    <IconoCarta clave={claveIcono} />
+                  </span>
+                )}
                 <div>
                   <h3>{category.categoria}</h3>
 

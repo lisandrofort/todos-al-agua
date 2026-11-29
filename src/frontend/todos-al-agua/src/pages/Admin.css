@@ -677,6 +677,17 @@
   height: 20px;
 }
 
+.admin-icon-picker-vacio {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px dashed var(--admin-line-strong);
+  border-radius: 6px;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
 .admin-icon-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
