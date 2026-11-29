@@ -121,6 +121,9 @@ export default function EditorMenu({ menu, setMenu, puedeEditar }) {
                         : "Sin Icono"}
                     </span>
                   </summary>
+                  <p className="admin-icon-hint">
+                    Elegí un icono y después tocá <strong>Guardar cambios</strong>.
+                  </p>
                   <div className="admin-icon-grid">
                     <button
                       type="button"

@@ -156,9 +156,28 @@ export default function useMenuEditor(menu, setMenu) {
       );
       await Promise.all(borradas.map((id) => apiMenu.remove(id)));
 
-      idsOriginales.current = idsGuardados;
-      setMenu(guardadas);
-      setDraft(clone(guardadas));
+      // Confirmar contra el servidor: si el backend es viejo, descarta `icono`
+      // y responde igual. Acá lo detectamos en vez de dar un falso éxito.
+      const confirmadas = await apiMenu.getAll();
+      if (!Array.isArray(confirmadas) || !confirmadas.length) {
+        throw new Error("El servidor no devolvió el menú guardado");
+      }
+      const porId = new Map(confirmadas.map((c) => [c.id, c]));
+      const sinIcono = next.filter((category, index) => {
+        const id = guardadas[index]?.id;
+        const guardada = porId.get(id);
+        if (!guardada) return false;
+        return (guardada.icono || "") !== (category.icono || "");
+      });
+      if (sinIcono.length) {
+        throw new Error(
+          `El servidor no guardó el icono de ${sinIcono.length} categoría(s). Verificá que el backend esté actualizado.`,
+        );
+      }
+
+      idsOriginales.current = new Set(confirmadas.map((c) => c.id));
+      setMenu(confirmadas);
+      setDraft(clone(confirmadas));
       setMessage({ type: "success", text: "✓ Cambios guardados correctamente" });
     } catch (e) {
       setMessage({ type: "error", text: `No se pudo guardar: ${e.message}` });
