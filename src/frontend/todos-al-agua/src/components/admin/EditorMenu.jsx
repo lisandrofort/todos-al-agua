@@ -1,3 +1,4 @@
+import { useState } from "react";
 import CategorySidebar from "./CategorySidebar";
 import DishTable from "./DishTable";
 import DishCards from "./DishCards";
@@ -29,6 +30,10 @@ export default function EditorMenu({ menu, setMenu, puedeEditar }) {
     handleDiscard,
     handleReset,
   } = useMenuEditor(menu, setMenu);
+  const [iconosAbiertos, setIconosAbiertos] = useState(false);
+
+  const colorActual =
+    selected?.color || categoriaVisual(selected?.categoria).color;
 
   return (
     <section className="admin-menu theme-cantina">
@@ -104,77 +109,74 @@ export default function EditorMenu({ menu, setMenu, puedeEditar }) {
                   </button>
                 </div>
 
-                <div className="admin-color-field">
-                  <span className="admin-field-label">Color del texto (opcional)</span>
-                  <div className="admin-color-controls">
-                    <input
-                      type="color"
-                      aria-label="Color del texto de la categoría"
-                      value={selected.color || categoriaVisual(selected.categoria).color}
-                      onChange={(event) =>
-                        updateCategory(selectedIndex, { color: event.target.value })
-                      }
-                    />
-                    <code>
-                      {selected.color || categoriaVisual(selected.categoria).color}
-                    </code>
-                    {selected.color && (
+                <div className="admin-icon-picker">
+                  <span className="admin-field-label">Icon</span>
+                  <div className="admin-icon-row">
+                    <label className="admin-color-swatch" title="Color del icono">
+                      <input
+                        type="color"
+                        aria-label="Color del icono"
+                        value={colorActual}
+                        onChange={(event) =>
+                          updateCategory(selectedIndex, { color: event.target.value })
+                        }
+                      />
+                      <span style={{ background: colorActual }} aria-hidden="true" />
+                    </label>
+
+                    <div className="admin-icon-select">
                       <button
                         type="button"
-                        onClick={() => updateCategory(selectedIndex, { color: "" })}
+                        className="admin-icon-select-button"
+                        aria-expanded={iconosAbiertos}
+                        aria-label="Elegir icono"
+                        style={{ color: colorActual }}
+                        onClick={() => setIconosAbiertos((abierto) => !abierto)}
                       >
-                        Restablecer
+                        {selected.icono ? (
+                          <IconoCarta clave={selected.icono} />
+                        ) : (
+                          <span aria-hidden="true">—</span>
+                        )}
                       </button>
-                    )}
+
+                      {iconosAbiertos && (
+                        <div className="admin-icon-grid" style={{ color: colorActual }}>
+                          <button
+                            type="button"
+                            className={!selected.icono ? "is-activo" : ""}
+                            onClick={() => {
+                              updateCategory(selectedIndex, { icono: "" });
+                              setIconosAbiertos(false);
+                            }}
+                          >
+                            <span aria-hidden="true">—</span>
+                            <small>Sin Icono</small>
+                          </button>
+                          {ICONOS_CARTA.map((opcion) => (
+                            <button
+                              key={opcion.clave}
+                              type="button"
+                              className={
+                                selected.icono === opcion.clave ? "is-activo" : ""
+                              }
+                              title={opcion.etiqueta}
+                              onClick={() => {
+                                updateCategory(selectedIndex, {
+                                  icono: opcion.clave,
+                                });
+                                setIconosAbiertos(false);
+                              }}
+                            >
+                              <IconoCarta clave={opcion.clave} />
+                              <small>{opcion.etiqueta}</small>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
-
-                <details className="admin-icon-picker">
-                  <summary>
-                    <span className="admin-field-label">Icono (opcional)</span>
-                    <span className="admin-icon-picker-actual">
-                      {selected.icono ? (
-                        <IconoCarta clave={selected.icono} />
-                      ) : (
-                        <span className="admin-icon-picker-vacio" aria-hidden="true">
-                          —
-                        </span>
-                      )}
-                      {selected.icono
-                        ? ICONOS_CARTA.find(
-                            (opcion) => opcion.clave === selected.icono,
-                          )?.etiqueta
-                        : "Sin Icono"}
-                    </span>
-                  </summary>
-                  <p className="admin-icon-hint">
-                    Elegí un icono y después tocá <strong>Guardar cambios</strong>.
-                  </p>
-                  <div className="admin-icon-grid">
-                    <button
-                      type="button"
-                      className={!selected.icono ? "is-activo" : ""}
-                      onClick={() => updateCategory(selectedIndex, { icono: "" })}
-                    >
-                      <span aria-hidden="true">—</span>
-                      <small>Sin Icono</small>
-                    </button>
-                    {ICONOS_CARTA.map((opcion) => (
-                      <button
-                        key={opcion.clave}
-                        type="button"
-                        className={selected.icono === opcion.clave ? "is-activo" : ""}
-                        title={opcion.etiqueta}
-                        onClick={() =>
-                          updateCategory(selectedIndex, { icono: opcion.clave })
-                        }
-                      >
-                        <IconoCarta clave={opcion.clave} />
-                        <small>{opcion.etiqueta}</small>
-                      </button>
-                    ))}
-                  </div>
-                </details>
 
                 <div className="admin-items-head">
                   <h3>
