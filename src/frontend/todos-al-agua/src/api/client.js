@@ -41,8 +41,16 @@ function armarCuerpo(datos) {
   return JSON.stringify(datos);
 }
 
+// Avisa a la pantalla de carga cuándo hay peticiones en curso.
+function notificarCarga(inicia) {
+  window.dispatchEvent(
+    new CustomEvent("taa:carga", { detail: { inicia } }),
+  );
+}
+
 // Llama al servidor. Si falla la red, da un mensaje claro.
 async function llamar(ruta, metodo, cabeceras, cuerpo) {
+  notificarCarga(true);
   try {
     return await fetch(BASE_URL + ruta, {
       method: metodo,
@@ -51,6 +59,8 @@ async function llamar(ruta, metodo, cabeceras, cuerpo) {
     });
   } catch {
     throw new Error("No se pudo conectar con el servidor. Intentá de nuevo.");
+  } finally {
+    notificarCarga(false);
   }
 }
 

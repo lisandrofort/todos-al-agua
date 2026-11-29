@@ -60,7 +60,7 @@
   border-radius: inherit;
   background: #fff;
   transform-origin: left center;
-  animation: loading-progreso 1.2s linear both;
+  animation: loading-progreso 1s ease-in-out infinite alternate;
 }
 
 .loading-sr {
@@ -96,7 +96,7 @@
 }
 
 @keyframes loading-progreso {
-  from { transform: scaleX(0); }
+  from { transform: scaleX(0.15); }
   to { transform: scaleX(1); }
 }
 
