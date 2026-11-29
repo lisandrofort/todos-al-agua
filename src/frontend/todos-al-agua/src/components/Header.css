@@ -17,7 +17,7 @@
 .home-nav {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 108px;
+  grid-auto-columns: 104px;
   align-items: center;
   gap: 4px;
   flex: 0 0 auto;
@@ -70,9 +70,11 @@
 
 .header-cta {
   min-height: 44px;
-  width: 132px;
+  min-width: 132px;
+  width: auto;
   padding-inline: 14px;
   font-size: 14px;
+  white-space: nowrap;
   justify-content: center;
 }
 
@@ -176,7 +178,7 @@
   width: 100%;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1150px) {
   .home-nav {
     display: none;
   }
