@@ -13,7 +13,7 @@
 }
 
 .loading-screen.is-saliendo {
-  animation: loading-desaparecer 0.35s ease-in forwards;
+  animation: loading-desaparecer 0.4s ease-in forwards;
 }
 
 .loading-contenido {
@@ -60,7 +60,7 @@
   border-radius: inherit;
   background: #fff;
   transform-origin: left center;
-  animation: loading-progreso 1s ease-in-out infinite alternate;
+  animation: loading-progreso 1.2s linear both;
 }
 
 .loading-sr {
@@ -96,7 +96,7 @@
 }
 
 @keyframes loading-progreso {
-  from { transform: scaleX(0.15); }
+  from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
 

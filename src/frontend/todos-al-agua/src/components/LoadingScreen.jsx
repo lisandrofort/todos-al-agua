@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import "./LoadingScreen.css";
 
 const SESSION_KEY = "taa_loading:v1";
-const MIN_VISIBLE_MS = 600;
-const FADE_MS = 350;
+const ANIMACION_MS = 1200;
+const FADE_MS = 400;
 
 export default function LoadingScreen() {
   const [visible, setVisible] = useState(() => {
@@ -20,63 +20,33 @@ export default function LoadingScreen() {
     return !sessionStorage.getItem(SESSION_KEY);
   });
   const [saliendo, setSaliendo] = useState(false);
-  // 1 = el propio arranque de React; se libera en el primer paint.
-  const pendientes = useRef(1);
-  const saliendoRef = useRef(false);
-  const inicioRef = useRef(0);
 
   useEffect(() => {
     if (!visible) return undefined;
 
-    inicioRef.current = performance.now();
-    let fadeTimer;
-    let verificarTimer;
+    const yaVisto = () => sessionStorage.setItem(SESSION_KEY, "1");
 
-    function terminar() {
-      if (pendientes.current > 0 || saliendoRef.current) return;
-
-      // Mínimo breve para que se vea la animación; nunca espera de más
-      // si las peticiones ya terminaron antes.
-      const restante = MIN_VISIBLE_MS - (performance.now() - inicioRef.current);
-      if (restante > 0) {
-        verificarTimer = window.setTimeout(terminar, restante);
-        return;
-      }
-
-      saliendoRef.current = true;
+    const finAnimacion = setTimeout(() => {
       setSaliendo(true);
-      fadeTimer = window.setTimeout(() => {
-        sessionStorage.setItem(SESSION_KEY, "1");
-        setVisible(false);
-      }, FADE_MS);
-    }
+    }, ANIMACION_MS);
 
-    function alCargar(event) {
-      pendientes.current += event.detail?.inicia ? 1 : -1;
-      if (pendientes.current < 0) pendientes.current = 0;
-      terminar();
-    }
+    const finFade = setTimeout(() => {
+      yaVisto();
+      setVisible(false);
+    }, ANIMACION_MS + FADE_MS);
 
     function saltar() {
-      window.clearTimeout(fadeTimer);
-      window.clearTimeout(verificarTimer);
-      sessionStorage.setItem(SESSION_KEY, "1");
+      clearTimeout(finAnimacion);
+      clearTimeout(finFade);
+      yaVisto();
       setVisible(false);
     }
 
-    window.addEventListener("taa:carga", alCargar);
     document.addEventListener("keydown", saltar);
 
-    const frame = requestAnimationFrame(() => {
-      pendientes.current -= 1;
-      terminar();
-    });
-
     return () => {
-      cancelAnimationFrame(frame);
-      window.clearTimeout(fadeTimer);
-      window.clearTimeout(verificarTimer);
-      window.removeEventListener("taa:carga", alCargar);
+      clearTimeout(finAnimacion);
+      clearTimeout(finFade);
       document.removeEventListener("keydown", saltar);
     };
   }, [visible]);
