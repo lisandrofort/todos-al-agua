@@ -104,7 +104,7 @@ html {
 
 .pan-productos {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-top: 40px;
 }
@@ -136,6 +136,31 @@ html {
   margin-top: 6px;
   font-size: 14px;
   line-height: 1.55;
+  color: var(--color-cantina-muted);
+}
+
+.pan-lista-productos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.pan-lista-productos > div {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(111, 74, 47, 0.06);
+}
+
+.pan-lista-productos h4 {
+  font-size: 15px;
+  color: var(--color-cantina-brown);
+}
+
+.pan-lista-productos p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--color-cantina-muted);
 }
 
@@ -211,7 +236,8 @@ html {
     padding: 64px 0;
   }
 
-  .panificadora .pan-productos {
+  .panificadora .pan-productos,
+  .panificadora .pan-lista-productos {
     grid-template-columns: 1fr;
   }
 }

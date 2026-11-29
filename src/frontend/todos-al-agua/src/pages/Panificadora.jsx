@@ -12,26 +12,35 @@ import { linksPara } from "../utils/navLinks";
 
 const navLinks = linksPara("panificadora");
 
+// Las fotos son del proyecto: cocina, productos y puesto en la feria.
+const momentos = [
+  {
+    nombre: "En la cocina",
+    texto: "Jóvenes y adultos preparan la masa en el espacio de El Samaritano.",
+    imagen: "/panificadora/flor-de-pan-3.webp",
+  },
+  {
+    nombre: "Productos sin TACC",
+    texto: "Panes, pizzetas, empanadas, pepas, cookies, brownies y pastafrolas.",
+    imagen: "/panificadora/flor-de-pan-1.webp",
+  },
+  {
+    nombre: "En la feria",
+    texto: "Los sábados, domingos y feriados en la Feria 4 Estaciones.",
+    imagen: "/panificadora/flor-de-pan-2.webp",
+  },
+];
+
 const productos = [
   {
     nombre: "Panes y pizzetas",
     texto: "Elaborados en cocina exclusiva sin TACC.",
-    imagen: "/panificadora/flor-de-pan-1.webp",
   },
-  {
-    nombre: "Empanadas",
-    texto: "Variedades saladas del proyecto.",
-    imagen: "/panificadora/flor-de-pan-3.webp",
-  },
-  {
-    nombre: "Pepas y cookies",
-    texto: "Clásicos dulces aptos para celíacos.",
-    imagen: "/panificadora/flor-de-pan-2.webp",
-  },
+  { nombre: "Empanadas", texto: "Variedades saladas del proyecto." },
+  { nombre: "Pepas y cookies", texto: "Clásicos dulces aptos para celíacos." },
   {
     nombre: "Brownies y pastafrolas",
     texto: "Producción propia sin gluten.",
-    imagen: "/panificadora/flor-de-pan-1.webp",
   },
 ];
 
@@ -90,16 +99,24 @@ export default function Panificadora() {
               description="Toda la producción es sin TACC. Consultá disponibilidad y precios directamente al teléfono 2262-50-9574."
             />
             <div className="pan-productos">
-              {productos.map((producto) => (
-                <article className="pan-producto" key={producto.nombre}>
+              {momentos.map((momento) => (
+                <article className="pan-producto" key={momento.nombre}>
                   <div className="pan-producto-img">
-                    <img src={producto.imagen} alt="" loading="lazy" />
+                    <img src={momento.imagen} alt="" loading="lazy" />
                   </div>
                   <div className="pan-producto-cuerpo">
-                    <h3>{producto.nombre}</h3>
-                    <p>{producto.texto}</p>
+                    <h3>{momento.nombre}</h3>
+                    <p>{momento.texto}</p>
                   </div>
                 </article>
+              ))}
+            </div>
+            <div className="pan-lista-productos">
+              {productos.map((producto) => (
+                <div key={producto.nombre}>
+                  <h4>{producto.nombre}</h4>
+                  <p>{producto.texto}</p>
+                </div>
               ))}
             </div>
             <p className="pan-fotos-fuente">
