@@ -6,6 +6,7 @@ import Eyebrow from "../ui/Eyebrow";
 import SectionHeading from "../ui/SectionHeading";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
+import useReveal from "../ui/useReveal";
 import { linksPara } from "../utils/navLinks";
 
 const navLinks = linksPara("home");
@@ -38,6 +39,8 @@ const areas = [
 ];
 
 export default function Home() {
+  useReveal();
+
   return (
     <div className="home">
       <Header links={navLinks} />
@@ -45,7 +48,7 @@ export default function Home() {
       <main>
         <section className="asoc-hero">
           <div className="container asoc-hero-inner">
-            <div className="asoc-hero-copy">
+            <div className="asoc-hero-copy reveal">
               <Eyebrow light dot>
                 Asociación Civil · Necochea
               </Eyebrow>
@@ -70,7 +73,10 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <div className="asoc-hero-art" aria-hidden="true">
+            <div
+              className="asoc-hero-art reveal reveal--delay-1"
+              aria-hidden="true"
+            >
               <img
                 src="/asociacion-civil-todos-al-agua-transparente.png"
                 alt=""
@@ -84,13 +90,19 @@ export default function Home() {
         <section className="section" id="areas">
           <div className="container">
             <SectionHeading
+              className="reveal"
               eyebrow="Nuestro trabajo"
               title="Tres espacios, un mismo propósito"
               description="Cada área es una oportunidad para que personas con discapacidad aprendan un oficio, trabajen y sean parte de la comunidad."
             />
             <div className="asoc-areas">
-              {areas.map((area) => (
-                <article className="asoc-area" key={area.nombre}>
+              {areas.map((area, indice) => (
+                <article
+                  className={`asoc-area reveal${
+                    indice ? ` reveal--delay-${indice}` : ""
+                  }`}
+                  key={area.nombre}
+                >
                   <div className="asoc-area-img">
                     <img src={area.imagen} alt="" loading="lazy" />
                   </div>
@@ -108,13 +120,13 @@ export default function Home() {
 
         <section className="section section--soft" id="asociacion">
           <div className="container asoc-nosotros">
-            <div>
+            <div className="reveal">
               <Eyebrow>La asociación</Eyebrow>
               <h2 className="text-subtitle">
                 Del apoyo al deporte a la inclusión laboral
               </h2>
             </div>
-            <div>
+            <div className="reveal reveal--delay-1">
               <p className="text-body">
                 La Asociación Civil Todos al Agua se creó para acompañar la
                 escuela municipal de natación adaptada. Con el tiempo amplió su
@@ -131,7 +143,9 @@ export default function Home() {
           </div>
         </section>
 
-        <Contact />
+        <div className="reveal">
+          <Contact />
+        </div>
       </main>
 
       <Footer links={navLinks} />
