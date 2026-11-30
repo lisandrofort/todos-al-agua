@@ -53,7 +53,7 @@ const ROLES = [
   {
     nombre: "Cantina",
     color: "naranja",
-    texto: "Solo la carta de El Muelle.",
+    texto: "Solo la carta de la cantina inclusiva.",
     items: ["Carta"],
   },
   {
@@ -202,7 +202,7 @@ export default function GuiaAdmin() {
         <div className="guia-titulo">
           <span className="guia-num">03</span>
           <div>
-            <h3>La carta de El Muelle</h3>
+            <h3>La carta de la cantina inclusiva</h3>
             <p>Disponible para admin y cantina.</p>
           </div>
         </div>

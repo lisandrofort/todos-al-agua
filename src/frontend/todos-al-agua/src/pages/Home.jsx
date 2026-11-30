@@ -14,10 +14,10 @@ const navLinks = linksPara("home");
 
 const areas = [
   {
-    nombre: "Cantina El Muelle",
+    nombre: "Cantina inclusiva",
     imagen: "/cantina/el-muelle-1.jpeg",
     texto:
-      "Cantina inclusiva en el Necochea Rowing Club. Un espacio de trabajo y encuentro abierto a la comunidad.",
+      "Cantina inclusiva en el Rowing Club El Muelle, Necochea. Un espacio de trabajo y encuentro abierto a la comunidad.",
     href: "/cantina",
     etiqueta: "Cantina inclusiva",
   },
@@ -129,7 +129,8 @@ export default function Home() {
               <p className="text-body">
                 La Asociación Civil Todos al Agua se creó para acompañar la
                 escuela municipal de natación adaptada. Con el tiempo amplió su
-                trabajo y hoy gestiona la cantina inclusiva El Muelle, el
+                trabajo y hoy gestiona la cantina inclusiva del Rowing Club El
+                Muelle, el
                 proyecto de panificados sin TACC Flor de Pan y la huerta y el
                 vivero comunitario.
               </p>

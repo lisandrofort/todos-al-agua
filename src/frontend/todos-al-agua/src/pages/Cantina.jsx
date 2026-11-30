@@ -28,11 +28,11 @@ export default function Cantina() {
               <figure>
                 <img
                   src="/cantina/el-muelle-1.jpeg"
-                  alt="Salón de la Cantina Inclusiva El Muelle"
+                  alt="Salón de la cantina inclusiva del Rowing Club El Muelle"
                   loading="lazy"
                 />
                 <figcaption>
-                  El Muelle · Necochea Rowing Club ·{" "}
+                  Rowing Club El Muelle · Necochea ·{" "}
                   <a
                     href="https://necochea.gov.ar/una-asociacion-que-nacio-para-apoyar-la-natacion-adaptada-y-hoy-es-eje-de-inclusion-laboral/"
                     target="_blank"
@@ -45,7 +45,7 @@ export default function Cantina() {
               <figure>
                 <img
                   src="/cantina/el-muelle-2.jpg"
-                  alt="Fachada de la Cantina Inclusiva El Muelle"
+                  alt="Fachada de la cantina inclusiva del Rowing Club El Muelle"
                   loading="lazy"
                 />
                 <figcaption>

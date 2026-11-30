@@ -133,7 +133,7 @@ export default function Register() {
             <ul className="login-benefits">
               <li>Accedé a las áreas de cantina y huerta.</li>
               <li>Enterate de las actividades y novedades.</li>
-              <li>Formá parte de Flor de Pan y el Muelle Cantina.</li>
+              <li>Formá parte de Flor de Pan y de la cantina inclusiva.</li>
             </ul>
           </section>
 

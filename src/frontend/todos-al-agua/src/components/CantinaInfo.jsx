@@ -26,8 +26,9 @@ export default function CantinaInfo() {
             Comida casera, hecha para compartir
           </h2>
           <p className="text-body">
-            El Muelle es la cantina inclusiva de la Asociación Civil Todos al
-            Agua. Un espacio de trabajo y encuentro donde la comunidad puede
+            La cantina inclusiva del Rowing Club El Muelle es un proyecto de la
+            Asociación Civil Todos al Agua. Un espacio de trabajo y encuentro
+            donde la comunidad puede
             almorzar y descubrir platos pensados para todos.
           </p>
 
@@ -39,7 +40,7 @@ export default function CantinaInfo() {
         <ScheduleCard
           id="horarios"
           kicker="Horarios y pedidos"
-          title="Cuándo venir a El Muelle"
+          title="Cuándo venir a la cantina"
           schedule={schedule}
           note="Consultanos por los horarios actualizados, el menú del día y la disponibilidad de platos sin TACC."
           action={{ href: "#contacto", label: "Consultar disponibilidad" }}

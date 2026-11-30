@@ -1,6 +1,6 @@
 # Todos al Agua — Trabajo Final Integrador
 
-Aplicación web para la asociación **Todos al Agua Necochea**: sitio público con la cantina inclusiva El Muelle, la panificadora Flor de Pan y la huerta/vivero, acceso con cuentas reales y un panel de administración con permisos por rol.
+Aplicación web para la asociación **Todos al Agua Necochea**: sitio público con la cantina inclusiva del Rowing Club El Muelle, la panificadora Flor de Pan y la huerta/vivero, acceso con cuentas reales y un panel de administración con permisos por rol.
 
 ## Stack
 

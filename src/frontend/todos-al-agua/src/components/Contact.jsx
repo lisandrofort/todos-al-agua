@@ -40,7 +40,7 @@ export default function Contact() {
 
           <ContactDetails
             items={contactItems}
-            note="También podés escribirnos para coordinar una visita a El Muelle o al vivero."
+            note="También podés escribirnos para coordinar una visita al Rowing Club El Muelle o al vivero."
           >
             <ContactForm label="Enviar consulta" />
           </ContactDetails>

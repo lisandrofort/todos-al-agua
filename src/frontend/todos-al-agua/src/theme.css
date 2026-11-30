@@ -5,12 +5,12 @@
    ========================================= */
 :root {
   /* Colors */
-  --color-primary: #0055A5;
-  --color-background: #00A8E8;
-  --color-surface: #2F2F2F;
-  --color-grey: #EEEEEE;
-  --color-danger: #C62828;
-  --color-warning: #F9B934;
+  --color-primary: #0055a5;
+  --color-background: #00a8e8;
+  --color-surface: #2f2f2f;
+  --color-grey: #eeeeee;
+  --color-danger: #c62828;
+  --color-warning: #f9b934;
 
   /* Colors - Cantina */
   --color-cantina-espresso: #3b2a1e;
@@ -53,7 +53,7 @@
   --radius-lg: 16px;
 
   /* Typography Base */
-  --font-family-base: 'Montserrat', sans-serif;
+  --font-family-base: "Montserrat", sans-serif;
 }
 
 /* =========================================

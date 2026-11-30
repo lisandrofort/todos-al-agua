@@ -40,7 +40,7 @@ export default function CantinaContact() {
 
           <ContactDetails
             items={contactItems}
-            note="También podés acercarte a El Muelle y consultar por la carta del día."
+            note="También podés acercarte al Rowing Club El Muelle y consultar por la carta del día."
           >
             <ContactForm label="Hacer un pedido" />
           </ContactDetails>
@@ -51,7 +51,7 @@ export default function CantinaContact() {
             <div>
               <h3 className="contact-map-title">¿Dónde nos encontramos?</h3>
               <p className="contact-map-address">
-                Cantina Inclusiva El Muelle · Necochea Rowing Club, Jesuita Cardiel y calle 62
+                Cantina inclusiva · Rowing Club El Muelle, Jesuita Cardiel y calle 62
               </p>
             </div>
             <a
@@ -66,7 +66,7 @@ export default function CantinaContact() {
           <div className="contact-map-frame-wrap">
             <iframe
               className="contact-map-frame"
-              title="Ubicación de la Cantina Inclusiva El Muelle en el Necochea Rowing Club"
+              title="Ubicación de la cantina inclusiva en el Rowing Club El Muelle"
               src="https://www.google.com/maps?q=-38.5447466%2C-58.7289501&z=15&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

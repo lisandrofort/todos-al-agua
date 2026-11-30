@@ -18,7 +18,7 @@ export default function MenuHighlights() {
       <div className="container">
         <div className="menu-intro">
           <Eyebrow light dot>
-            El Muelle · Cantina inclusiva
+            Cantina inclusiva · Rowing Club El Muelle
           </Eyebrow>
           <h1 className="menu-intro-title">Sabores para compartir</h1>
           <p className="menu-intro-text">

@@ -16,7 +16,7 @@ export default function LoginIntro() {
       </p>
 
       <ul className="login-benefits">
-        <li>Consultá la carta y los horarios del Muelle Cantina.</li>
+        <li>Consultá la carta y los horarios de la cantina inclusiva.</li>
         <li>Enterate de las actividades de Flor de Pan.</li>
         <li>Accedé a los espacios según tus permisos.</li>
       </ul>

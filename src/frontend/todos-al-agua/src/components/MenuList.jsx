@@ -35,7 +35,7 @@ export default function MenuList() {
       <div className="container">
         <SectionHeading
           eyebrow="Menú completo"
-          title="Toda la carta de El Muelle"
+          title="Toda la carta de la cantina inclusiva"
           description="Precios en pesos argentinos. Consultanos por disponibilidad, platos del día y opciones sin TACC."
         />
 
