@@ -5,11 +5,10 @@ const CANTINA = { href: "/cantina", label: "Cantina" };
 const PANIFICADORA = { href: "/panificadora", label: "Panificadora" };
 const HUERTA = { href: "/huerta", label: "Huerta" };
 const LOGIN = { href: "/login", label: "Iniciar sesión" };
-const REGISTRO = { href: "/registro", label: "Registrarse" };
 
 // La navegación es la misma en todo el sitio: los botones no se mueven
 // ni desaparecen; NavLink marca cuál está activo.
-const NAV_LINKS = [HOME, CANTINA, PANIFICADORA, HUERTA, LOGIN, REGISTRO];
+const NAV_LINKS = [HOME, CANTINA, PANIFICADORA, HUERTA, LOGIN];
 
 export function linksPara() {
   return NAV_LINKS;
