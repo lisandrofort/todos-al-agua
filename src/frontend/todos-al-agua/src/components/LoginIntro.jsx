@@ -1,11 +1,7 @@
-import Logo from "../ui/Logo";
-
 // Texto de presentación que aparece a la izquierda del formulario.
 export default function LoginIntro() {
   return (
     <section className="login-intro" aria-labelledby="login-intro-title">
-      <Logo />
-
       <p className="login-eyebrow">Todos al Agua Necochea</p>
       <h1 id="login-intro-title" className="text-title">
         Tu cuenta, tu lugar

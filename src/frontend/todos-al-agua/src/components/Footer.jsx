@@ -14,16 +14,7 @@ export default function Footer({ links }) {
   return (
     <footer className="home-footer">
       <div className="container footer-inner">
-        <p className="footer-brand">
-          <img
-            className="footer-logo"
-            src="/asociacion-civil-todos-al-agua-transparente.png"
-            alt="Asociación Civil Todos al Agua Necochea"
-            width="432"
-            height="260"
-          />
-          Todos al Agua Necochea
-        </p>
+        <p className="footer-brand">Todos al Agua Necochea</p>
 
         <nav className="footer-nav" aria-label="Enlaces del pie">
           {visibleLinks.map((link) =>
