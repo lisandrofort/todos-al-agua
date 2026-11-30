@@ -1,4 +1,9 @@
 /* Palabras que se escriben letra por letra. */
+.palabra-animada {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .letra {
   display: inline-block;
   opacity: 0;

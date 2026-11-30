@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 // Muestra los .reveal y .letra cuando cruzan el borde inferior de la
-// pantalla (5% por encima del borde). Se repite cada vez que entran.
+// pantalla (5% por encima del borde). Cada elemento se anima una sola vez.
 export default function useReveal() {
   useEffect(() => {
     let observer;
@@ -24,10 +24,9 @@ export default function useReveal() {
       observer = new IntersectionObserver(
         (entradas) => {
           entradas.forEach((entrada) => {
-            entrada.target.classList.toggle(
-              "is-visible",
-              entrada.isIntersecting,
-            );
+            if (!entrada.isIntersecting) return;
+            entrada.target.classList.add("is-visible");
+            observer.unobserve(entrada.target);
           });
         },
         { root: null, rootMargin: "0px 0px -5% 0px", threshold: 0 },
