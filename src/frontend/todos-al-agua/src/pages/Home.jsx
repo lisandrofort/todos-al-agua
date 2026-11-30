@@ -6,7 +6,8 @@ import Eyebrow from "../ui/Eyebrow";
 import SectionHeading from "../ui/SectionHeading";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
-import useReveal from "../ui/useReveal";
+import PalabraAnimada from "../animaciones/PalabraAnimada";
+import useReveal from "../animaciones/useReveal";
 import { linksPara } from "../utils/navLinks";
 
 const navLinks = linksPara("home");
@@ -48,12 +49,12 @@ export default function Home() {
       <main>
         <section className="asoc-hero">
           <div className="container asoc-hero-inner">
-            <div className="asoc-hero-copy reveal">
+            <div className="asoc-hero-copy reveal animar-texto">
               <Eyebrow light dot>
                 Asociación Civil · Necochea
               </Eyebrow>
               <h1 className="text-title asoc-hero-title">
-                Inclusión que se hace todos los días
+                Inclusión que se hace <PalabraAnimada texto="todos los días" />
               </h1>
               <p className="text-subtitle asoc-hero-subtitle">
                 Cantina, panificadora y huerta: tres espacios para aprender,
@@ -73,10 +74,7 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <div
-              className="asoc-hero-art reveal reveal--delay-1"
-              aria-hidden="true"
-            >
+            <div className="asoc-hero-art reveal animar-logo" aria-hidden="true">
               <img
                 src="/asociacion-civil-todos-al-agua-transparente.png"
                 alt=""
@@ -90,15 +88,16 @@ export default function Home() {
         <section className="section" id="areas">
           <div className="container">
             <SectionHeading
-              className="reveal"
+              className="reveal animar-titulo"
               eyebrow="Nuestro trabajo"
               title="Tres espacios, un mismo propósito"
               description="Cada área es una oportunidad para que personas con discapacidad aprendan un oficio, trabajen y sean parte de la comunidad."
             />
+            <div className="reveal animar-linea asoc-linea" aria-hidden="true" />
             <div className="asoc-areas">
               {areas.map((area, indice) => (
                 <article
-                  className={`asoc-area reveal${
+                  className={`asoc-area reveal animar-tarjeta${
                     indice ? ` reveal--delay-${indice}` : ""
                   }`}
                   key={area.nombre}
@@ -120,13 +119,13 @@ export default function Home() {
 
         <section className="section section--soft" id="asociacion">
           <div className="container asoc-nosotros">
-            <div className="reveal">
+            <div className="reveal animar-titulo">
               <Eyebrow>La asociación</Eyebrow>
               <h2 className="text-subtitle">
                 Del apoyo al deporte a la inclusión laboral
               </h2>
             </div>
-            <div className="reveal reveal--delay-1">
+            <div className="reveal animar-texto">
               <p className="text-body">
                 La Asociación Civil Todos al Agua se creó para acompañar la
                 escuela municipal de natación adaptada. Con el tiempo amplió su
@@ -143,7 +142,7 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="reveal">
+        <div className="reveal animar-texto">
           <Contact />
         </div>
       </main>

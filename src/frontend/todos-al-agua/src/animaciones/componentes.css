@@ -1,0 +1,28 @@
+/* Combinaciones listas para usar: ir junto con .reveal en el JSX. */
+.animar-titulo {
+  transform: translateX(-40px);
+  transition-delay: 0.2s;
+}
+
+.animar-texto {
+  transform: translateY(30px);
+  transition-delay: 0.4s;
+}
+
+.animar-logo {
+  transform: translateX(40px);
+  transition-delay: 0.4s;
+}
+
+.animar-tarjeta {
+  transform: translateY(30px);
+}
+
+.animar-linea {
+  transform: scaleX(0);
+  transition-delay: 0.6s;
+}
+
+.animar-linea.is-visible {
+  transform: scaleX(1);
+}

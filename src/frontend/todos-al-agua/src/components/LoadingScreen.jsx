@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "./LoadingScreen.css";
 
 const ANIMACION_MS = 1200;
@@ -7,30 +7,27 @@ const FADE_MS = 400;
 export default function LoadingScreen() {
   const [visible, setVisible] = useState(true);
   const [saliendo, setSaliendo] = useState(false);
+  const temporizadores = useRef([]);
+
+  const cerrar = useCallback(() => {
+    temporizadores.current.forEach(clearTimeout);
+    setVisible(false);
+    window.dispatchEvent(new Event("taa:carga-fin"));
+  }, []);
 
   useEffect(() => {
-    const finAnimacion = setTimeout(() => {
-      setSaliendo(true);
-    }, ANIMACION_MS);
+    temporizadores.current = [
+      setTimeout(() => setSaliendo(true), ANIMACION_MS),
+      setTimeout(cerrar, ANIMACION_MS + FADE_MS),
+    ];
 
-    const finFade = setTimeout(() => {
-      setVisible(false);
-    }, ANIMACION_MS + FADE_MS);
-
-    function saltar() {
-      clearTimeout(finAnimacion);
-      clearTimeout(finFade);
-      setVisible(false);
-    }
-
-    document.addEventListener("keydown", saltar);
+    document.addEventListener("keydown", cerrar);
 
     return () => {
-      clearTimeout(finAnimacion);
-      clearTimeout(finFade);
-      document.removeEventListener("keydown", saltar);
+      temporizadores.current.forEach(clearTimeout);
+      document.removeEventListener("keydown", cerrar);
     };
-  }, []);
+  }, [cerrar]);
 
   if (!visible) return null;
 
@@ -39,7 +36,7 @@ export default function LoadingScreen() {
       className={`loading-screen${saliendo ? " is-saliendo" : ""}`}
       role="status"
       aria-live="polite"
-      onClick={() => setVisible(false)}
+      onClick={cerrar}
     >
       <div className="loading-contenido">
         <img

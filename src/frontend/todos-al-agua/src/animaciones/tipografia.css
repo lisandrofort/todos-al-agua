@@ -1,0 +1,20 @@
+/* Palabras que se escriben letra por letra. */
+.letra {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+
+.letra.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letra.letra {
+    transition-duration: 0.5s !important;
+  }
+}

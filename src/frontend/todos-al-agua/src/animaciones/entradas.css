@@ -1,0 +1,9 @@
+/* Desde dónde aparece cada elemento. */
+.reveal--arriba { transform: translateY(30px); }
+.reveal--izquierda { transform: translateX(-40px); }
+.reveal--derecha { transform: translateX(40px); }
+.reveal--linea { transform: scaleX(0); }
+
+.reveal--linea.is-visible {
+  transform: scaleX(1);
+}
