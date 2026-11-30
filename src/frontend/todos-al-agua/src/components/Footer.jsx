@@ -72,7 +72,7 @@ export default function Footer({ links }) {
             <h3>Seguinos en redes</h3>
             <div className="footer-redes">
               <a
-                href="https://www.instagram.com/cantina_elmuelle/"
+                href="https://www.instagram.com/cantinaelmuelle/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -80,7 +80,7 @@ export default function Footer({ links }) {
                 <InstagramIcon />
               </a>
               <a
-                href="https://www.facebook.com/cantinaelmuelle/"
+                href="https://www.facebook.com/cantinaelmuelle"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
