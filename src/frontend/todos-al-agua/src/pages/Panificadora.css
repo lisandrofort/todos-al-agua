@@ -56,7 +56,10 @@ html {
 }
 
 .pan-hero {
-  padding: 80px 0 90px;
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - 76px);
+  padding: 64px 0;
   background:
     radial-gradient(circle at 85% 12%, rgba(255, 255, 255, 0.25), transparent 36%),
     linear-gradient(135deg, #6f4a2f, var(--color-cantina-terracotta) 65%, #d8a13c);

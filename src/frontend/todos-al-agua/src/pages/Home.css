@@ -73,7 +73,10 @@ body {
 .asoc-hero {
   position: relative;
   overflow: hidden;
-  padding: 86px 0 96px;
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - 76px);
+  padding: 64px 0;
   background:
     radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.24), transparent 36%),
     linear-gradient(135deg, #004b91 0%, var(--color-primary) 52%, var(--color-background) 100%);
