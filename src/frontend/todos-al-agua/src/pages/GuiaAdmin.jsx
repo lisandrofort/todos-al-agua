@@ -4,7 +4,6 @@ import {
   LeafIcon,
   PlateIcon,
   StarIcon,
-  WavesIcon,
 } from "../ui/icons";
 import "./GuiaAdmin.css";
 
@@ -215,7 +214,7 @@ export default function GuiaAdmin() {
           ))}
         </div>
         <div className="guia-flujo">
-          <span><WavesIcon /> Panel de menú</span>
+          <span><PlateIcon /> Panel de menú</span>
           <b>→</b>
           <span><CheckCircleIcon /> Guardar cambios</span>
           <b>→</b>

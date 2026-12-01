@@ -6,7 +6,7 @@ import "./MenuHighlights.css";
 
 const highlightIcons = {
   Pastas: <PastaIcon />,
-  "De Mar": <FishIcon />,
+  De_Mar: <FishIcon />,
   Pizzas: <PizzaIcon />,
   Celiacos: <LeafIcon />,
 };
@@ -52,7 +52,7 @@ export default function MenuHighlights() {
                 description={category.description}
                 tag={category.tag}
                 tone={category.tone}
-                icon={highlightIcons[category.categoria]}
+                icon={highlightIcons[category.categoria.replaceAll(" ", "_")]}
               />
             ))}
           </div>

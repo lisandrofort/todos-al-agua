@@ -1,20 +1,17 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Utensils } from "lucide-react";
-import EmpanadaIcon from "./EmpanadaIcon";
-import { iconoPorClave } from "./iconosCarta";
+import { ICONOS_CARTA } from "./iconosCarta";
 
-const COMPONENTES = {
-  empanada: EmpanadaIcon,
-  utensils: Utensils,
-};
+const COMPONENTES = Object.fromEntries(
+  ICONOS_CARTA.map(({ clave, icono }) => [clave, icono]),
+);
 
 export default function IconoCarta({ clave, className }) {
-  const icono = iconoPorClave(clave);
+  const icono = COMPONENTES[clave] ?? COMPONENTES["plate-wheat"];
 
   if (icono?.prefix) {
     return <FontAwesomeIcon icon={icono} className={className} />;
   }
 
-  const Componente = COMPONENTES[clave] ?? EmpanadaIcon;
+  const Componente = icono;
   return <Componente className={className} />;
 }

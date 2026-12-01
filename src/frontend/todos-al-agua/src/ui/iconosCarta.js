@@ -8,7 +8,6 @@ import {
   faCookieBite,
   faCow,
   faDrumstickBite,
-  faFish,
   faGlassWater,
   faHotdog,
   faJarWheat,
@@ -18,16 +17,21 @@ import {
   faPlateWheat,
   faWheatAwnCircleExclamation,
   faWineGlass,
-} from "@fortawesome/free-solid-svg-icons";
-import { Utensils } from "lucide-react";
-import EmpanadaIcon from "./EmpanadaIcon";
+  FishIcon,
+  Utensils,
+  EmpanadaIcon,
+} from "./icons";
 
 export const ICONOS_CARTA = [
   { clave: "bowl-food", etiqueta: "Bol de comida", icono: faBowlFood },
   { clave: "jar-wheat", etiqueta: "Frasco / salsa", icono: faJarWheat },
-  { clave: "fish", etiqueta: "Pescado", icono: faFish },
+  { clave: "fish", etiqueta: "Pescado", icono: FishIcon },
   { clave: "empanada", etiqueta: "Empanada", icono: EmpanadaIcon },
-  { clave: "wheat-awn-circle-exclamation", etiqueta: "Sin TACC", icono: faWheatAwnCircleExclamation },
+  {
+    clave: "wheat-awn-circle-exclamation",
+    etiqueta: "Sin TACC",
+    icono: faWheatAwnCircleExclamation,
+  },
   { clave: "pizza-slice", etiqueta: "Pizza", icono: faPizzaSlice },
   { clave: "leaf", etiqueta: "Hoja / ensalada", icono: faLeaf },
   { clave: "utensils", etiqueta: "Cubiertos", icono: Utensils },
