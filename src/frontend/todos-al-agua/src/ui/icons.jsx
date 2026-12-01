@@ -1,4 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
+import { useId } from "react";
+
 // Un solo lugar para los iconos del sitio.
 // Los SVG propios se definen acá; los de librería se re-exportan
 // para que el resto de la app siempre importe desde este archivo.
@@ -22,8 +24,77 @@ export {
   faWheatAwnCircleExclamation,
   faWineGlass,
 } from "@fortawesome/free-solid-svg-icons";
+
 export { Utensils } from "lucide-react";
-export { default as EmpanadaIcon } from "./EmpanadaIcon";
+
+/* dumplings by Victor Berbel
+Source: https://www.svgrepo.com/svg/316966/dumplings/
+License: PD — https://www.svgrepo.com/page/licensing/#PD
+Author/source link: https://dribbble.com/victorbrb
+ Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools  */
+export function EmpanadaIcon(props) {
+  const id = useId();
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 -7.81 35.627 35.627"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
+      <g
+        id={id + "-1"}
+        data-name="Frame 22"
+        transform="translate(-10.187 -18)"
+      >
+        <path
+          id={id + "-2"}
+          data-name="Path 139"
+          d="M28,20A16.024,16.024,0,0,0,12.2,33.51a1.126,1.126,0,0,0,.98,1.269A77.778,77.778,0,0,0,28,36a77.778,77.778,0,0,0,14.819-1.221,1.126,1.126,0,0,0,.98-1.269A16.024,16.024,0,0,0,28,20ZM10.226,33.2a17.993,17.993,0,0,1,35.549,0,3.124,3.124,0,0,1-2.569,3.545A79.735,79.735,0,0,1,28,38a79.736,79.736,0,0,1-15.206-1.259A3.124,3.124,0,0,1,10.226,33.2Z"
+          fill="#2d2d2d"
+          fillRule="evenodd"
+        />
+        <path
+          id={id + "-3"}
+          data-name="Path 140"
+          d="M28,23a1,1,0,0,1,1,1v4a1,1,0,0,1-2,0V24A1,1,0,0,1,28,23Z"
+          fill="#2d2d2d"
+          fillRule="evenodd"
+        />
+        <path
+          id={id + "-4"}
+          data-name="Path 141"
+          d="M21.5,24.742a1,1,0,0,1,1.366.366l2,3.464a1,1,0,1,1-1.732,1l-2-3.464A1,1,0,0,1,21.5,24.742Z"
+          fill="#2d2d2d"
+          fillRule="evenodd"
+        />
+        <path
+          id={id + "-5"}
+          data-name="Path 142"
+          d="M16.742,29.5a1,1,0,0,1,1.366-.366l3.464,2a1,1,0,1,1-1,1.732l-3.464-2A1,1,0,0,1,16.742,29.5Z"
+          fill="#2d2d2d"
+          fillRule="evenodd"
+        />
+        <path
+          id={id + "-6"}
+          data-name="Path 143"
+          d="M34.5,24.742a1,1,0,0,1,.366,1.366l-2,3.464a1,1,0,1,1-1.732-1l2-3.464A1,1,0,0,1,34.5,24.742Z"
+          fill="#2d2d2d"
+          fillRule="evenodd"
+        />
+        <path
+          id={id + "-7"}
+          data-name="Path 144"
+          d="M39.258,29.5a1,1,0,0,1-.366,1.366l-3.464,2a1,1,0,0,1-1-1.732l3.464-2A1,1,0,0,1,39.258,29.5Z"
+          fill="#2d2d2d"
+          fillRule="evenodd"
+        />
+      </g>
+    </svg>
+  );
+}
 
 function Icon({
   children,
