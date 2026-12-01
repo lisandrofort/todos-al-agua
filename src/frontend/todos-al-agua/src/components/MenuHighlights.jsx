@@ -1,7 +1,6 @@
 import { featuredCategories } from "../data/cantinaMenu";
 import ActivityCard from "../ui/ActivityCard";
 import Button from "../ui/Button";
-import Eyebrow from "../ui/Eyebrow";
 import { FishIcon, LeafIcon, PastaIcon, PizzaIcon } from "../ui/icons";
 import "./MenuHighlights.css";
 
@@ -18,9 +17,9 @@ export default function MenuHighlights() {
       <section className="menu-hero">
         <div className="container menu-hero-inner">
           <div className="menu-hero-copy">
-            <Eyebrow light dot>
+            <p className="etiqueta">
               Cantina inclusiva · Rowing Club El Muelle
-            </Eyebrow>
+            </p>
             <h1 className="menu-hero-title">Sabores para compartir</h1>
             <p className="menu-hero-text">
               La cantina de Todos al Agua en Necochea. Pastas caseras, pizzas al

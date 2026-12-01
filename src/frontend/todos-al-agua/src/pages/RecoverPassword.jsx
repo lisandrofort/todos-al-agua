@@ -53,7 +53,6 @@ export default function RecoverPassword() {
           <section className="login-intro" aria-labelledby="recover-intro-title">
             <Logo />
 
-            <p className="login-eyebrow">Todos al Agua Necochea</p>
             <h1 id="recover-intro-title" className="text-title">
               Recuperá tu contraseña
             </h1>

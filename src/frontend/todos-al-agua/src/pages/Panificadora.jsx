@@ -3,7 +3,6 @@ import "./Panificadora.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Button from "../ui/Button";
-import Eyebrow from "../ui/Eyebrow";
 import SectionHeading from "../ui/SectionHeading";
 import ContactDetails from "../ui/ContactDetails";
 import ContactForm from "../components/ContactForm";
@@ -63,9 +62,7 @@ export default function Panificadora() {
         <section className="pan-hero">
           <div className="container pan-hero-inner">
             <div>
-              <Eyebrow light dot>
-                Proyecto inclusivo · Flor de Pan
-              </Eyebrow>
+              <p className="etiqueta">Proyecto inclusivo · Flor de Pan</p>
               <h1 className="text-title pan-hero-title">
                 Panificados sin TACC, hechos con dedicación
               </h1>
@@ -94,7 +91,7 @@ export default function Panificadora() {
         <section className="section" id="productos">
           <div className="container">
             <SectionHeading
-              eyebrow="Nuestra producción"
+              etiqueta="Nuestra producción"
               title="Lo que elaboramos"
               description="Toda la producción es sin TACC. Consultá disponibilidad y precios directamente al teléfono 2262-50-9574."
             />
@@ -143,7 +140,7 @@ export default function Panificadora() {
         <section className="section section--soft">
           <div className="container pan-donde">
             <div>
-              <Eyebrow>Dónde encontrarlos</Eyebrow>
+              <p className="etiqueta">Dónde encontrarlos</p>
               <h2 className="text-subtitle">Venta directa y ferias</h2>
               <p className="text-body">
                 Los panificados se venden los fines de semana y feriados en la
@@ -168,7 +165,7 @@ export default function Panificadora() {
           <div className="container">
             <div className="contact-card">
               <div className="contact-copy">
-                <Eyebrow light>Pedidos</Eyebrow>
+                <p className="etiqueta">Pedidos</p>
                 <h2 className="text-subtitle contact-title">
                   ¿Querés hacer un pedido o sumar tu comercio?
                 </h2>

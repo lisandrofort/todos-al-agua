@@ -33,7 +33,6 @@ export default function Admin() {
         <div className="container admin-layout">
           <div className="admin-heading">
             <div>
-              <p className="admin-eyebrow">Todos al Agua Necochea</p>
               <h1 className="text-title">Panel de administración</h1>
               <p className="admin-subtitle">
                 Sesión de <strong>{user?.email}</strong>

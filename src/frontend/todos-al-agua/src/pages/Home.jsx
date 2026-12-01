@@ -2,7 +2,6 @@ import "../theme.css";
 import "./Home.css";
 import Header from "../components/Header";
 import Button from "../ui/Button";
-import Eyebrow from "../ui/Eyebrow";
 import SectionHeading from "../ui/SectionHeading";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
@@ -50,9 +49,7 @@ export default function Home() {
         <section className="asoc-hero">
           <div className="container asoc-hero-inner">
             <div className="asoc-hero-copy reveal animar-texto">
-              <Eyebrow light dot>
-                Asociación Civil · Necochea
-              </Eyebrow>
+              <p className="etiqueta">Asociación Civil · Necochea</p>
               <h1 className="text-title asoc-hero-title">
                 Inclusión que se hace <PalabraAnimada texto="todos los días" />
               </h1>
@@ -89,7 +86,7 @@ export default function Home() {
           <div className="container">
             <SectionHeading
               className="reveal animar-titulo"
-              eyebrow="Nuestro trabajo"
+              etiqueta="Nuestro trabajo"
               title="Tres espacios, un mismo propósito"
               description="Cada área es una oportunidad para que personas con discapacidad aprendan un oficio, trabajen y sean parte de la comunidad."
             />
@@ -120,7 +117,7 @@ export default function Home() {
         <section className="section section--soft" id="asociacion">
           <div className="container asoc-nosotros">
             <div className="reveal animar-titulo">
-              <Eyebrow>La asociación</Eyebrow>
+              <p className="etiqueta">La asociación</p>
               <h2 className="text-subtitle">
                 Del apoyo al deporte a la inclusión laboral
               </h2>

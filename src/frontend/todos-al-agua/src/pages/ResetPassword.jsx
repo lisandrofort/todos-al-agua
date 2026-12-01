@@ -66,7 +66,6 @@ export default function ResetPassword() {
           <section className="login-intro" aria-labelledby="reset-intro-title">
             <Logo />
 
-            <p className="login-eyebrow">Todos al Agua Necochea</p>
             <h1 id="reset-intro-title" className="text-title">
               Nueva contraseña
             </h1>

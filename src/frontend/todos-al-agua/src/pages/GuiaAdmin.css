@@ -21,15 +21,6 @@
   overflow: hidden;
 }
 
-.guia-eyebrow {
-  margin: 0 0 10px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
-}
-
 .guia-hero-title {
   max-width: 18ch;
   margin: 0;

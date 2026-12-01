@@ -88,8 +88,8 @@ html {
   background: rgba(255, 248, 238, 0.16);
 }
 
-.cantina .section-heading .eyebrow,
-.cantina .split-copy .eyebrow {
+.cantina .section-heading .etiqueta,
+.cantina .split-copy .etiqueta {
   color: var(--color-cantina-terracotta);
 }
 

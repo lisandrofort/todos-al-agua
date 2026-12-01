@@ -1,5 +1,4 @@
 import Button from "../ui/Button";
-import Eyebrow from "../ui/Eyebrow";
 import FeatureList from "../ui/FeatureList";
 import ScheduleCard from "../ui/ScheduleCard";
 import "./Teaching.css";
@@ -21,7 +20,7 @@ export default function HuertaInfo() {
     <section className="section" id="nosotros">
       <div className="container split">
         <div className="split-copy">
-          <Eyebrow>Nuestra huerta</Eyebrow>
+          <p className="etiqueta">Nuestra huerta</p>
           <h2 className="text-subtitle">
             Un proyecto de inclusión que produce y aprende
           </h2>

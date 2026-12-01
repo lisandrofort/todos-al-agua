@@ -59,6 +59,22 @@
 /* =========================================
    2. REGLAS DE TIPOGRAFÍA
    ========================================= */
+.etiqueta {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.asoc-hero .etiqueta,
+.pan-hero .etiqueta,
+.menu-hero .etiqueta,
+.huerta-intro .etiqueta,
+.contact-copy .etiqueta {
+  color: rgba(255, 255, 255, 0.85);
+}
+
 .text-title {
   font-size: 48px;
   font-weight: 600;

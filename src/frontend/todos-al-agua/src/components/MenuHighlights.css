@@ -21,15 +21,6 @@
   gap: 48px;
 }
 
-.menu-hero .eyebrow {
-  color: rgba(255, 248, 238, 0.82);
-}
-
-.menu-hero .eyebrow-dot {
-  background: var(--color-cantina-gold);
-  box-shadow: 0 0 0 5px rgba(216, 161, 60, 0.2);
-}
-
 .menu-hero-title {
   margin-top: 16px;
   max-width: 17ch;

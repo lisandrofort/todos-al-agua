@@ -1,6 +1,5 @@
 import ContactDetails from "../ui/ContactDetails";
 import ContactForm from "./ContactForm";
-import Eyebrow from "../ui/Eyebrow";
 import { ClockIcon, MailIcon, PinIcon } from "../ui/icons";
 import "./Contact.css";
 
@@ -28,7 +27,7 @@ export default function CantinaContact() {
       <div className="container">
         <div className="contact-card">
           <div className="contact-copy">
-            <Eyebrow light>Pedidos</Eyebrow>
+            <p className="etiqueta">Pedidos</p>
             <h2 className="text-subtitle contact-title">
               ¿Te quedaste con ganas de probar algo?
             </h2>

@@ -130,7 +130,6 @@ export default function GuiaAdmin() {
     <section className="guia">
       <header className="guia-hero">
         <div className="guia-hero-copy">
-          <p className="guia-eyebrow">Guía rápida · Todos al Agua</p>
           <h2 className="guia-hero-title">Hacé tu trabajo en el panel sin vueltas</h2>
           <p className="guia-hero-text">
             Cuatro cosas nomás: entrar, saber qué podés hacer, manejar usuarios y

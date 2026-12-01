@@ -1,6 +1,5 @@
 import ContactDetails from "../ui/ContactDetails";
 import ContactForm from "./ContactForm";
-import Eyebrow from "../ui/Eyebrow";
 import { ClockIcon, MailIcon, PinIcon } from "../ui/icons";
 import "./Contact.css";
 
@@ -28,7 +27,7 @@ export default function HuertaContact() {
       <div className="container">
         <div className="contact-card">
           <div className="contact-copy">
-            <Eyebrow light>Contacto</Eyebrow>
+            <p className="etiqueta">Contacto</p>
             <h2 className="text-subtitle contact-title">
               ¿Querés visitar la huerta o hacer una consulta?
             </h2>

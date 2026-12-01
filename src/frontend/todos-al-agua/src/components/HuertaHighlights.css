@@ -26,15 +26,6 @@
   position: relative;
 }
 
-.huerta-intro .eyebrow {
-  color: rgba(251, 250, 243, 0.82);
-}
-
-.huerta-intro .eyebrow-dot {
-  background: var(--color-huerta-gold);
-  box-shadow: 0 0 0 5px rgba(216, 161, 60, 0.2);
-}
-
 .huerta-intro-title {
   margin-top: 14px;
   font-size: clamp(36px, 5.4vw, 60px);

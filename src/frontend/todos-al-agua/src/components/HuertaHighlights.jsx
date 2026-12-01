@@ -1,7 +1,6 @@
 import { featuredItems } from "../data/huerta";
 import ActivityCard from "../ui/ActivityCard";
 import Button from "../ui/Button";
-import Eyebrow from "../ui/Eyebrow";
 import { BasketIcon, LeafIcon, SproutIcon, StoreIcon } from "../ui/icons";
 import "./HuertaHighlights.css";
 
@@ -17,9 +16,7 @@ export default function HuertaHighlights() {
     <section className="section huerta-highlights" id="inicio">
       <div className="container">
         <div className="huerta-intro">
-          <Eyebrow light dot>
-            Huerta · Todos al Agua
-          </Eyebrow>
+          <p className="etiqueta">Huerta · Todos al Agua</p>
           <h1 className="huerta-intro-title">Cultivamos comunidad</h1>
           <p className="huerta-intro-text">
             Vivero, huerta y panificados sin TACC: un proyecto de Todos al Agua

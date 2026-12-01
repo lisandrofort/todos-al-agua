@@ -25,7 +25,7 @@ export default function MenuList() {
     <section className="section section--soft" id="menu">
       <div className="container">
         <SectionHeading
-          eyebrow="Menú completo"
+          etiqueta="Menú completo"
           title="Toda la carta de la cantina inclusiva"
           description="Precios en pesos argentinos. Consultanos por disponibilidad, platos del día y opciones sin TACC."
         />

@@ -25,7 +25,6 @@ export default function NotFound() {
       <main className="admin-main">
         <div className="container">
           <div className="sin-acceso">
-            <span className="admin-eyebrow">Error 404</span>
             <h1 className="text-title">Página no encontrada</h1>
             <p className="admin-panel-copy">
               {from ? (

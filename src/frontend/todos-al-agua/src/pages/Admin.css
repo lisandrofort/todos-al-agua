@@ -42,14 +42,6 @@
   margin-inline: auto;
 }
 
-.admin-eyebrow {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--admin-accent-bright);
-}
-
 .admin-page .text-title {
   color: var(--color-primary);
 }

@@ -1,5 +1,4 @@
 import Button from "../ui/Button";
-import Eyebrow from "../ui/Eyebrow";
 import FeatureList from "../ui/FeatureList";
 import ScheduleCard from "../ui/ScheduleCard";
 import "./Teaching.css";
@@ -21,7 +20,7 @@ export default function CantinaInfo() {
     <section className="section" id="nosotros">
       <div className="container split">
         <div className="split-copy">
-          <Eyebrow>Nuestra cantina</Eyebrow>
+          <p className="etiqueta">Nuestra cantina</p>
           <h2 className="text-subtitle">
             Comida casera, hecha para compartir
           </h2>

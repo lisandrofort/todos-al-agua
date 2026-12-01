@@ -121,7 +121,6 @@ export default function Register() {
           <section className="login-intro" aria-labelledby="register-intro-title">
             <Logo />
 
-            <p className="login-eyebrow">Todos al Agua Necochea</p>
             <h1 id="register-intro-title" className="text-title">
               Sumate a la comunidad
             </h1>

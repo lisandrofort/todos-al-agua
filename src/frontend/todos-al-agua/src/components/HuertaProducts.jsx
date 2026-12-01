@@ -7,7 +7,7 @@ export default function HuertaProducts() {
     <section className="section section--soft" id="productos">
       <div className="container">
         <SectionHeading
-          eyebrow="Producción"
+          etiqueta="Producción"
           title="Lo que cultivan y elaboran"
           description="Plantines, semillas y panificados sin TACC del proyecto Flor de Pan. No publicamos precios: consultalos directamente según temporada y disponibilidad."
         />
