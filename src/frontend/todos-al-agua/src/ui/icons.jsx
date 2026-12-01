@@ -27,11 +27,11 @@ export {
 
 export { Utensils } from "lucide-react";
 
-/* dumplings by Victor Berbel
-Source: https://www.svgrepo.com/svg/316966/dumplings/
-License: PD — https://www.svgrepo.com/page/licensing/#PD
-Author/source link: https://dribbble.com/victorbrb
- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools  */
+/* Ícono de empanada, basado en un dibujo de dumplings de Victor Berbel.
+   Fuente: https://www.svgrepo.com/svg/316966/dumplings/
+   Licencia: dominio público — https://www.svgrepo.com/page/licensing/#PD
+   Autor: https://dribbble.com/victorbrb
+   Subido a SVG Repo (www.svgrepo.com) con SVG Repo Mixer Tools. */
 export function EmpanadaIcon(props) {
   const id = useId();
   return (
