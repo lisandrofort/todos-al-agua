@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { apiMenu } from "../api/client";
 import { formatPrice } from "../utils/formatPrice";
-import menuData from "../data/menu.json";
 import SectionHeading from "../ui/SectionHeading";
 import { categoriaVisual } from "../ui/menuCategorias";
 import IconoCarta from "../ui/IconoCarta";
@@ -21,14 +20,31 @@ function ItemPrice({ item }) {
 }
 
 export default function MenuList() {
-  // La carta se trae sola al abrir la página.
-  const [menu, setMenu] = useState(menuData.menu);
+  const [menu, setMenu] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState(false);
+  const [intento, setIntento] = useState(0);
 
   useEffect(() => {
-    apiMenu.getAll().then((data) => {
-      if (Array.isArray(data) && data.length) setMenu(data);
-    }).catch(() => {});
-  }, []);
+    let activo = true;
+
+    apiMenu
+      .getAll()
+      .then((data) => {
+        if (!activo) return;
+        setMenu(Array.isArray(data) ? data : []);
+      })
+      .catch(() => {
+        if (activo) setError(true);
+      })
+      .finally(() => {
+        if (activo) setCargando(false);
+      });
+
+    return () => {
+      activo = false;
+    };
+  }, [intento]);
 
   return (
     <section className="section section--soft" id="menu">
@@ -39,55 +55,89 @@ export default function MenuList() {
           description="Precios en pesos argentinos. Consultanos por disponibilidad, platos del día y opciones sin TACC."
         />
 
-        <div className="menu-grid">
-          {menu.map((category) => {
-            const visual = categoriaVisual(category.categoria);
-            const claveIcono = category.icono || "";
-            return (
-            <article
-              className="menu-category"
-              key={category.categoria}
-              style={{
-                "--cat-color": category.color || visual.color,
-                "--cat-fondo": visual.fondo,
+        {cargando && (
+          <div className="menu-estado" role="status">
+            <span className="menu-spinner" aria-hidden="true" />
+            <p>Cargando carta…</p>
+          </div>
+        )}
+
+        {!cargando && error && (
+          <div className="menu-estado" role="alert">
+            <p>No se pudo cargar la carta. Intentá de nuevo más tarde.</p>
+            <button
+              className="btn btn-primary"
+              type="button"
+              onClick={() => {
+                setCargando(true);
+                setError(false);
+                setIntento((n) => n + 1);
               }}
             >
-              <div className="menu-category-cabecera">
-                {claveIcono && (
-                  <span className="menu-category-icono" data-icono={claveIcono}>
-                    <IconoCarta clave={claveIcono} />
-                  </span>
-                )}
-                <div>
-                  <h3>{category.categoria}</h3>
+              Reintentar
+            </button>
+          </div>
+        )}
 
-                  {category.nota_guarnicion && (
-                    <p className="menu-category-note">{category.nota_guarnicion}</p>
-                  )}
-                </div>
-              </div>
+        {!cargando && !error && menu.length === 0 && (
+          <div className="menu-estado">
+            <p>Todavía no hay platos en la carta.</p>
+          </div>
+        )}
 
-              <ul className="menu-items">
-                {category.items.map((item) => (
-                  <li className="menu-item" key={item.nombre}>
-                    <div className="menu-item-info">
-                      <p className="menu-item-name">{item.nombre}</p>
-                      {item.descripcion && (
-                        <p className="menu-item-desc">{item.descripcion}</p>
-                      )}
-                      {item.promocion && (
-                        <span className="menu-promo">{item.promocion}</span>
+        {!cargando && !error && menu.length > 0 && (
+          <div className="menu-grid">
+            {menu.map((category) => {
+              const visual = categoriaVisual(category.categoria);
+              const claveIcono = category.icono || "";
+              return (
+                <article
+                  className="menu-category"
+                  key={category.categoria}
+                  style={{
+                    "--cat-color": category.color || visual.color,
+                    "--cat-fondo": visual.fondo,
+                  }}
+                >
+                  <div className="menu-category-cabecera">
+                    {claveIcono && (
+                      <span className="menu-category-icono" data-icono={claveIcono}>
+                        <IconoCarta clave={claveIcono} />
+                      </span>
+                    )}
+                    <div>
+                      <h3>{category.categoria}</h3>
+
+                      {category.nota_guarnicion && (
+                        <p className="menu-category-note">
+                          {category.nota_guarnicion}
+                        </p>
                       )}
                     </div>
+                  </div>
 
-                    <ItemPrice item={item} />
-                  </li>
-                ))}
-              </ul>
-            </article>
-            );
-          })}
-        </div>
+                  <ul className="menu-items">
+                    {category.items.map((item) => (
+                      <li className="menu-item" key={item.nombre}>
+                        <div className="menu-item-info">
+                          <p className="menu-item-name">{item.nombre}</p>
+                          {item.descripcion && (
+                            <p className="menu-item-desc">{item.descripcion}</p>
+                          )}
+                          {item.promocion && (
+                            <span className="menu-promo">{item.promocion}</span>
+                          )}
+                        </div>
+
+                        <ItemPrice item={item} />
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

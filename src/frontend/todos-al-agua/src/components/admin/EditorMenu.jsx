@@ -28,7 +28,6 @@ export default function EditorMenu({ menu, setMenu, puedeEditar }) {
     removeCategory,
     handleSave,
     handleDiscard,
-    handleReset,
   } = useMenuEditor(menu, setMenu);
   const [iconosAbiertos, setIconosAbiertos] = useState(false);
 
@@ -236,14 +235,6 @@ export default function EditorMenu({ menu, setMenu, puedeEditar }) {
             disabled={saving}
           >
             Descartar cambios
-          </button>
-          <button
-            className="btn btn-danger"
-            type="button"
-            onClick={handleReset}
-            disabled={saving}
-          >
-            Restablecer menú original
           </button>
         </div>
       </fieldset>

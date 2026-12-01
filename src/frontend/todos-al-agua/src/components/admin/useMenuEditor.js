@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { apiMenu } from "../../api/client";
-import menuData from "../../data/menu.json";
 import { clone, normalizeForSave, validateMenu } from "../../utils/menuUtils";
 
 function idsDe(menu) {
@@ -196,29 +195,6 @@ export default function useMenuEditor(menu, setMenu) {
     setMessage({ type: "info", text: "Cambios descartados" });
   }
 
-  // Restablece la carta de ejemplo en el servidor, no solo en la pantalla.
-  async function handleReset() {
-    if (saving) return;
-    setSaving(true);
-    setMessage({ type: "info", text: "Restableciendo el menú..." });
-
-    try {
-      const original = normalizeForSave(menuData.menu);
-      const creadas = await Promise.all(original.map((c) => apiMenu.create(c)));
-      await Promise.all([...idsOriginales.current].map((id) => apiMenu.remove(id)));
-
-      idsOriginales.current = new Set(creadas.map((c) => c.id));
-      setMenu(creadas);
-      setDraft(clone(creadas));
-      setActiveCategory(0);
-      setMessage({ type: "success", text: "Menú original restablecido." });
-    } catch (e) {
-      setMessage({ type: "error", text: `No se pudo restablecer: ${e.message}` });
-    } finally {
-      setSaving(false);
-    }
-  }
-
   return {
     draft,
     selected,
@@ -238,6 +214,5 @@ export default function useMenuEditor(menu, setMenu) {
     removeCategory,
     handleSave,
     handleDiscard,
-    handleReset,
   };
 }
