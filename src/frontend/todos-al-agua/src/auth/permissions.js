@@ -29,7 +29,13 @@ export const PERMISOS_POR_ROL = {
 };
 
 export function permisosDeRol(rol) {
-  return PERMISOS_POR_ROL[rol] ?? PERMISOS_POR_ROL[ROLES.USUARIO];
+  const permisos = PERMISOS_POR_ROL[rol];
+
+  if (permisos === undefined || permisos === null) {
+    return PERMISOS_POR_ROL[ROLES.USUARIO];
+  }
+
+  return permisos;
 }
 
 export function destinoInicial(hasPermission) {
