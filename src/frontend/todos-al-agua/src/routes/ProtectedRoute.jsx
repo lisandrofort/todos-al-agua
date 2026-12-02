@@ -1,3 +1,7 @@
+// Ruta privada: exige sesión y, si se indica, un permiso concreto.
+// Sin sesión → /login (guardando la URL original); sin permiso → /404.
+// Se usa en routes/index.jsx para /admin y sus secciones
+// (usuarios, menú y huerta).
 import { Navigate, Outlet, useLocation } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 
