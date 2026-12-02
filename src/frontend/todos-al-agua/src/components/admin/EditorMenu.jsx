@@ -3,7 +3,7 @@ import CategorySidebar from "./CategorySidebar";
 import DishTable from "./DishTable";
 import DishCards from "./DishCards";
 import useMenuEditor from "./useMenuEditor";
-import { ICONOS_CARTA } from "../../ui/iconosCarta";
+import { ICONOS_CARTA } from "../../ui/icons";
 import IconoCarta from "../../ui/IconoCarta";
 import { categoriaVisual } from "../../ui/menuCategorias";
 

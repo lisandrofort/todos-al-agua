@@ -4,7 +4,7 @@ import { useId } from "react";
 // Un solo lugar para los iconos del sitio.
 // Los SVG propios se definen acá; los de librería se re-exportan
 // para que el resto de la app siempre importe desde este archivo.
-export {
+import {
   faBacon,
   faBeerMugEmpty,
   faBowlFood,
@@ -24,8 +24,29 @@ export {
   faWheatAwnCircleExclamation,
   faWineGlass,
 } from "@fortawesome/free-solid-svg-icons";
+import { Utensils } from "lucide-react";
 
-export { Utensils } from "lucide-react";
+export {
+  faBacon,
+  faBeerMugEmpty,
+  faBowlFood,
+  faBurger,
+  faCakeCandles,
+  faCloudMeatball,
+  faCookieBite,
+  faCow,
+  faDrumstickBite,
+  faGlassWater,
+  faHotdog,
+  faJarWheat,
+  faLeaf,
+  faMugHot,
+  faPizzaSlice,
+  faPlateWheat,
+  faWheatAwnCircleExclamation,
+  faWineGlass,
+  Utensils,
+};
 
 /* Ícono de empanada, basado en un dibujo de dumplings de Victor Berbel.
    Fuente: https://www.svgrepo.com/svg/316966/dumplings/
@@ -251,5 +272,40 @@ export function StoreIcon(props) {
       <path d="M9 19v-4h6v4" />
       <path d="M4 6h16" />
     </Icon>
+  );
+}
+
+// Opciones disponibles para las categorías de la carta.
+export const ICONOS_CARTA = [
+  { clave: "bowl-food", etiqueta: "Bol de comida", icono: faBowlFood },
+  { clave: "jar-wheat", etiqueta: "Frasco / salsa", icono: faJarWheat },
+  { clave: "fish", etiqueta: "Pescado", icono: FishIcon },
+  { clave: "empanada", etiqueta: "Empanada", icono: EmpanadaIcon },
+  {
+    clave: "wheat-awn-circle-exclamation",
+    etiqueta: "Sin TACC",
+    icono: faWheatAwnCircleExclamation,
+  },
+  { clave: "pizza-slice", etiqueta: "Pizza", icono: faPizzaSlice },
+  { clave: "leaf", etiqueta: "Hoja / ensalada", icono: faLeaf },
+  { clave: "utensils", etiqueta: "Cubiertos", icono: Utensils },
+  { clave: "plate-wheat", etiqueta: "Plato con trigo", icono: faPlateWheat },
+  { clave: "burger", etiqueta: "Hamburguesa", icono: faBurger },
+  { clave: "cow", etiqueta: "Carne vacuna", icono: faCow },
+  { clave: "drumstick-bite", etiqueta: "Pollo", icono: faDrumstickBite },
+  { clave: "bacon", etiqueta: "Cerdo / bacon", icono: faBacon },
+  { clave: "hotdog", etiqueta: "Sándwich", icono: faHotdog },
+  { clave: "cloud-meatball", etiqueta: "Medallón", icono: faCloudMeatball },
+  { clave: "cookie-bite", etiqueta: "Confitería", icono: faCookieBite },
+  { clave: "mug-hot", etiqueta: "Café", icono: faMugHot },
+  { clave: "cake-candles", etiqueta: "Postre", icono: faCakeCandles },
+  { clave: "wine-glass", etiqueta: "Vino", icono: faWineGlass },
+  { clave: "beer-mug-empty", etiqueta: "Cerveza", icono: faBeerMugEmpty },
+  { clave: "glass-water", etiqueta: "Bebida sin alcohol", icono: faGlassWater },
+];
+
+export function iconoPorClave(clave) {
+  return (
+    ICONOS_CARTA.find((item) => item.clave === clave)?.icono ?? faPlateWheat
   );
 }

@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { ICONOS_CARTA } from "./iconosCarta";
+import { ICONOS_CARTA } from "./icons";
 
 const COMPONENTES = Object.fromEntries(
   ICONOS_CARTA.map(({ clave, icono }) => [clave, icono]),
