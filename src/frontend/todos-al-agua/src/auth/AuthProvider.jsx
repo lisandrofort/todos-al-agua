@@ -68,7 +68,21 @@ export default function AuthProvider({ children }) {
   }, [expirarSesion]);
 
   const hasPermission = useCallback(
-    (permiso) => permisosDeRol(user?.rol).includes(permiso),
+    (permiso) => {
+      if (!user) {
+        return false;
+      }
+
+      const permisos = permisosDeRol(user.rol);
+
+      for (const item of permisos) {
+        if (item === permiso) {
+          return true;
+        }
+      }
+
+      return false;
+    },
     [user],
   );
 
