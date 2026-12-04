@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { apiMenu } from "../api/client";
-import menu from "../data/menu.json";
+import menuRespaldo from "../data/menu.json";
 
 // Expone el estado completo: ante un error o una respuesta inválida se muestra
 // la semilla; una lista vacía es un menú válido.
 export function useMenuState() {
-  const [menuActual, setMenuActual] = useState(menu.menu);
+  const [menuActual, setMenuActual] = useState(menuRespaldo.menu);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [usandoFallback, setUsandoFallback] = useState(false);
