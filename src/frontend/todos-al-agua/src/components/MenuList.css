@@ -109,6 +109,18 @@
   color: var(--color-cantina-muted);
 }
 
+.menu-item-detail {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(216, 161, 60, 0.22);
+  color: var(--color-cantina-brown-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
 .menu-item-price {
   flex: none;
   font-size: 13px;

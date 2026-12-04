@@ -96,7 +96,7 @@ export default function MenuList() {
                     let detalleAdicional = null;
                     if (item.promocion) {
                       detalleAdicional = (
-                        <p className="menu-item-desc">{item.promocion}</p>
+                        <span className="menu-item-detail">{item.promocion}</span>
                       );
                     }
 
