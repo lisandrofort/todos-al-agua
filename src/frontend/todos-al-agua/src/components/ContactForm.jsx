@@ -46,6 +46,39 @@ export default function ContactForm({ label = "Enviar mensaje" }) {
     }
   }
 
+  let errorNombre = null;
+  if (errors.nombre) {
+    errorNombre = <span className="contact-form-error">{errors.nombre}</span>;
+  }
+  let errorEmail = null;
+  if (errors.email) {
+    errorEmail = <span className="contact-form-error">{errors.email}</span>;
+  }
+  let errorMensaje = null;
+  if (errors.mensaje) {
+    errorMensaje = <span className="contact-form-error">{errors.mensaje}</span>;
+  }
+  let errorGeneral = null;
+  if (errors.general) {
+    errorGeneral = (
+      <p className="contact-form-error" role="alert">
+        {errors.general}
+      </p>
+    );
+  }
+  let mensajeEnviado = null;
+  if (sent) {
+    mensajeEnviado = (
+      <p className="contact-form-success" role="status">
+        ¡Gracias! Tu mensaje fue enviado. Te respondemos dentro de las 48 hs.
+      </p>
+    );
+  }
+  let textoBoton = label;
+  if (sending) {
+    textoBoton = "Enviando...";
+  }
+
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
       <div className="contact-form-field">
@@ -60,7 +93,7 @@ export default function ContactForm({ label = "Enviar mensaje" }) {
           onChange={handleChange}
           aria-invalid={Boolean(errors.nombre)}
         />
-        {errors.nombre && <span className="contact-form-error">{errors.nombre}</span>}
+        {errorNombre}
       </div>
 
       <div className="contact-form-field">
@@ -75,7 +108,7 @@ export default function ContactForm({ label = "Enviar mensaje" }) {
           onChange={handleChange}
           aria-invalid={Boolean(errors.email)}
         />
-        {errors.email && <span className="contact-form-error">{errors.email}</span>}
+        {errorEmail}
       </div>
 
       <div className="contact-form-field">
@@ -89,23 +122,15 @@ export default function ContactForm({ label = "Enviar mensaje" }) {
           onChange={handleChange}
           aria-invalid={Boolean(errors.mensaje)}
         />
-        {errors.mensaje && <span className="contact-form-error">{errors.mensaje}</span>}
+        {errorMensaje}
       </div>
 
-      {errors.general && (
-        <p className="contact-form-error" role="alert">
-          {errors.general}
-        </p>
-      )}
+      {errorGeneral}
 
-      {sent && (
-        <p className="contact-form-success" role="status">
-          ¡Gracias! Tu mensaje fue enviado. Te respondemos dentro de las 48 hs.
-        </p>
-      )}
+      {mensajeEnviado}
 
       <button className="btn btn-light btn-block" type="submit" disabled={sending}>
-        {sending ? "Enviando..." : label}
+        {textoBoton}
       </button>
     </form>
   );

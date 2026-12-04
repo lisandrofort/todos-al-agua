@@ -12,7 +12,11 @@ function decodificarToken(token) {
 
   try {
     const base64 = parte.replace(/-/g, "+").replace(/_/g, "/");
-    const relleno = base64.length % 4 ? "=".repeat(4 - (base64.length % 4)) : "";
+    const modulo = base64.length % 4;
+    let relleno = "";
+    if (modulo !== 0) {
+      relleno = "=".repeat(4 - modulo);
+    }
     const payload = JSON.parse(atob(base64 + relleno));
 
     if (

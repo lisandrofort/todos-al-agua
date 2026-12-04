@@ -1,10 +1,4 @@
-import {
-  CheckCircleIcon,
-  ClockIcon,
-  LeafIcon,
-  PlateIcon,
-  StarIcon,
-} from "../ui/icons";
+import { Icono } from "../ui/icons";
 import "./GuiaAdmin.css";
 
 function GuiaHero() {
@@ -96,7 +90,7 @@ const PASOS_CARTA = [
   {
     numero: "2",
     titulo: "Editá los platos",
-    texto: "Nombre, descripción, precio o precios chica/grande.",
+    texto: "Nombre, descripción, precio o detalle adicional.",
   },
   {
     numero: "3",
@@ -135,10 +129,10 @@ export default function GuiaAdmin() {
             mantener la carta al día.
           </p>
           <nav className="guia-chips" aria-label="Secciones de la guía">
-            <a href="#guia-roles"><CheckCircleIcon /> Tu rol</a>
-            <a href="#guia-usuarios"><StarIcon /> Usuarios</a>
-            <a href="#guia-carta"><PlateIcon /> La carta</a>
-            <a href="#guia-sesion"><ClockIcon /> Tu sesión</a>
+            <a href="#guia-roles"><Icono nombre="check-circle" /> Tu rol</a>
+            <a href="#guia-usuarios"><Icono nombre="star" /> Usuarios</a>
+            <a href="#guia-carta"><Icono nombre="plate" /> La carta</a>
+            <a href="#guia-sesion"><Icono nombre="clock" /> Tu sesión</a>
           </nav>
         </div>
         <GuiaHero />
@@ -153,23 +147,26 @@ export default function GuiaAdmin() {
           </div>
         </div>
         <div className="guia-roles">
-          {ROLES.map((rol) => (
-            <article className={`guia-rol guia-rol--${rol.color}`} key={rol.nombre}>
-              <span className="guia-rol-badge">{rol.nombre}</span>
-              <p>{rol.texto}</p>
-              <ul>
-                {rol.items.length ? (
-                  rol.items.map((item) => (
-                    <li key={item}>
-                      <CheckCircleIcon /> {item}
-                    </li>
-                  ))
-                ) : (
-                  <li className="guia-rol-vacio">Sin acceso al panel</li>
-                )}
-              </ul>
-            </article>
-          ))}
+          {ROLES.map((rol) => {
+            let items;
+            if (rol.items.length > 0) {
+              items = rol.items.map((item) => (
+                <li key={item}>
+                  <Icono nombre="check-circle" /> {item}
+                </li>
+              ));
+            } else {
+              items = <li className="guia-rol-vacio">Sin acceso al panel</li>;
+            }
+
+            return (
+              <article className={`guia-rol guia-rol--${rol.color}`} key={rol.nombre}>
+                <span className="guia-rol-badge">{rol.nombre}</span>
+                <p>{rol.texto}</p>
+                <ul>{items}</ul>
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -191,7 +188,7 @@ export default function GuiaAdmin() {
           ))}
         </div>
         <p className="guia-aviso">
-          <CheckCircleIcon />
+          <Icono nombre="check-circle" />
           Dar rol de administrador o eliminar una cuenta siempre pide confirmación.
         </p>
       </section>
@@ -214,11 +211,11 @@ export default function GuiaAdmin() {
           ))}
         </div>
         <div className="guia-flujo">
-          <span><PlateIcon /> Panel de menú</span>
+          <span><Icono nombre="plate" /> Panel de menú</span>
           <b>→</b>
-          <span><CheckCircleIcon /> Guardar cambios</span>
+          <span><Icono nombre="check-circle" /> Guardar cambios</span>
           <b>→</b>
-          <span><PlateIcon /> Carta pública</span>
+          <span><Icono nombre="plate" /> Carta pública</span>
         </div>
       </section>
 
@@ -232,17 +229,17 @@ export default function GuiaAdmin() {
         </div>
         <div className="guia-linea">
           <div className="guia-linea-punto">
-            <span className="guia-linea-icono"><CheckCircleIcon /></span>
+            <span className="guia-linea-icono"><Icono nombre="check-circle" /></span>
             <strong>Ingresás</strong>
             <small>15 min de sesión</small>
           </div>
           <div className="guia-linea-punto">
-            <span className="guia-linea-icono"><ClockIcon /></span>
+            <span className="guia-linea-icono"><Icono nombre="clock" /></span>
             <strong>8 min sin actividad</strong>
             <small>Aparece el aviso con cuenta regresiva</small>
           </div>
           <div className="guia-linea-punto">
-            <span className="guia-linea-icono"><LeafIcon /></span>
+            <span className="guia-linea-icono"><Icono nombre="leaf" /></span>
             <strong>10 min sin actividad</strong>
             <small>Se cierra y volvés al inicio</small>
           </div>

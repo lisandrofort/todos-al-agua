@@ -62,7 +62,11 @@ export default function Register() {
     const timer = setTimeout(async () => {
       try {
         const { exists } = await apiAuth.emailExists(email);
-        setEmailStatus(exists ? "taken" : "available");
+        let estado = "available";
+        if (exists) {
+          estado = "taken";
+        }
+        setEmailStatus(estado);
       } catch {
         setEmailStatus(null);
       }
@@ -93,8 +97,13 @@ export default function Register() {
     setErrors({});
     try {
       await apiAuth.register(form.name.trim(), form.email.trim(), form.password);
+
+      let desde = null;
+      if (location.state !== null && location.state !== undefined) {
+        desde = location.state.from;
+      }
       navigate("/login", {
-        state: { registered: true, from: location.state?.from },
+        state: { registered: true, from: desde },
       });
     } catch (error) {
       if (/ya hay un registro con este email/i.test(error.message)) {
@@ -106,6 +115,88 @@ export default function Register() {
     } finally {
       setSubmitting(false);
     }
+  }
+
+  let errorGeneral = null;
+  if (errors.general) {
+    errorGeneral = (
+      <p className="login-error" role="alert" style={{ marginBottom: 16 }}>
+        {errors.general}
+      </p>
+    );
+  }
+
+  let errorName = null;
+  if (errors.name) {
+    errorName = (
+      <p className="login-error" id="register-name-error" role="alert">
+        {errors.name}
+      </p>
+    );
+  }
+  let descritoName = undefined;
+  if (errors.name) {
+    descritoName = "register-name-error";
+  }
+
+  let errorEmail = null;
+  if (errors.email) {
+    errorEmail = (
+      <p className="login-error" id="register-email-error" role="alert">
+        {errors.email}
+      </p>
+    );
+  }
+  let descritoEmail = undefined;
+  if (errors.email) {
+    descritoEmail = "register-email-error";
+  }
+
+  let avisoEmail = null;
+  if (!errors.email && emailStatus === "taken") {
+    avisoEmail = (
+      <p className="login-error" role="status">
+        Ya existe una cuenta con ese email.{" "}
+        <Link to="/login">Iniciá sesión</Link>.
+      </p>
+    );
+  } else if (!errors.email && emailStatus === "available") {
+    avisoEmail = (
+      <p className="register-email-ok" role="status">
+        Email disponible
+      </p>
+    );
+  }
+
+  let errorPassword = null;
+  if (errors.password) {
+    errorPassword = (
+      <p className="login-error" id="register-password-error" role="alert">
+        {errors.password}
+      </p>
+    );
+  }
+  let descritoPassword = undefined;
+  if (errors.password) {
+    descritoPassword = "register-password-error";
+  }
+
+  let errorConfirm = null;
+  if (errors.confirmPassword) {
+    errorConfirm = (
+      <p className="login-error" id="register-confirm-error" role="alert">
+        {errors.confirmPassword}
+      </p>
+    );
+  }
+  let descritoConfirm = undefined;
+  if (errors.confirmPassword) {
+    descritoConfirm = "register-confirm-error";
+  }
+
+  let textoBoton = "Crear cuenta";
+  if (submitting) {
+    textoBoton = "Creando cuenta...";
   }
 
   return (
@@ -142,11 +233,7 @@ export default function Register() {
               Completá tus datos para registrarte.
             </p>
 
-            {errors.general && (
-              <p className="login-error" role="alert" style={{ marginBottom: 16 }}>
-                {errors.general}
-              </p>
-            )}
+            {errorGeneral}
 
             <form className="login-form register-form" onSubmit={handleSubmit} noValidate>
               <div className="login-field">
@@ -160,13 +247,9 @@ export default function Register() {
                   value={form.name}
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? "register-name-error" : undefined}
+                  aria-describedby={descritoName}
                 />
-                {errors.name && (
-                  <p className="login-error" id="register-name-error" role="alert">
-                    {errors.name}
-                  </p>
-                )}
+                {errorName}
               </div>
 
               <div className="login-field">
@@ -180,24 +263,10 @@ export default function Register() {
                   value={form.email}
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? "register-email-error" : undefined}
+                  aria-describedby={descritoEmail}
                 />
-                {errors.email && (
-                  <p className="login-error" id="register-email-error" role="alert">
-                    {errors.email}
-                  </p>
-                )}
-                {!errors.email && emailStatus === "taken" && (
-                  <p className="login-error" role="status">
-                    Ya existe una cuenta con ese email.{" "}
-                    <Link to="/login">Iniciá sesión</Link>.
-                  </p>
-                )}
-                {!errors.email && emailStatus === "available" && (
-                  <p className="register-email-ok" role="status">
-                    Email disponible
-                  </p>
-                )}
+                {errorEmail}
+                {avisoEmail}
               </div>
 
               <div className="login-field">
@@ -211,15 +280,9 @@ export default function Register() {
                   value={form.password}
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.password)}
-                  aria-describedby={
-                    errors.password ? "register-password-error" : undefined
-                  }
+                  aria-describedby={descritoPassword}
                 />
-                {errors.password && (
-                  <p className="login-error" id="register-password-error" role="alert">
-                    {errors.password}
-                  </p>
-                )}
+                {errorPassword}
               </div>
 
               <div className="login-field">
@@ -233,19 +296,13 @@ export default function Register() {
                   value={form.confirmPassword}
                   onChange={handleChange}
                   aria-invalid={Boolean(errors.confirmPassword)}
-                  aria-describedby={
-                    errors.confirmPassword ? "register-confirm-error" : undefined
-                  }
+                  aria-describedby={descritoConfirm}
                 />
-                {errors.confirmPassword && (
-                  <p className="login-error" id="register-confirm-error" role="alert">
-                    {errors.confirmPassword}
-                  </p>
-                )}
+                {errorConfirm}
               </div>
 
               <button className="btn btn-primary btn-block" type="submit" disabled={submitting}>
-                {submitting ? "Creando cuenta..." : "Crear cuenta"}
+                {textoBoton}
               </button>
             </form>
 

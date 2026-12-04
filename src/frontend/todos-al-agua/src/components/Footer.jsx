@@ -48,17 +48,21 @@ export default function Footer({ links }) {
           <section className="footer-col">
             <h3>Secciones</h3>
             <nav className="footer-secciones" aria-label="Enlaces del pie">
-              {visibleLinks.map((link) =>
-                link.href.startsWith("/") ? (
-                  <Link key={link.href} to={link.href}>
-                    {link.label}
-                  </Link>
-                ) : (
+              {visibleLinks.map((link) => {
+                if (link.href.startsWith("/")) {
+                  return (
+                    <Link key={link.href} to={link.href}>
+                      {link.label}
+                    </Link>
+                  );
+                }
+
+                return (
                   <a key={link.href} href={link.href}>
                     {link.label}
                   </a>
-                ),
-              )}
+                );
+              })}
             </nav>
           </section>
 

@@ -6,7 +6,6 @@ import Button from "../ui/Button";
 import SectionHeading from "../ui/SectionHeading";
 import ContactDetails from "../ui/ContactDetails";
 import ContactForm from "../components/ContactForm";
-import { ClockIcon, MailIcon, PinIcon } from "../ui/icons";
 import { linksPara } from "../utils/navLinks";
 
 const navLinks = linksPara("panificadora");
@@ -44,9 +43,9 @@ const productos = [
 ];
 
 const contacto = [
-  { icon: PinIcon, label: "Producción", value: "El Samaritano, Necochea" },
-  { icon: MailIcon, label: "Consultas", value: "hola@todosalagua.com.ar" },
-  { icon: ClockIcon, label: "Pedidos", value: "2262-50-9574" },
+  { icono: "pin", label: "Producción", value: "El Samaritano, Necochea" },
+  { icono: "mail", label: "Consultas", value: "hola@todosalagua.com.ar" },
+  { icono: "clock", label: "Pedidos", value: "2262-50-9574" },
 ];
 
 export default function Panificadora() {

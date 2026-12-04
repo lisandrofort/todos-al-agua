@@ -13,12 +13,30 @@ const navLinks = linksPara("login");
 
 // Define a dónde ir después del login: al destino original o al inicio.
 function destinoDespuesDelLogin(location) {
-  const destino = location.state?.from;
-  // Solo aceptar rutas internas: nunca un state manipulado con otra URL.
-  if (typeof destino === "string" && destino.startsWith("/") && !destino.startsWith("//")) {
-    return destino;
+  const estado = location.state;
+  if (estado === null || estado === undefined) {
+    return "/";
   }
-  return "/";
+
+  const destino = estado.from;
+  if (typeof destino !== "string") {
+    return "/";
+  }
+
+  // URL resuelve rutas relativas y absolutas; comparamos origin para no
+  // aceptar un state manipulado con un sitio externo (por ejemplo "//evil.com").
+  let url;
+  try {
+    url = new URL(destino, window.location.origin);
+  } catch {
+    return "/";
+  }
+
+  if (url.origin !== window.location.origin) {
+    return "/";
+  }
+
+  return url.pathname + url.search + url.hash;
 }
 
 // Dice si el email tiene forma válida: un "@", usuario y dominio con punto.
@@ -28,16 +46,18 @@ function esEmailValido(email) {
 
   // Debe tener exactamente un "@", algo antes, y un "." en la parte del dominio
   if (partes.length !== 2) return false;
-  const [usuario, dominio] = partes;
 
-  return (
-    usuario.length > 0 &&
-    !usuario.includes(" ") &&
-    dominio.includes(".") &&
-    !dominio.startsWith(".") &&
-    !dominio.endsWith(".") &&
-    !dominio.includes(" ")
-  );
+  const usuario = partes[0];
+  const dominio = partes[1];
+
+  if (usuario.length === 0) return false;
+  if (usuario.includes(" ")) return false;
+  if (!dominio.includes(".")) return false;
+  if (dominio.startsWith(".")) return false;
+  if (dominio.endsWith(".")) return false;
+  if (dominio.includes(" ")) return false;
+
+  return true;
 }
 
 // Revisa que email y contraseña estén bien escritos.
@@ -63,20 +83,32 @@ function validate(values) {
 export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user, login, logout, sessionExpired } = useAuth();
+  const { user, login, sessionExpired } = useAuth();
 
   // Guardo el estado que viene de otra pantalla (registro, recuperación, ruta intentada).
   const estadoAnterior = location.state;
 
   // True si venimos del registro.
-  const registered = estadoAnterior?.registered === true;
-
+  let registered = false;
   // True si venimos de cambiar la contraseña.
-  const recovered = estadoAnterior?.recovered === true;
+  let recovered = false;
+  if (estadoAnterior !== null && estadoAnterior !== undefined) {
+    if (estadoAnterior.registered === true) {
+      registered = true;
+    }
+    if (estadoAnterior.recovered === true) {
+      recovered = true;
+    }
+  }
 
-  // True si intentamos entrar a una sección de admin sin ser admin.
-  const needsAdmin =
-    Boolean(location.state?.from) && user && user.rol !== "admin";
+  // GuestRoute ya saca a los usuarios autenticados de /login; el mensaje
+  // "necesita admin" era código inalcanzable y se removió.
+  let esAdmin = false;
+  if (user !== null && user !== undefined) {
+    if (user.rol === "admin") {
+      esAdmin = true;
+    }
+  }
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -123,6 +155,29 @@ export default function Login() {
     }
   }
 
+  let errorEmail = null;
+  if (errors.email) {
+    errorEmail = (
+      <p className="login-error" role="alert">
+        {errors.email}
+      </p>
+    );
+  }
+
+  let errorPassword = null;
+  if (errors.password) {
+    errorPassword = (
+      <p className="login-error" role="alert">
+        {errors.password}
+      </p>
+    );
+  }
+
+  let textoBoton = "Ingresar";
+  if (submitting) {
+    textoBoton = "Ingresando...";
+  }
+
   return (
     <div className="login">
       <Header
@@ -143,13 +198,10 @@ export default function Login() {
 
             <LoginMessages
               sessionExpired={sessionExpired}
-              needsAdmin={needsAdmin}
-              user={user}
-              isAdmin={user?.rol === "admin" && !needsAdmin}
+              isAdmin={esAdmin}
               registered={registered}
               recovered={recovered}
               error={errors.general}
-              logout={logout}
             />
 
             <form className="login-form" onSubmit={handleSubmit} noValidate>
@@ -165,11 +217,7 @@ export default function Login() {
                   onChange={handleEmailChange}
                   aria-invalid={Boolean(errors.email)}
                 />
-                {errors.email && (
-                  <p className="login-error" role="alert">
-                    {errors.email}
-                  </p>
-                )}
+                {errorEmail}
               </div>
 
               <div className="login-field">
@@ -184,11 +232,7 @@ export default function Login() {
                   onChange={handlePasswordChange}
                   aria-invalid={Boolean(errors.password)}
                 />
-                {errors.password && (
-                  <p className="login-error" role="alert">
-                    {errors.password}
-                  </p>
-                )}
+                {errorPassword}
               </div>
 
               <div className="login-options">
@@ -202,7 +246,7 @@ export default function Login() {
                 type="submit"
                 disabled={submitting}
               >
-                {submitting ? "Ingresando..." : "Ingresar"}
+                {textoBoton}
               </button>
             </form>
 

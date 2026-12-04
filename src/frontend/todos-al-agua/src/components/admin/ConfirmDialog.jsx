@@ -14,19 +14,36 @@ export default function ConfirmDialog({
   const cancelarRef = useRef(null);
 
   useEffect(() => {
-    if (!abierto) return undefined;
+    if (!abierto) {
+      return undefined;
+    }
 
-    cancelarRef.current?.focus();
+    const cancelar = cancelarRef.current;
+    if (cancelar !== null && cancelar !== undefined && typeof cancelar.focus === "function") {
+      cancelar.focus();
+    }
 
     function alPresionar(event) {
       if (event.key === "Escape") {
         onCancelar();
         return;
       }
-      if (event.key !== "Tab") return;
+      if (event.key !== "Tab") {
+        return;
+      }
 
-      const botones = dialogRef.current?.querySelectorAll("button");
-      if (!botones?.length) return;
+      let botones = null;
+      const dialogo = dialogRef.current;
+      if (
+        dialogo !== null &&
+        dialogo !== undefined &&
+        typeof dialogo.querySelectorAll === "function"
+      ) {
+        botones = dialogo.querySelectorAll("button");
+      }
+      if (botones === null || botones.length === 0) {
+        return;
+      }
       const primero = botones[0];
       const ultimo = botones[botones.length - 1];
 
@@ -43,13 +60,17 @@ export default function ConfirmDialog({
     return () => document.removeEventListener("keydown", alPresionar);
   }, [abierto, onCancelar]);
 
-  if (!abierto) return null;
+  if (!abierto) {
+    return null;
+  }
 
   return (
     <div
       className="session-warning-overlay"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onCancelar();
+        if (event.target === event.currentTarget) {
+          onCancelar();
+        }
       }}
     >
       <section

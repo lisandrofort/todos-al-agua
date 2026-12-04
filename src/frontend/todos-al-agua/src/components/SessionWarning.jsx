@@ -22,7 +22,9 @@ export default function SessionWarning() {
   useEffect(() => {
     if (!showSessionWarning) return undefined;
 
-    primaryRef.current?.focus();
+    if (primaryRef.current) {
+      primaryRef.current.focus();
+    }
 
     function alPresionar(event) {
       if (event.key === "Escape") {
@@ -31,8 +33,12 @@ export default function SessionWarning() {
       }
       if (event.key !== "Tab") return;
 
-      const botones = dialogRef.current?.querySelectorAll("button");
-      if (!botones?.length) return;
+      const dialogo = dialogRef.current;
+      if (dialogo === null || dialogo === undefined) return;
+
+      const botones = dialogo.querySelectorAll("button");
+      if (botones.length === 0) return;
+
       const primero = botones[0];
       const ultimo = botones[botones.length - 1];
 
@@ -49,6 +55,20 @@ export default function SessionWarning() {
     return () => document.removeEventListener("keydown", alPresionar);
   }, [showSessionWarning, logout]);
 
+  // El pointerdown dentro del diálogo no debe llegar al cronómetro de la
+  // sesión: si lo hiciera, el modal se cerraría antes del click del botón.
+  function alHacerPointerDown(event) {
+    event.stopPropagation();
+  }
+
+  let anchoProgreso = segundosRestantes;
+  if (anchoProgreso < 0) {
+    anchoProgreso = 0;
+  }
+  if (anchoProgreso > 100) {
+    anchoProgreso = 100;
+  }
+
   if (!showSessionWarning) return null;
 
   return (
@@ -60,6 +80,7 @@ export default function SessionWarning() {
         aria-modal="true"
         aria-labelledby="session-warning-title"
         aria-describedby="session-warning-description"
+        onPointerDown={alHacerPointerDown}
       >
         <span className="session-warning-icon" aria-hidden="true">⏱</span>
         <h2 id="session-warning-title">¿Seguís ahí?</h2>
@@ -70,11 +91,7 @@ export default function SessionWarning() {
           Se cierra en <strong>{formatearTiempo(segundosRestantes)}</strong>
         </p>
         <div className="session-warning-progress" aria-hidden="true">
-          <span
-            style={{
-              width: `${Math.max(0, Math.min(100, segundosRestantes))}%`,
-            }}
-          />
+          <span style={{ width: anchoProgreso + "%" }} />
         </div>
         <div className="session-warning-actions">
           <button

@@ -1,21 +1,20 @@
 import ContactDetails from "../ui/ContactDetails";
 import ContactForm from "./ContactForm";
-import { ClockIcon, MailIcon, PinIcon } from "../ui/icons";
 import "./Contact.css";
 
 const contactItems = [
   {
-    icon: PinIcon,
+    icono: "pin",
     label: "Ubicación",
     value: "Calle 14 Nº 2949, El Samaritano",
   },
   {
-    icon: MailIcon,
+    icono: "mail",
     label: "Consultas",
     value: "hola@todosalagua.com.ar",
   },
   {
-    icon: ClockIcon,
+    icono: "clock",
     label: "Respuesta",
     value: "Dentro de las 48 hs",
   },

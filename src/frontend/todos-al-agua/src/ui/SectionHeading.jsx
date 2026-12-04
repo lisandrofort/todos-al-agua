@@ -6,11 +6,20 @@ export default function SectionHeading({
   description,
   className = "",
 }) {
+  let etiquetaElemento = null;
+  if (etiqueta) {
+    etiquetaElemento = <p className="etiqueta">{etiqueta}</p>;
+  }
+  let descripcionElemento = null;
+  if (description) {
+    descripcionElemento = <p className="text-body section-lead">{description}</p>;
+  }
+
   return (
     <div className={["section-heading", className].filter(Boolean).join(" ")}>
-      {etiqueta && <p className="etiqueta">{etiqueta}</p>}
+      {etiquetaElemento}
       <h2 className="text-subtitle">{title}</h2>
-      {description && <p className="text-body section-lead">{description}</p>}
+      {descripcionElemento}
     </div>
   );
 }

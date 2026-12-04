@@ -1,14 +1,14 @@
 import { featuredItems } from "../data/huerta";
 import ActivityCard from "../ui/ActivityCard";
 import Button from "../ui/Button";
-import { BasketIcon, LeafIcon, SproutIcon, StoreIcon } from "../ui/icons";
+import { Icono } from "../ui/icons";
 import "./HuertaHighlights.css";
 
 const highlightIcons = {
-  "Vivero y plantines": <SproutIcon />,
-  "Panificados sin TACC": <BasketIcon />,
-  "Inserción laboral": <LeafIcon />,
-  "Puntos de venta": <StoreIcon />,
+  "Vivero y plantines": <Icono nombre="sprout" />,
+  "Panificados sin TACC": <Icono nombre="basket" />,
+  "Inserción laboral": <Icono nombre="leaf" />,
+  "Puntos de venta": <Icono nombre="store" />,
 };
 
 export default function HuertaHighlights() {

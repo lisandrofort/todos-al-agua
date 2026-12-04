@@ -1,5 +1,5 @@
 import Button from "./Button";
-import { ClockIcon } from "./icons";
+import { Icono } from "./icons";
 import "./ScheduleCard.css";
 
 export default function ScheduleCard({
@@ -25,7 +25,7 @@ export default function ScheduleCard({
       </ul>
 
       <div className="split-card-note">
-        <ClockIcon />
+        <Icono nombre="clock" />
         <p>{note}</p>
       </div>
 

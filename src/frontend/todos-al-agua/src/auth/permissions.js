@@ -21,10 +21,13 @@ export const ETIQUETAS_PERMISO = {
   [PERMISOS.EDITAR_ROLES]: "Cambiar roles",
 };
 
+// El backend solo acepta rolAdmin (config.rolAdmin, normalmente "admin") en
+// adminOnly. Darle ACCESO_ADMIN a cantina o huerta solo producía 403 en el
+// panel, así que esos roles quedan sin permisos de administración.
 export const PERMISOS_POR_ROL = {
   [ROLES.ADMIN]: Object.values(PERMISOS),
-  [ROLES.CANTINA]: [PERMISOS.ACCESO_ADMIN, PERMISOS.EDITAR_MENU],
-  [ROLES.HUERTA]: [PERMISOS.ACCESO_ADMIN, PERMISOS.EDITAR_HUERTA],
+  [ROLES.CANTINA]: [],
+  [ROLES.HUERTA]: [],
   [ROLES.USUARIO]: [],
 };
 

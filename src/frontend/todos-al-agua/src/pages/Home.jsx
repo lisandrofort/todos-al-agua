@@ -92,24 +92,29 @@ export default function Home() {
             />
             <div className="reveal animar-linea asoc-linea" aria-hidden="true" />
             <div className="asoc-areas">
-              {areas.map((area, indice) => (
-                <article
-                  className={`asoc-area reveal animar-tarjeta${
-                    indice ? ` reveal--delay-${indice}` : ""
-                  }`}
-                  key={area.nombre}
-                >
-                  <div className="asoc-area-img">
-                    <img src={area.imagen} alt="" loading="lazy" />
-                  </div>
-                  <div className="asoc-area-body">
-                    <span className="asoc-area-tag">{area.etiqueta}</span>
-                    <h3>{area.nombre}</h3>
-                    <p>{area.texto}</p>
-                    <a href={area.href}>Entrar ↗</a>
-                  </div>
-                </article>
-              ))}
+              {areas.map((area, indice) => {
+                let claseRetardo = "";
+                if (indice) {
+                  claseRetardo = ` reveal--delay-${indice}`;
+                }
+
+                return (
+                  <article
+                    className={`asoc-area reveal animar-tarjeta${claseRetardo}`}
+                    key={area.nombre}
+                  >
+                    <div className="asoc-area-img">
+                      <img src={area.imagen} alt="" loading="lazy" />
+                    </div>
+                    <div className="asoc-area-body">
+                      <span className="asoc-area-tag">{area.etiqueta}</span>
+                      <h3>{area.nombre}</h3>
+                      <p>{area.texto}</p>
+                      <a href={area.href}>Entrar ↗</a>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>

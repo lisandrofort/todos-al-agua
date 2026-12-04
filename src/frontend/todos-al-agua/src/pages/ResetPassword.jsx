@@ -53,6 +53,92 @@ export default function ResetPassword() {
     }
   }
 
+  let errorPassword = null;
+  if (errors.password) {
+    errorPassword = (
+      <p className="login-error" role="alert">
+        {errors.password}
+      </p>
+    );
+  }
+
+  let errorConfirm = null;
+  if (errors.confirmPassword) {
+    errorConfirm = (
+      <p className="login-error" role="alert">
+        {errors.confirmPassword}
+      </p>
+    );
+  }
+
+  let errorGeneral = null;
+  if (errors.general) {
+    errorGeneral = (
+      <p className="login-error" role="alert">
+        {errors.general}
+      </p>
+    );
+  }
+
+  let textoBoton = "Guardar contraseña";
+  if (submitting) {
+    textoBoton = "Guardando...";
+  }
+
+  let contenido;
+  if (!token) {
+    contenido = (
+      <p className="login-notice" role="alert">
+        El link no tiene un token válido. Pedí uno nuevo desde{" "}
+        <Link to="/recuperar">recuperar contraseña</Link>.
+      </p>
+    );
+  } else {
+    contenido = (
+      <form className="login-form" onSubmit={handleSubmit}>
+        <div className="login-field">
+          <label htmlFor="reset-password">Nueva contraseña</label>
+          <input
+            id="reset-password"
+            name="password"
+            type="password"
+            autoComplete="new-password"
+            placeholder="Nueva contraseña"
+            value={form.password}
+            onChange={handleChange}
+            aria-invalid={Boolean(errors.password)}
+          />
+          {errorPassword}
+        </div>
+
+        <div className="login-field">
+          <label htmlFor="reset-confirm-password">Confirmar contraseña</label>
+          <input
+            id="reset-confirm-password"
+            name="confirmPassword"
+            type="password"
+            autoComplete="new-password"
+            placeholder="Repetí la contraseña"
+            value={form.confirmPassword}
+            onChange={handleChange}
+            aria-invalid={Boolean(errors.confirmPassword)}
+          />
+          {errorConfirm}
+        </div>
+
+        {errorGeneral}
+
+        <button
+          className="btn btn-primary btn-block"
+          type="submit"
+          disabled={submitting}
+        >
+          {textoBoton}
+        </button>
+      </form>
+    );
+  }
+
   return (
     <div className="login">
       <Header
@@ -81,66 +167,7 @@ export default function ResetPassword() {
               Usá al menos 6 caracteres.
             </p>
 
-            {!token ? (
-              <p className="login-notice" role="alert">
-                El link no tiene un token válido. Pedí uno nuevo desde{" "}
-                <Link to="/recuperar">recuperar contraseña</Link>.
-              </p>
-            ) : (
-              <form className="login-form" onSubmit={handleSubmit}>
-                <div className="login-field">
-                  <label htmlFor="reset-password">Nueva contraseña</label>
-                  <input
-                    id="reset-password"
-                    name="password"
-                    type="password"
-                    autoComplete="new-password"
-                    placeholder="Nueva contraseña"
-                    value={form.password}
-                    onChange={handleChange}
-                    aria-invalid={Boolean(errors.password)}
-                  />
-                  {errors.password && (
-                    <p className="login-error" role="alert">
-                      {errors.password}
-                    </p>
-                  )}
-                </div>
-
-                <div className="login-field">
-                  <label htmlFor="reset-confirm-password">Confirmar contraseña</label>
-                  <input
-                    id="reset-confirm-password"
-                    name="confirmPassword"
-                    type="password"
-                    autoComplete="new-password"
-                    placeholder="Repetí la contraseña"
-                    value={form.confirmPassword}
-                    onChange={handleChange}
-                    aria-invalid={Boolean(errors.confirmPassword)}
-                  />
-                  {errors.confirmPassword && (
-                    <p className="login-error" role="alert">
-                      {errors.confirmPassword}
-                    </p>
-                  )}
-                </div>
-
-                {errors.general && (
-                  <p className="login-error" role="alert">
-                    {errors.general}
-                  </p>
-                )}
-
-                <button
-                  className="btn btn-primary btn-block"
-                  type="submit"
-                  disabled={submitting}
-                >
-                  {submitting ? "Guardando..." : "Guardar contraseña"}
-                </button>
-              </form>
-            )}
+            {contenido}
           </section>
         </div>
       </main>
