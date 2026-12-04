@@ -3,38 +3,16 @@ import { Link } from "react-router";
 // Muestra un solo mensaje arriba del formulario de login.
 export default function LoginMessages({
   sessionExpired,
-  needsAdmin,
-  user,
   isAdmin,
   registered,
   recovered,
   error,
-  logout,
 }) {
   // Sesión vencida por inactividad.
   if (sessionExpired) {
     return (
       <div className="login-notice login-notice-info" role="status">
         <p>Tu sesión venció por inactividad. Iniciá sesión nuevamente para continuar.</p>
-      </div>
-    );
-  }
-
-  // Intentó entrar a una sección de admin sin ser admin.
-  if (needsAdmin) {
-    return (
-      <div className="login-notice" role="alert">
-        <p>
-          Tu cuenta <strong>{user.email}</strong> no tiene permisos de
-          administrador para acceder a esa sección.
-        </p>
-        <button
-          className="btn btn-primary btn-block"
-          type="button"
-          onClick={logout}
-        >
-          Cerrar sesión y usar otra cuenta
-        </button>
       </div>
     );
   }

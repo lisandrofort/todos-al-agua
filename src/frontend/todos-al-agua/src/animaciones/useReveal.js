@@ -46,7 +46,9 @@ export default function useReveal() {
     return () => {
       window.clearTimeout(fallback);
       window.removeEventListener("taa:carga-fin", iniciar);
-      observer?.disconnect();
+      if (observer) {
+        observer.disconnect();
+      }
     };
   }, []);
 }

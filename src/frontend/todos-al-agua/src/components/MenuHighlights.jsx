@@ -1,14 +1,14 @@
 import { featuredCategories } from "../data/cantinaMenu";
 import ActivityCard from "../ui/ActivityCard";
 import Button from "../ui/Button";
-import { FishIcon, LeafIcon, PastaIcon, PizzaIcon } from "../ui/icons";
+import { Icono } from "../ui/icons";
 import "./MenuHighlights.css";
 
 const highlightIcons = {
-  Pastas: <PastaIcon />,
-  De_Mar: <FishIcon />,
-  Pizzas: <PizzaIcon />,
-  Celiacos: <LeafIcon />,
+  Pastas: <Icono nombre="pasta" />,
+  De_Mar: <Icono nombre="fish" />,
+  Pizzas: <Icono nombre="pizza" />,
+  Celiacos: <Icono nombre="leaf" />,
 };
 
 export default function MenuHighlights() {

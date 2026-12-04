@@ -16,6 +16,11 @@ export default function RecoverPassword() {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
+  function handleEmailChange(event) {
+    setEmail(event.target.value);
+    setErrors({});
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -38,6 +43,68 @@ export default function RecoverPassword() {
     } finally {
       setSubmitting(false);
     }
+  }
+
+  let errorEmail = null;
+  if (errors.email) {
+    errorEmail = (
+      <p className="login-error" role="alert">
+        {errors.email}
+      </p>
+    );
+  }
+
+  let errorGeneral = null;
+  if (errors.general) {
+    errorGeneral = (
+      <p className="login-error" role="alert">
+        {errors.general}
+      </p>
+    );
+  }
+
+  let textoBoton = "Enviar instrucciones";
+  if (submitting) {
+    textoBoton = "Enviando...";
+  }
+
+  let contenido;
+  if (sent) {
+    contenido = (
+      <p className="login-success" role="status">
+        Si el email existe, enviamos instrucciones para restablecer tu
+        contraseña. Revisá tu casilla.
+      </p>
+    );
+  } else {
+    contenido = (
+      <form className="login-form" onSubmit={handleSubmit}>
+        <div className="login-field">
+          <label htmlFor="recover-email">Email</label>
+          <input
+            id="recover-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="tu@email.com"
+            value={email}
+            onChange={handleEmailChange}
+            aria-invalid={Boolean(errors.email)}
+          />
+          {errorEmail}
+        </div>
+
+        {errorGeneral}
+
+        <button
+          className="btn btn-primary btn-block"
+          type="submit"
+          disabled={submitting}
+        >
+          {textoBoton}
+        </button>
+      </form>
+    );
   }
 
   return (
@@ -68,50 +135,7 @@ export default function RecoverPassword() {
               Ingresá el email con el que te registraste.
             </p>
 
-            {sent ? (
-              <p className="login-success" role="status">
-                Si el email existe, enviamos instrucciones para restablecer tu
-                contraseña. Revisá tu casilla.
-              </p>
-            ) : (
-              <form className="login-form" onSubmit={handleSubmit}>
-                <div className="login-field">
-                  <label htmlFor="recover-email">Email</label>
-                  <input
-                    id="recover-email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="tu@email.com"
-                    value={email}
-                    onChange={(event) => {
-                      setEmail(event.target.value);
-                      setErrors({});
-                    }}
-                    aria-invalid={Boolean(errors.email)}
-                  />
-                  {errors.email && (
-                    <p className="login-error" role="alert">
-                      {errors.email}
-                    </p>
-                  )}
-                </div>
-
-                {errors.general && (
-                  <p className="login-error" role="alert">
-                    {errors.general}
-                  </p>
-                )}
-
-                <button
-                  className="btn btn-primary btn-block"
-                  type="submit"
-                  disabled={submitting}
-                >
-                  {submitting ? "Enviando..." : "Enviar instrucciones"}
-                </button>
-              </form>
-            )}
+            {contenido}
 
             <p className="login-register">
               <Link to="/login">Volver al inicio de sesión</Link>

@@ -1,5 +1,5 @@
 // Icono por defecto según el nombre de la categoría. El admin puede
-// sobrescribirlo guardando el campo opcional `icono` en Firestore.
+// sobrescribirlo guardando los campos opcionales `icono` y `color` en Firestore.
 const VISUALES = [
   { nombre: "Pastas", clave: "bowl-food", color: "#c98a1e", fondo: "#fdf4e2" },
   { nombre: "Salsas", clave: "jar-wheat", color: "#b85c38", fondo: "#fbece5" },
@@ -24,12 +24,52 @@ const VISUALES = [
   { nombre: "Bebidas Sin Alcohol", clave: "glass-water", color: "#2c9fb5", fondo: "#e7f6f9" },
 ];
 
-export function categoriaVisual(nombre) {
-  return (
-    VISUALES.find((visual) => visual.nombre === nombre) ?? {
-      clave: "plate-wheat",
-      color: "#8b6f47",
-      fondo: "#f6f0e8",
+const FALLBACK = {
+  clave: "plate-wheat",
+  color: "#8b6f47",
+  fondo: "#f6f0e8",
+};
+
+function valorGuardado(guardado, campo) {
+  if (guardado === null || guardado === undefined) {
+    return null;
+  }
+  const valor = guardado[campo];
+  if (valor === null || valor === undefined || valor === "") {
+    return null;
+  }
+  return valor;
+}
+
+// El segundo argumento es opcional: si quien llama guardó icono/color, se prefieren
+// aunque el nombre de la categoría haya cambiado.
+export function categoriaVisual(nombre, guardado) {
+  let visual = FALLBACK;
+
+  for (const candidato of VISUALES) {
+    if (candidato.nombre === nombre) {
+      visual = candidato;
+      break;
     }
-  );
+  }
+
+  let clave = visual.clave;
+  const iconoGuardado = valorGuardado(guardado, "icono");
+  if (iconoGuardado !== null) {
+    clave = iconoGuardado;
+  }
+
+  let color = visual.color;
+  const colorGuardado = valorGuardado(guardado, "color");
+  if (colorGuardado !== null) {
+    color = colorGuardado;
+  }
+
+  let fondo = visual.fondo;
+  const fondoGuardado = valorGuardado(guardado, "fondo");
+  if (fondoGuardado !== null) {
+    fondo = fondoGuardado;
+  }
+
+  return { clave: clave, color: color, fondo: fondo };
 }

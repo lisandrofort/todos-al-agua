@@ -46,16 +46,21 @@ export default function HuertaProducts() {
               <h3>{category.categoria}</h3>
 
               <ul className="huerta-items">
-                {category.items.map((item) => (
-                  <li className="huerta-item" key={item.nombre}>
-                    <div className="huerta-item-info">
-                      <p className="huerta-item-name">{item.nombre}</p>
-                      {item.descripcion && (
-                        <p className="huerta-item-desc">{item.descripcion}</p>
-                      )}
-                    </div>
-                  </li>
-                ))}
+                {category.items.map((item) => {
+                  let descripcion = null;
+                  if (item.descripcion) {
+                    descripcion = <p className="huerta-item-desc">{item.descripcion}</p>;
+                  }
+
+                  return (
+                    <li className="huerta-item" key={item.nombre}>
+                      <div className="huerta-item-info">
+                        <p className="huerta-item-name">{item.nombre}</p>
+                        {descripcion}
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </article>
           ))}

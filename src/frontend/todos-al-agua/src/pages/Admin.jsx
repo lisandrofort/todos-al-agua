@@ -17,9 +17,23 @@ const TABS = [
   { to: "/admin/ayuda", label: "Ayuda", permiso: PERMISOS.ACCESO_ADMIN },
 ];
 
+function claseTab(isActive) {
+  if (isActive) {
+    return "admin-tab is-active";
+  }
+  return "admin-tab";
+}
+
 export default function Admin() {
   const { user, hasPermission } = useAuth();
   const visibleTabs = TABS.filter((tab) => hasPermission(tab.permiso));
+
+  let correo = "";
+  if (user !== null && user !== undefined) {
+    if (user.email !== null && user.email !== undefined) {
+      correo = user.email;
+    }
+  }
 
   return (
     <div className="home admin-page">
@@ -35,7 +49,7 @@ export default function Admin() {
             <div>
               <h1 className="text-title">Panel de administración</h1>
               <p className="admin-subtitle">
-                Sesión de <strong>{user?.email}</strong>
+                Sesión de <strong>{correo}</strong>
               </p>
             </div>
           </div>
@@ -45,9 +59,7 @@ export default function Admin() {
               <NavLink
                 key={tab.to}
                 to={tab.to}
-                className={({ isActive }) =>
-                  isActive ? "admin-tab is-active" : "admin-tab"
-                }
+                className={claseTab}
               >
                 {tab.label}
               </NavLink>

@@ -1,11 +1,31 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { apiAuth, setToken, TOKEN_KEY } from "../api/client";
+import {
+  apiAuth,
+  TOKEN_KEY,
+  guardarMotivoSesion,
+  SESSION_REASON_VENCIDA,
+} from "../api/client";
 import { decodificarToken } from "./token";
 
 const AVISO_MS = 500 * 1000; // avisar a los ~8 minutos de inactividad
 const CIERRE_MS = 600 * 1000; // cerrar a los 10 minutos de inactividad
 const RENOVAR_MS = 300 * 1000; // renovar el JWT cuando queden menos de 5 min
 const ACTIVIDAD_KEY = "todos-al-agua.last-activity";
+
+// Los eventos del diálogo no cuentan como actividad: si el pointerdown previo
+// al click cerrara el modal, el botón nunca llegaría a ejecutarse.
+function esDelDialogo(evento) {
+  if (evento === null || evento === undefined) {
+    return false;
+  }
+  if (evento.target === null || evento.target === undefined) {
+    return false;
+  }
+  if (typeof evento.target.closest !== "function") {
+    return false;
+  }
+  return evento.target.closest(".session-warning") !== null;
+}
 
 // Hook que controla el tiempo de la sesión y lo sincroniza entre pestañas.
 export function useSesion({ user, setUser, logout, cerrarSesion, setSessionExpired }) {
@@ -15,7 +35,11 @@ export function useSesion({ user, setUser, logout, cerrarSesion, setSessionExpir
   const [mostrarAviso, setMostrarAviso] = useState(false);
   const [segundosRestantes, setSegundosRestantes] = useState(0);
 
-  const marcarActividad = useCallback(() => {
+  const marcarActividad = useCallback((evento) => {
+    if (esDelDialogo(evento)) {
+      return;
+    }
+
     const ahora = Date.now();
     ultimaActividad.current = ahora;
     setMostrarAviso(false);
@@ -28,23 +52,23 @@ export function useSesion({ user, setUser, logout, cerrarSesion, setSessionExpir
   }, []);
 
   // Renovar el JWT: NO toca el cronómetro (es automático, no actividad).
+  // client.js guarda el token y avisa a AuthProvider para actualizar el user.
   const renovarToken = useCallback(async () => {
     const { token } = await apiAuth.refresh();
     const payload = decodificarToken(token);
-    if (!payload) {
+    if (payload === null || payload === undefined) {
       throw new Error("El token renovado no es válido");
     }
-    setToken(token);
-    setUser(payload);
-  }, [setUser]);
+  }, []);
 
   // Cerrar por inactividad y volver al inicio. replace() evita volver atrás
-  // a una ruta protegida ya sin sesión.
+  // a una ruta protegida ya sin sesión. El motivo se guarda antes de recargar
+  // para que AuthProvider pueda mostrar "sesión vencida" al iniciar.
   const cerrarYVolverAlInicio = useCallback(() => {
+    guardarMotivoSesion(SESSION_REASON_VENCIDA);
     logout();
-    setSessionExpired(true);
     window.location.replace("/");
-  }, [logout, setSessionExpired]);
+  }, [logout]);
 
   // Extender desde el botón: renueva y SÍ resetea el contador.
   const extendSession = useCallback(async () => {

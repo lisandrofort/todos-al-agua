@@ -6,20 +6,17 @@ import { useMenu } from "../menu/useMenu";
 import "./MenuList.css";
 
 function ItemPrice({ item }) {
-  if (item.precios) {
-    return (
-      <span className="menu-item-price menu-item-price--sizes">
-        <span>Chica {formatPrice(item.precios.chica)}</span>
-        <span>Grande {formatPrice(item.precios.grande)}</span>
-      </span>
-    );
-  }
-
   return <span className="menu-item-price">{formatPrice(item.precio)}</span>;
 }
 
 export default function MenuList() {
   const menu = useMenu();
+  let mensajeMenuVacio = null;
+  if (menu.length === 0) {
+    mensajeMenuVacio = (
+      <p className="menu-empty">La carta no tiene categorías por el momento.</p>
+    );
+  }
 
   return (
     <section className="section section--soft" id="menu">
@@ -31,51 +28,90 @@ export default function MenuList() {
         />
 
         <div className="menu-grid">
+          {mensajeMenuVacio}
           {menu.map((category) => {
             const visual = categoriaVisual(category.categoria);
-            const claveIcono = category.icono || "";
+
+            let claveIcono = category.icono;
+            if (claveIcono === null || claveIcono === undefined) {
+              claveIcono = "";
+            }
+
+            let colorCategoria = category.color;
+            if (
+              colorCategoria === null ||
+              colorCategoria === undefined ||
+              colorCategoria === ""
+            ) {
+              colorCategoria = visual.color;
+            }
+
+            let claveCategoria = category.id;
+            if (claveCategoria === null || claveCategoria === undefined) {
+              claveCategoria = category.categoria;
+            }
+
+            let icono = null;
+            if (claveIcono) {
+              icono = (
+                <span className="menu-category-icono" data-icono={claveIcono}>
+                  <IconoCarta clave={claveIcono} />
+                </span>
+              );
+            }
+
+            let nota = null;
+            if (category.nota_guarnicion) {
+              nota = <p className="menu-category-note">{category.nota_guarnicion}</p>;
+            }
+
             return (
               <article
                 className="menu-category"
-                key={category.categoria}
+                key={claveCategoria}
                 style={{
-                  "--cat-color": category.color || visual.color,
+                  "--cat-color": colorCategoria,
                   "--cat-fondo": visual.fondo,
                 }}
               >
                 <div className="menu-category-cabecera">
-                  {claveIcono && (
-                    <span className="menu-category-icono" data-icono={claveIcono}>
-                      <IconoCarta clave={claveIcono} />
-                    </span>
-                  )}
+                  {icono}
                   <div>
                     <h3>{category.categoria}</h3>
-
-                    {category.nota_guarnicion && (
-                      <p className="menu-category-note">
-                        {category.nota_guarnicion}
-                      </p>
-                    )}
+                    {nota}
                   </div>
                 </div>
 
                 <ul className="menu-items">
-                  {category.items.map((item) => (
-                    <li className="menu-item" key={item.nombre}>
-                      <div className="menu-item-info">
-                        <p className="menu-item-name">{item.nombre}</p>
-                        {item.descripcion && (
-                          <p className="menu-item-desc">{item.descripcion}</p>
-                        )}
-                        {item.promocion && (
-                          <span className="menu-promo">{item.promocion}</span>
-                        )}
-                      </div>
+                  {category.items.map((item) => {
+                    let claveItem = item.id;
+                    if (claveItem === null || claveItem === undefined) {
+                      claveItem = item.nombre;
+                    }
 
-                      <ItemPrice item={item} />
-                    </li>
-                  ))}
+                    let descripcion = null;
+                    if (item.descripcion) {
+                      descripcion = <p className="menu-item-desc">{item.descripcion}</p>;
+                    }
+                    let detalleAdicional = null;
+                    if (item.promocion) {
+                      detalleAdicional = (
+                        <p className="menu-item-desc">{item.promocion}</p>
+                      );
+                    }
+
+                    return (
+                      <li className="menu-item" key={claveItem}>
+                        <div className="menu-item-info">
+                          <p className="menu-item-name">{item.nombre}</p>
+                          {descripcion}
+                          {detalleAdicional}
+                        </div>
+
+                        <ItemPrice item={item} />
+                      </li>
+                    );
+                  })}
                 </ul>
               </article>
             );

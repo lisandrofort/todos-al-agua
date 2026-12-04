@@ -1,13 +1,50 @@
 import { useEffect, useRef, useState } from "react";
 import { apiMenu } from "../../api/client";
-import { clone, normalizeForSave, validateMenu } from "../../utils/menuUtils";
+import { clone, itemsDe, normalizeForSave, validateMenu } from "../../utils/menuUtils";
 
-function idsDe(menu) {
-  return new Set((menu ?? []).map((c) => c.id).filter(Boolean));
+// Asegura que el editor siempre trabaje con una lista.
+function menuSeguro(menu) {
+  if (Array.isArray(menu)) {
+    return menu;
+  }
+  return [];
 }
 
+// Comprueba que una categoría tenga un id que se pueda enviar al servidor.
+function tieneId(valor) {
+  if (valor === null || valor === undefined || valor === "") {
+    return false;
+  }
+  return true;
+}
+
+// Guarda los ids actuales para saber qué categorías se eliminaron al guardar.
+function idsDe(menu) {
+  const ids = new Set();
+  for (const categoria of menuSeguro(menu)) {
+    if (tieneId(categoria.id)) {
+      ids.add(categoria.id);
+    }
+  }
+  return ids;
+}
+
+// Genera un id para un plato nuevo, incluso en navegadores sin randomUUID.
+function nuevoId() {
+  const crypto = globalThis.crypto;
+  if (
+    crypto !== null &&
+    crypto !== undefined &&
+    typeof crypto.randomUUID === "function"
+  ) {
+    return crypto.randomUUID();
+  }
+  return "plato-" + Date.now();
+}
+
+// Reúne los datos del borrador y las acciones para editar y guardar el menú.
 export default function useMenuEditor(menu, setMenu) {
-  const [draft, setDraft] = useState(() => clone(menu));
+  const [draft, setDraft] = useState(() => clone(menuSeguro(menu)));
   const [activeCategory, setActiveCategory] = useState(0);
   const [message, setMessage] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -15,204 +52,340 @@ export default function useMenuEditor(menu, setMenu) {
   const categoryScrollRef = useRef(null);
   const activeButtonRef = useRef(null);
 
-  const selectedIndex = draft.length
-    ? Math.min(activeCategory, draft.length - 1)
-    : -1;
-  const selected = selectedIndex >= 0 ? draft[selectedIndex] : null;
-  const totalItems = draft.reduce(
-    (total, category) => total + (category.items?.length ?? 0),
-    0,
-  );
+  let selectedIndex = -1;
+  if (draft.length) {
+    selectedIndex = Math.min(activeCategory, draft.length - 1);
+  }
+  let selected = null;
+  if (selectedIndex >= 0) {
+    selected = draft[selectedIndex];
+  }
+  let totalItems = 0;
+  for (const category of draft) {
+    totalItems = totalItems + itemsDe(category).length;
+  }
 
   useEffect(() => {
-    activeButtonRef.current?.scrollIntoView({
-      block: "nearest",
-      inline: "center",
-    });
+    const boton = activeButtonRef.current;
+    if (
+      boton !== null &&
+      boton !== undefined &&
+      typeof boton.scrollIntoView === "function"
+    ) {
+      boton.scrollIntoView({ block: "nearest", inline: "center" });
+    }
   }, [selectedIndex]);
 
   useEffect(() => {
-    if (!message) return undefined;
+    if (message === null || message === undefined) {
+      return undefined;
+    }
     const timer = setTimeout(() => setMessage(null), 3000);
     return () => clearTimeout(timer);
   }, [message]);
 
+  // Actualiza los campos de una categoría sin modificar el estado anterior.
   function updateCategory(index, patch) {
-    setDraft((current) =>
-      current.map((category, i) =>
-        i === index ? { ...category, ...patch } : category,
-      ),
-    );
+    setDraft(function (current) {
+      const category = current[index];
+      if (category === undefined) {
+        return current;
+      }
+
+      const categoryActualizada = { ...category, ...patch };
+      const draftActualizado = current.slice();
+      draftActualizado[index] = categoryActualizada;
+      return draftActualizado;
+    });
   }
 
+  // Actualiza un plato dentro de la categoría indicada.
   function updateItem(categoryIndex, itemIndex, patch) {
-    setDraft((current) =>
-      current.map((category, i) => {
-        if (i !== categoryIndex) {
-          return category;
-        }
-        return {
-          ...category,
-          items: (category.items ?? []).map((item, j) =>
-            j === itemIndex ? { ...item, ...patch } : item,
-          ),
-        };
-      }),
-    );
+    setDraft(function (current) {
+      const category = current[categoryIndex];
+      if (category === undefined) {
+        return current;
+      }
+
+      const itemsActualizados = itemsDe(category).slice();
+      const item = itemsActualizados[itemIndex];
+      if (item === undefined) {
+        return current;
+      }
+
+      itemsActualizados[itemIndex] = { ...item, ...patch };
+      const categoryActualizada = {
+        ...category,
+        items: itemsActualizados,
+      };
+      const draftActualizado = current.slice();
+      draftActualizado[categoryIndex] = categoryActualizada;
+      return draftActualizado;
+    });
   }
 
-  function updateSize(categoryIndex, itemIndex, size, value) {
-    setDraft((current) =>
-      current.map((category, i) => {
-        if (i !== categoryIndex) {
-          return category;
-        }
-        return {
-          ...category,
-          items: (category.items ?? []).map((item, j) =>
-            j === itemIndex
-              ? { ...item, precios: { ...item.precios, [size]: value } }
-              : item,
-          ),
-        };
-      }),
-    );
-  }
-
+  // Agrega un plato vacío a la categoría elegida.
   function addItem(categoryIndex) {
-    setDraft((current) =>
-      current.map((category, i) =>
-        i === categoryIndex
-          ? {
-              ...category,
-              items: [
-                ...(category.items ?? []),
-                {
-                  id: globalThis.crypto?.randomUUID?.() ?? `plato-${Date.now()}`,
-                  nombre: "",
-                  descripcion: "",
-                  precio: "",
-                },
-              ],
-            }
-          : category,
-      ),
-    );
+    const nuevo = {
+      id: nuevoId(),
+      nombre: "",
+      descripcion: "",
+      precio: "",
+    };
+
+    setDraft(function (current) {
+      const category = current[categoryIndex];
+      if (category === undefined) {
+        return current;
+      }
+
+      const categoryActualizada = {
+        ...category,
+        items: itemsDe(category).concat(nuevo),
+      };
+      const draftActualizado = current.slice();
+      draftActualizado[categoryIndex] = categoryActualizada;
+
+      return draftActualizado;
+    });
   }
 
+  // Elimina un plato de la categoría elegida.
   function removeItem(categoryIndex, itemIndex) {
-    setDraft((current) =>
-      current.map((category, i) =>
-        i === categoryIndex
-          ? {
-              ...category,
-              items: (category.items ?? []).filter((_, j) => j !== itemIndex),
-            }
-          : category,
-      ),
-    );
+    setDraft(function (current) {
+      const category = current[categoryIndex];
+      if (category === undefined) {
+        return current;
+      }
+
+      const itemsActualizados = [];
+      const items = itemsDe(category);
+      for (let index = 0; index < items.length; index = index + 1) {
+        if (index !== itemIndex) {
+          itemsActualizados.push(items[index]);
+        }
+      }
+
+      const categoryActualizada = {
+        ...category,
+        items: itemsActualizados,
+      };
+      const draftActualizado = current.slice();
+      draftActualizado[categoryIndex] = categoryActualizada;
+      return draftActualizado;
+    });
   }
 
+  // Crea una categoría vacía y la deja seleccionada para empezar a editarla.
   function addCategory() {
     setActiveCategory(draft.length);
-    setDraft((current) => [
-      ...current,
-      { categoria: "", nota_guarnicion: "", items: [] },
-    ]);
+    setDraft(function (current) {
+      const draftActualizado = current.slice();
+      draftActualizado.push({
+        categoria: "",
+        nota_guarnicion: "",
+        items: [],
+      });
+      return draftActualizado;
+    });
   }
 
+  // Elimina una categoría y ajusta el índice de la categoría seleccionada.
   function removeCategory(index) {
-    if (index <= selectedIndex) {
-      setActiveCategory(Math.max(0, selectedIndex - 1));
+    let nuevoIndice = activeCategory;
+    if (index <= activeCategory) {
+      nuevoIndice = activeCategory - 1;
     }
-    setDraft((current) => current.filter((_, i) => i !== index));
+    if (nuevoIndice < 0) {
+      nuevoIndice = 0;
+    }
+    setActiveCategory(nuevoIndice);
+    setDraft(function (current) {
+      const draftActualizado = [];
+      for (let currentIndex = 0; currentIndex < current.length; currentIndex += 1) {
+        if (currentIndex !== index) {
+          draftActualizado.push(current[currentIndex]);
+        }
+      }
+      return draftActualizado;
+    });
   }
 
-  // Guarda primero y recién después muestra el resultado. Las categorías nuevas
-  // se crean en la API, las borradas se eliminan y se conservan los IDs reales.
+  // Valida y guarda categorías, elimina las quitadas y confirma lo que respondió el servidor.
   async function handleSave() {
-    if (saving) return;
-    const error = validateMenu(draft);
-    if (error) {
-      setMessage({ type: "error", text: error });
+    if (saving) {
       return;
     }
 
-    setSaving(true);
-    setMessage({ type: "info", text: "Guardando cambios..." });
-    const next = normalizeForSave(draft);
+    const creadas = [];
 
     try {
-      const guardadas = await Promise.all(
-        next.map(async (category) => {
-          const { id, ...data } = category;
-          return id ? apiMenu.update(id, data) : apiMenu.create(data);
-        }),
-      );
-      const idsGuardados = new Set(guardadas.map((c) => c.id));
-      const borradas = [...idsOriginales.current].filter(
-        (id) => !idsGuardados.has(id),
-      );
-      await Promise.all(borradas.map((id) => apiMenu.remove(id)));
+      // 1. No enviamos datos inválidos.
+      const error = validateMenu(draft);
+      if (error) {
+        setMessage({ type: "error", text: error });
+        return;
+      }
 
-      // Confirmar contra el servidor: si el backend es viejo, descarta `icono`
-      // y responde igual. Acá lo detectamos en vez de dar un falso éxito.
+      setSaving(true);
+      setMessage({ type: "info", text: "Guardando cambios..." });
+      const next = normalizeForSave(draft);
+      const guardadas = [];
+
+      // 2. Crea categorías nuevas y actualiza las que ya tienen id.
+      for (const category of next) {
+        const data = { ...category };
+        delete data.id;
+
+        let guardada = null;
+        if (tieneId(category.id)) {
+          guardada = await apiMenu.update(category.id, data);
+        } else {
+          guardada = await apiMenu.create(data);
+          if (
+            guardada !== null &&
+            guardada !== undefined &&
+            tieneId(guardada.id)
+          ) {
+            creadas.push(guardada.id);
+          }
+        }
+
+        // update() puede devolver null si otro usuario borró la categoría.
+        if (guardada === null || guardada === undefined) {
+          throw new Error(
+            "Otro usuario borró una categoría mientras se guardaba. Recargá la página e intentá de nuevo.",
+          );
+        }
+        if (!tieneId(guardada.id)) {
+          throw new Error(
+            "El servidor no devolvió el id de una categoría guardada.",
+          );
+        }
+        guardadas.push(guardada);
+      }
+
+      const idsGuardados = new Set();
+      for (const guardada of guardadas) {
+        idsGuardados.add(guardada.id);
+      }
+      for (const id of idsOriginales.current) {
+        if (!idsGuardados.has(id)) {
+          await apiMenu.remove(id);
+        }
+      }
+
+      // 3. Lee el menú de nuevo para confirmar los cambios del servidor.
       const confirmadas = await apiMenu.getAll();
-      if (!Array.isArray(confirmadas) || !confirmadas.length) {
+      if (!Array.isArray(confirmadas)) {
         throw new Error("El servidor no devolvió el menú guardado");
       }
-      const porId = new Map(confirmadas.map((c) => [c.id, c]));
-      const sinIcono = next.filter((category, index) => {
-        const guardada = porId.get(guardadas[index]?.id);
-        return guardada && (guardada.icono || "") !== (category.icono || "");
-      });
-      const sinColor = next.filter((category, index) => {
-        const guardada = porId.get(guardadas[index]?.id);
-        return guardada && (guardada.color || "") !== (category.color || "");
-      });
+      const porId = new Map();
+      for (const categoria of confirmadas) {
+        porId.set(categoria.id, categoria);
+      }
+
+      const sinIcono = [];
+      const sinColor = [];
+      for (let index = 0; index < next.length; index = index + 1) {
+        const esperada = next[index];
+        const guardada = porId.get(guardadas[index].id);
+        if (guardada === null || guardada === undefined) {
+          continue;
+        }
+
+        let iconoGuardado = guardada.icono;
+        if (iconoGuardado === null || iconoGuardado === undefined) {
+          iconoGuardado = "";
+        }
+        let iconoEsperado = esperada.icono;
+        if (iconoEsperado === null || iconoEsperado === undefined) {
+          iconoEsperado = "";
+        }
+        if (iconoGuardado !== iconoEsperado) {
+          sinIcono.push(esperada);
+        }
+
+        let colorGuardado = guardada.color;
+        if (colorGuardado === null || colorGuardado === undefined) {
+          colorGuardado = "";
+        }
+        let colorEsperado = esperada.color;
+        if (colorEsperado === null || colorEsperado === undefined) {
+          colorEsperado = "";
+        }
+        if (colorGuardado !== colorEsperado) {
+          sinColor.push(esperada);
+        }
+      }
       if (sinIcono.length || sinColor.length) {
         const partes = [];
-        if (sinIcono.length) partes.push(`el icono de ${sinIcono.length} categoría(s)`);
-        if (sinColor.length) partes.push(`el color de ${sinColor.length} categoría(s)`);
+        if (sinIcono.length) {
+          partes.push("el icono de " + sinIcono.length + " categoría(s)");
+        }
+        if (sinColor.length) {
+          partes.push("el color de " + sinColor.length + " categoría(s)");
+        }
         throw new Error(
-          `El servidor no guardó ${partes.join(" y ")}. Verificá que el backend esté actualizado.`,
+          "El servidor no guardó " +
+            partes.join(" y ") +
+            ". Verificá que el backend esté actualizado.",
         );
       }
 
-      idsOriginales.current = new Set(confirmadas.map((c) => c.id));
+      // 4. Actualiza la pantalla solo después de confirmar el guardado.
+      idsOriginales.current = idsDe(confirmadas);
       setMenu(confirmadas);
       setDraft(clone(confirmadas));
-      setMessage({ type: "success", text: "✓ Cambios guardados correctamente" });
+      setMessage({
+        type: "success",
+        text: "✓ Cambios guardados correctamente",
+      });
     } catch (e) {
-      setMessage({ type: "error", text: `No se pudo guardar: ${e.message}` });
+      // Si falló el guardado, intenta borrar las categorías nuevas de este intento.
+      for (const id of creadas) {
+        try {
+          await apiMenu.remove(id);
+        } catch (errorBorrado) {
+          console.warn(
+            "No se pudo deshacer la categoría creada con id " + id + ".",
+            errorBorrado,
+          );
+        }
+      }
+      let texto = "No se pudo guardar.";
+      if (e !== null && e !== undefined && e.message) {
+        texto = "No se pudo guardar: " + e.message;
+      }
+      setMessage({ type: "error", text: texto });
     } finally {
       setSaving(false);
     }
   }
 
+  // Descarta el borrador y vuelve a los datos que recibió el editor.
   function handleDiscard() {
-    setDraft(clone(menu));
+    setDraft(clone(menuSeguro(menu)));
     setMessage({ type: "info", text: "Cambios descartados" });
   }
 
   return {
-    draft,
-    selected,
-    selectedIndex,
-    totalItems,
-    message,
-    saving,
-    categoryScrollRef,
-    activeButtonRef,
-    setActiveCategory,
-    updateCategory,
-    updateItem,
-    updateSize,
-    addItem,
-    removeItem,
-    addCategory,
-    removeCategory,
-    handleSave,
-    handleDiscard,
+    draft: draft,
+    selected: selected,
+    selectedIndex: selectedIndex,
+    totalItems: totalItems,
+    message: message,
+    saving: saving,
+    categoryScrollRef: categoryScrollRef,
+    activeButtonRef: activeButtonRef,
+    setActiveCategory: setActiveCategory,
+    updateCategory: updateCategory,
+    updateItem: updateItem,
+    addItem: addItem,
+    removeItem: removeItem,
+    addCategory: addCategory,
+    removeCategory: removeCategory,
+    handleSave: handleSave,
+    handleDiscard: handleDiscard,
   };
 }

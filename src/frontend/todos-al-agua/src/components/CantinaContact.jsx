@@ -1,21 +1,20 @@
 import ContactDetails from "../ui/ContactDetails";
 import ContactForm from "./ContactForm";
-import { ClockIcon, MailIcon, PinIcon } from "../ui/icons";
 import "./Contact.css";
 
 const contactItems = [
   {
-    icon: PinIcon,
+    icono: "pin",
     label: "Ubicación",
     value: "Jesuita Cardiel y calle 62, Necochea",
   },
   {
-    icon: MailIcon,
+    icono: "mail",
     label: "Pedidos",
     value: "hola@todosalagua.com.ar",
   },
   {
-    icon: ClockIcon,
+    icono: "clock",
     label: "Respuesta",
     value: "Dentro de las 48 hs",
   },

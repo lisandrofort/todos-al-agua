@@ -7,6 +7,11 @@ import {
   apiAuth,
   getToken,
   setToken,
+  registrarAlRenovar,
+  guardarMotivoSesion,
+  borrarMotivoSesion,
+  leerMotivoSesion,
+  SESSION_REASON_VENCIDA,
   LOGIN_EVENT,
   SESSION_EXPIRED_EVENT,
 } from "../api/client";
@@ -15,28 +20,55 @@ const ACTIVIDAD_KEY = "todos-al-agua.last-activity";
 
 // Lee el token guardado y devuelve el payload, o null si venció/no es válido.
 function leerUsuario() {
-  return decodificarToken(getToken());
+  const token = getToken();
+  const payload = decodificarToken(token);
+
+  if (payload === null || payload === undefined) {
+    // Un token vencido guardado no sirve: lo descartamos al arrancar.
+    setToken(null);
+    return null;
+  }
+
+  return payload;
+}
+
+// El aviso de "sesión vencida" se guardó antes de recargar la página.
+function leerSessionExpired() {
+  const motivo = leerMotivoSesion();
+
+  if (motivo === SESSION_REASON_VENCIDA) {
+    return true;
+  }
+
+  return false;
 }
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(leerUsuario);
   const [loading, setLoading] = useState(false);
-  const [sessionExpired, setSessionExpired] = useState(false);
+  const [sessionExpired, setSessionExpired] = useState(leerSessionExpired);
+
+  // El motivo ya se consumió: lo borramos para no volver a mostrarlo.
+  useEffect(() => {
+    borrarMotivoSesion();
+  }, []);
 
   // Cierre manual: no muestra el aviso de "sesión vencida".
   const cerrarSesion = useCallback(() => {
     setToken(null);
     setUser(null);
     setSessionExpired(false);
+    borrarMotivoSesion();
     localStorage.removeItem(ACTIVIDAD_KEY);
   }, []);
 
-  // Cierre automático: sí muestra el aviso en /login.
+  // Cierre automático: sí muestra el aviso en /login (401 o inactividad).
   const expirarSesion = useCallback(() => {
     setToken(null);
     setUser(null);
-    localStorage.removeItem(ACTIVIDAD_KEY);
+    guardarMotivoSesion(SESSION_REASON_VENCIDA);
     setSessionExpired(true);
+    localStorage.removeItem(ACTIVIDAD_KEY);
   }, []);
 
   const { mostrarAviso, segundosRestantes, extendSession } = useSesion({
@@ -47,6 +79,17 @@ export default function AuthProvider({ children }) {
     setSessionExpired,
   });
 
+  // El refresh puede venir de otra petición: actualizamos el usuario con el
+  // payload del token nuevo, sin depender de quién haya iniciado el refresh.
+  useEffect(() => {
+    return registrarAlRenovar((token) => {
+      const payload = decodificarToken(token);
+      if (payload !== null && payload !== undefined) {
+        setUser(payload);
+      }
+    });
+  }, []);
+
   const login = useCallback(async ({ email, password }) => {
     setLoading(true);
     try {
@@ -54,6 +97,7 @@ export default function AuthProvider({ children }) {
       setToken(token);
       setUser(leerUsuario());
       setSessionExpired(false);
+      borrarMotivoSesion();
       localStorage.setItem(ACTIVIDAD_KEY, String(Date.now()));
       window.dispatchEvent(new Event(LOGIN_EVENT));
     } finally {

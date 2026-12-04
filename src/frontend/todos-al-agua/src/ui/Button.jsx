@@ -9,12 +9,11 @@ export default function Button({
   children,
   ...props
 }) {
-  const classes = [
-    "btn",
-    `btn-${variant}`,
-    block ? "btn-block" : "",
-    className,
-  ]
+  let claseBlock = "";
+  if (block) {
+    claseBlock = "btn-block";
+  }
+  const classes = ["btn", `btn-${variant}`, claseBlock, className]
     .filter(Boolean)
     .join(" ");
 

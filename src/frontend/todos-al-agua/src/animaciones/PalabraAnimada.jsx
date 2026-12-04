@@ -4,23 +4,30 @@ export default function PalabraAnimada({ texto }) {
   const palabras = texto.split(" ");
   let indice = 0;
 
-  return palabras.map((palabra, palabraIndex) => (
-    <span key={palabraIndex}>
-      {palabraIndex > 0 ? " " : ""}
-      <span className="palabra-animada">
-        {[...palabra].map((letra) => {
-          const actual = indice++;
-          return (
-            <span
-              className="letra"
-              key={actual}
-              style={{ transitionDelay: `${actual * 0.04}s` }}
-            >
-              {letra}
-            </span>
-          );
-        })}
+  return palabras.map((palabra, palabraIndex) => {
+    let separador = "";
+    if (palabraIndex > 0) {
+      separador = " ";
+    }
+
+    return (
+      <span key={palabraIndex}>
+        {separador}
+        <span className="palabra-animada">
+          {[...palabra].map((letra) => {
+            const actual = indice++;
+            return (
+              <span
+                className="letra"
+                key={actual}
+                style={{ transitionDelay: `${actual * 0.04}s` }}
+              >
+                {letra}
+              </span>
+            );
+          })}
+        </span>
       </span>
-    </span>
-  ));
+    );
+  });
 }

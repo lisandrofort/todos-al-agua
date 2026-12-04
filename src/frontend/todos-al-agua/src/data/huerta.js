@@ -1,14 +1,11 @@
-// Contenido basado en notas de la Municipalidad de Necochea y LU24 (2026).
-// No publicamos precios: los fijan los propios jóvenes del proyecto y dependen
-// de la temporada y la disponibilidad.
-
 export const categories = [
   {
     categoria: "Vivero y plantines",
     items: [
       {
         nombre: "Plantines de estación",
-        descripcion: "Lechuga, acelga y remolacha producidos desde cero en el vivero.",
+        descripcion:
+          "Lechuga, acelga y remolacha producidos desde cero en el vivero.",
       },
       {
         nombre: "Aromáticas y medicinales",
@@ -16,11 +13,13 @@ export const categories = [
       },
       {
         nombre: "Flores de estación",
-        descripcion: "Flores producidas con dedicación por el equipo del vivero.",
+        descripcion:
+          "Flores producidas con dedicación por el equipo del vivero.",
       },
       {
         nombre: "Sobres de semillas",
-        descripcion: "Semillas cosechadas y preparadas por los propios participantes.",
+        descripcion:
+          "Semillas cosechadas y preparadas por los propios participantes.",
       },
     ],
   },

@@ -31,9 +31,14 @@ export default function LoadingScreen() {
 
   if (!visible) return null;
 
+  let clase = "loading-screen";
+  if (saliendo) {
+    clase = "loading-screen is-saliendo";
+  }
+
   return (
     <div
-      className={`loading-screen${saliendo ? " is-saliendo" : ""}`}
+      className={clase}
       role="status"
       aria-live="polite"
       onClick={cerrar}
