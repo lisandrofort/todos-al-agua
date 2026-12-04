@@ -2,7 +2,7 @@ import { formatPrice } from "../utils/formatPrice";
 import SectionHeading from "../ui/SectionHeading";
 import { categoriaVisual } from "../ui/menuCategorias";
 import IconoCarta from "../ui/IconoCarta";
-import { useMenu } from "../menu/useMenu";
+import { useMenuState } from "../menu/useMenu";
 import "./MenuList.css";
 
 function ItemPrice({ item }) {
@@ -10,13 +10,7 @@ function ItemPrice({ item }) {
 }
 
 export default function MenuList() {
-  const menu = useMenu();
-  let mensajeMenuVacio = null;
-  if (menu.length === 0) {
-    mensajeMenuVacio = (
-      <p className="menu-empty">La carta no tiene categorías por el momento.</p>
-    );
-  }
+  const { menu, cargando, error } = useMenuState();
 
   return (
     <section className="section section--soft" id="menu">
@@ -28,8 +22,21 @@ export default function MenuList() {
         />
 
         <div className="menu-grid">
-          {mensajeMenuVacio}
-          {menu.map((category) => {
+          {cargando && (
+            <div className="menu-loading" role="status" aria-live="polite">
+              <span className="menu-loading-spinner" aria-hidden="true" />
+              <span>Cargando el menú...</span>
+            </div>
+          )}
+          {!cargando && error && (
+            <p className="menu-error" role="alert">
+              {error}
+            </p>
+          )}
+          {!cargando && !error && menu.length === 0 && (
+            <p className="menu-empty">La carta no tiene categorías por el momento.</p>
+          )}
+          {!cargando && !error && menu.map((category) => {
             const visual = categoriaVisual(category.categoria);
 
             let claveIcono = category.icono;
