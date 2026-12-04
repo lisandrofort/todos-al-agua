@@ -1,14 +1,11 @@
 import { useEffect, useState } from "react";
 import { apiMenu } from "../api/client";
 import menu from "../data/menu.json";
-import { convertirPreciosPorTamano } from "../utils/menuUtils";
-
-const menuSemilla = convertirPreciosPorTamano(menu.menu);
 
 // Expone el estado completo: ante un error o una respuesta inválida se muestra
 // la semilla; una lista vacía es un menú válido.
 export function useMenuState() {
-  const [menuActual, setMenuActual] = useState(menuSemilla);
+  const [menuActual, setMenuActual] = useState(menu.menu);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [usandoFallback, setUsandoFallback] = useState(false);
@@ -24,7 +21,7 @@ export function useMenuState() {
         }
 
         if (Array.isArray(datos)) {
-          setMenuActual(convertirPreciosPorTamano(datos));
+          setMenuActual(datos);
           setError("");
           setUsandoFallback(false);
         } else {

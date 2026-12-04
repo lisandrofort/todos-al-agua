@@ -109,31 +109,23 @@
       "items": [
         {
           "nombre": "Muzzarella",
-          "precios": {
-            "chica": 8000,
-            "grande": 12100
-          }
+          "descripcion": "Chica: $8.000 / Grande: $12.100",
+          "precio": null
         },
         {
           "nombre": "Especial",
-          "precios": {
-            "chica": 9000,
-            "grande": 16500
-          }
+          "descripcion": "Chica: $9.000 / Grande: $16.500",
+          "precio": null
         },
         {
           "nombre": "Anchoas",
-          "precios": {
-            "chica": 9000,
-            "grande": 16500
-          }
+          "descripcion": "Chica: $9.000 / Grande: $16.500",
+          "precio": null
         },
         {
           "nombre": "Napolitana",
-          "precios": {
-            "chica": 9000,
-            "grande": 16500
-          }
+          "descripcion": "Chica: $9.000 / Grande: $16.500",
+          "precio": null
         }
       ]
     },

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { apiMenu } from "../../api/client";
-import { convertirPreciosPorTamano } from "../../utils/menuUtils";
 import EditorMenu from "./EditorMenu";
 
 // Este archivo solo espera a que llegue el menú de Firestore.
@@ -14,7 +13,7 @@ export default function MenuPanel() {
       .getAll()
       .then((data) => {
         if (Array.isArray(data)) {
-          setMenu(convertirPreciosPorTamano(data));
+          setMenu(data);
           setError("");
         } else {
           console.warn("La API no devolvió una lista de categorías.");
