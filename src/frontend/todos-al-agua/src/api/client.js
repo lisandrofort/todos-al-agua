@@ -1,3 +1,24 @@
+/*
+ * Guía rápida: este archivo centraliza las llamadas del frontend al backend.
+ *
+ * CRUD del menú:
+ * - Crear (POST): apiMenu.create(data)
+ * - Leer (GET): apiMenu.getAll(), apiMenu.getById(id)
+ * - Actualizar (PUT): apiMenu.update(id, data)
+ * - Eliminar (DELETE): apiMenu.remove(id)
+ *
+ * Usuarios:
+ * - Crear cuenta (POST): apiAuth.register(...)
+ * - Leer (GET): apiUsers.getAll(), apiUsers.getById(id)
+ * - Actualizar (PUT) o eliminar (DELETE): métodos de apiUsers.
+ *
+ * Otras acciones: iniciar sesión, comprobar email, recuperar contraseña,
+ * renovar sesión y enviar el formulario de contacto.
+ * No toda petición POST crea un registro; algunas ejecutan una acción.
+ * Las operaciones administrativas envían el token de sesión.
+ * Todas las peticiones HTTP pasan por request(), que prepara y verifica el envío.
+ */
+
 // URL del backend (producción o local).
 let BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 // Las rutas empiezan con "/": sacamos la barra final para no duplicarla.
