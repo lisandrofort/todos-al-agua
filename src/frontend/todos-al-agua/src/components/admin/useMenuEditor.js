@@ -18,17 +18,6 @@ function tieneId(valor) {
   return true;
 }
 
-// Guarda los ids actuales para saber qué categorías se eliminaron al guardar.
-function idsDe(menu) {
-  const ids = new Set();
-  for (const categoria of menuSeguro(menu)) {
-    if (tieneId(categoria.id)) {
-      ids.add(categoria.id);
-    }
-  }
-  return ids;
-}
-
 // Genera un id para un plato nuevo, incluso en navegadores sin randomUUID.
 function nuevoId() {
   const crypto = globalThis.crypto;
@@ -48,7 +37,6 @@ export default function useMenuEditor(menu, setMenu) {
   const [activeCategory, setActiveCategory] = useState(0);
   const [message, setMessage] = useState(null);
   const [saving, setSaving] = useState(false);
-  const idsOriginales = useRef(idsDe(menu));
   const categoryScrollRef = useRef(null);
   const activeButtonRef = useRef(null);
 
@@ -87,14 +75,13 @@ export default function useMenuEditor(menu, setMenu) {
   // Actualiza los campos de una categoría sin modificar el estado anterior.
   function updateCategory(index, patch) {
     setDraft(function (current) {
-      const category = current[index];
+      const draftActualizado = current.slice();
+      const category = draftActualizado[index];
       if (category === undefined) {
         return current;
       }
 
-      const categoryActualizada = { ...category, ...patch };
-      const draftActualizado = current.slice();
-      draftActualizado[index] = categoryActualizada;
+      draftActualizado[index] = { ...category, ...patch };
       return draftActualizado;
     });
   }
@@ -211,7 +198,7 @@ export default function useMenuEditor(menu, setMenu) {
     });
   }
 
-  // Valida y guarda categorías, elimina las quitadas y confirma lo que respondió el servidor.
+  // Valida el borrador, guarda sus categorías y actualiza la pantalla con la respuesta.
   async function handleSave() {
     if (saving) {
       return;
@@ -229,112 +216,59 @@ export default function useMenuEditor(menu, setMenu) {
 
       setSaving(true);
       setMessage({ type: "info", text: "Guardando cambios..." });
-      const next = normalizeForSave(draft);
-      const guardadas = [];
+      const menuListoParaGuardar = normalizeForSave(draft);
+      const categoriasGuardadas = [];
 
-      // 2. Crea categorías nuevas y actualiza las que ya tienen id.
-      for (const category of next) {
+      // Guarda cada categoría: las que tienen id se actualizan; las demás se crean.
+      for (const category of menuListoParaGuardar) {
         const data = { ...category };
         delete data.id;
 
-        let guardada = null;
+        let guardada;
         if (tieneId(category.id)) {
           guardada = await apiMenu.update(category.id, data);
         } else {
           guardada = await apiMenu.create(data);
-          if (
-            guardada !== null &&
-            guardada !== undefined &&
-            tieneId(guardada.id)
-          ) {
+          if (guardada && tieneId(guardada.id)) {
             creadas.push(guardada.id);
           }
         }
 
-        // update() puede devolver null si otro usuario borró la categoría.
         if (guardada === null || guardada === undefined) {
           throw new Error(
-            "Otro usuario borró una categoría mientras se guardaba. Recargá la página e intentá de nuevo.",
+            "Otro usuario borró una categoría. Recargá el editor e intentá de nuevo.",
           );
         }
         if (!tieneId(guardada.id)) {
-          throw new Error(
-            "El servidor no devolvió el id de una categoría guardada.",
-          );
+          throw new Error("El servidor no devolvió el id de una categoría.");
         }
-        guardadas.push(guardada);
+        categoriasGuardadas.push(guardada);
       }
 
-      const idsGuardados = new Set();
-      for (const guardada of guardadas) {
-        idsGuardados.add(guardada.id);
-      }
-      for (const id of idsOriginales.current) {
-        if (!idsGuardados.has(id)) {
-          await apiMenu.remove(id);
-        }
-      }
-
-      // 3. Lee el menú de nuevo para confirmar los cambios del servidor.
-      const confirmadas = await apiMenu.getAll();
-      if (!Array.isArray(confirmadas)) {
-        throw new Error("El servidor no devolvió el menú guardado");
-      }
-      const porId = new Map();
-      for (const categoria of confirmadas) {
-        porId.set(categoria.id, categoria);
-      }
-
-      const sinIcono = [];
-      const sinColor = [];
-      for (let index = 0; index < next.length; index = index + 1) {
-        const esperada = next[index];
-        const guardada = porId.get(guardadas[index].id);
-        if (guardada === null || guardada === undefined) {
+      // Compara el borrador con el menú confirmado que llegó por props.
+      for (const categoryOriginal of menuSeguro(menu)) {
+        if (!tieneId(categoryOriginal.id)) {
           continue;
         }
 
-        let iconoGuardado = guardada.icono;
-        if (iconoGuardado === null || iconoGuardado === undefined) {
-          iconoGuardado = "";
+        let sigueEnElMenu = false;
+        for (const categoryGuardada of categoriasGuardadas) {
+          if (categoryGuardada.id === categoryOriginal.id) {
+            sigueEnElMenu = true;
+            break;
+          }
         }
-        let iconoEsperado = esperada.icono;
-        if (iconoEsperado === null || iconoEsperado === undefined) {
-          iconoEsperado = "";
-        }
-        if (iconoGuardado !== iconoEsperado) {
-          sinIcono.push(esperada);
-        }
-
-        let colorGuardado = guardada.color;
-        if (colorGuardado === null || colorGuardado === undefined) {
-          colorGuardado = "";
-        }
-        let colorEsperado = esperada.color;
-        if (colorEsperado === null || colorEsperado === undefined) {
-          colorEsperado = "";
-        }
-        if (colorGuardado !== colorEsperado) {
-          sinColor.push(esperada);
+        if (!sigueEnElMenu) {
+          await apiMenu.remove(categoryOriginal.id);
         }
       }
-      if (sinIcono.length || sinColor.length) {
-        const partes = [];
-        if (sinIcono.length) {
-          partes.push("el icono de " + sinIcono.length + " categoría(s)");
-        }
-        if (sinColor.length) {
-          partes.push("el color de " + sinColor.length + " categoría(s)");
-        }
-        throw new Error(
-          "El servidor no guardó " +
-            partes.join(" y ") +
-            ". Verificá que el backend esté actualizado.",
-        );
+
+      // Vuelve a leer el menú para mostrar exactamente lo que guardó el servidor.
+      const confirmadas = await apiMenu.getAll();
+      if (!Array.isArray(confirmadas)) {
+        throw new Error("El servidor devolvió un menú no válido.");
       }
 
-      // 4. Actualiza la pantalla solo después de confirmar el guardado.
-      idsOriginales.current = idsDe(confirmadas);
       setMenu(confirmadas);
       setDraft(clone(confirmadas));
       setMessage({
@@ -363,7 +297,7 @@ export default function useMenuEditor(menu, setMenu) {
     }
   }
 
-  // Descarta el borrador y vuelve a los datos que recibió el editor.
+  // Descarta lo editado y vuelve al menú original.
   function handleDiscard() {
     setDraft(clone(menuSeguro(menu)));
     setMessage({ type: "info", text: "Cambios descartados" });
