@@ -11,15 +11,22 @@
 .menu-category-tabs {
   --menu-linea: rgba(111, 74, 47, 0.12);
   display: flex;
-  width: fit-content;
-  max-width: 100%;
-  margin: 36px auto 0;
+  width: 100%;
+  margin: 36px 0 0;
   padding: 0 12px;
   overflow-x: auto;
   scrollbar-width: thin;
   border: 1px solid var(--menu-linea);
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   background: var(--color-cantina-paper);
+}
+
+.menu-category-tab:first-child {
+  margin-left: auto;
+}
+
+.menu-category-tab:last-child {
+  margin-right: auto;
 }
 
 .menu-category-tab {
