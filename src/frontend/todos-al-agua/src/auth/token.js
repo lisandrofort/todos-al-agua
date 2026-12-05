@@ -1,5 +1,7 @@
-// Decodifica el payload de un JWT sin verificar la firma (eso lo hace la API).
-// Maneja base64url y valida que el token tenga una fecha de expiración válida.
+// Lee el payload de un JWT y comprueba que tenga una fecha de expiración válida
+// y vigente; devuelve esos datos o null si falta el token, está mal formado o venció.
+// AuthProvider y useSesion la usan para reconocer y actualizar la sesión en el frontend.
+// No verifica la firma ni confirma que el token sea legítimo: eso lo hace el backend.
 function decodificarToken(token) {
   if (!token || typeof token !== "string") {
     return null;
