@@ -7,13 +7,13 @@ function decodificarToken(token) {
     return null;
   }
 
-  const parte = token.split(".")[1];
-  if (!parte) {
+  const payloadCodificado = token.split(".")[1];
+  if (!payloadCodificado) {
     return null;
   }
 
   try {
-    const base64 = parte.replace(/-/g, "+").replace(/_/g, "/");
+    const base64 = payloadCodificado.replace(/-/g, "+").replace(/_/g, "/");
     const modulo = base64.length % 4;
     let relleno = "";
     if (modulo !== 0) {
