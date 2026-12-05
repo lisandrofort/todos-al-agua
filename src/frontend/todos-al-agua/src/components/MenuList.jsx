@@ -90,7 +90,6 @@ export default function MenuList() {
                   onClick={() => setIndiceCategoria(indice)}
                 >
                   <IconoCarta clave={visual.clave} />
-                  {indice === indiceVisible && <span>{category.categoria}</span>}
                 </button>
               );
             })}
