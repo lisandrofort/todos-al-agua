@@ -13,6 +13,7 @@ function decodificarToken(token) {
   }
 
   try {
+    // Convierte los símbolos de Base64URL a Base64; la "g" busca todas las apariciones.
     const base64 = payloadCodificado.replace(/-/g, "+").replace(/_/g, "/");
     const modulo = base64.length % 4;
     let relleno = "";
