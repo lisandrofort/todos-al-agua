@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { formatPrice } from "../utils/formatPrice";
 import SectionHeading from "../ui/SectionHeading";
 import { categoriaVisual } from "../ui/menuCategorias";
@@ -13,6 +14,20 @@ function ItemPrice({ item }) {
 export default function MenuList() {
   // El hook carga la carta y también informa si sigue cargando o si ocurrió un error.
   const { menu, cargando, error } = useMenuState();
+  const [indiceCategoria, setIndiceCategoria] = useState(0);
+
+  // Si la lista cambia y el índice ya no existe, vuelve a la primera categoría.
+  let indiceVisible = indiceCategoria;
+  if (indiceVisible >= menu.length) {
+    indiceVisible = 0;
+  }
+
+  const menuCargado = !cargando && !error && menu.length > 0;
+  const categoriaActual = menu[indiceVisible];
+  let visualActual = null;
+  if (categoriaActual) {
+    visualActual = categoriaVisual(categoriaActual.categoria, categoriaActual);
+  }
 
   return (
     <section className="section section--soft" id="menu">
@@ -23,7 +38,42 @@ export default function MenuList() {
           description="Precios en pesos argentinos. Consultanos por disponibilidad, platos del día y opciones sin TACC."
         />
 
-        <div className="menu-grid">
+        {/* Cada botón selecciona qué categoría de platos se muestra. */}
+        {menuCargado && (
+          <div className="menu-category-tabs" role="group" aria-label="Categorías de la carta">
+            {menu.map((category, indice) => {
+              const visual = categoriaVisual(category.categoria, category);
+              let claveCategoria = category.id;
+              if (claveCategoria === null || claveCategoria === undefined) {
+                claveCategoria = category.categoria;
+              }
+
+              let claseBoton = "menu-category-tab";
+              if (indice === indiceVisible) {
+                claseBoton += " is-active";
+              }
+
+              return (
+                <button
+                  className={claseBoton}
+                  type="button"
+                  key={claveCategoria}
+                  aria-pressed={indice === indiceVisible}
+                  style={{
+                    "--tab-color": visual.color,
+                    "--tab-fondo": visual.fondo,
+                  }}
+                  onClick={() => setIndiceCategoria(indice)}
+                >
+                  <IconoCarta clave={visual.clave} />
+                  <span>{category.categoria}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        <div className={menuCargado ? "menu-grid menu-grid--selected" : "menu-grid"}>
           {/* Mientras espera la respuesta, se muestra el indicador de carga. */}
           {cargando && (
             <div className="menu-loading" role="status" aria-live="polite">
@@ -41,99 +91,64 @@ export default function MenuList() {
           {!cargando && !error && menu.length === 0 && (
             <p className="menu-empty">La carta no tiene categorías por el momento.</p>
           )}
-          {/* Si hay datos, crea una tarjeta por cada categoría del menú. */}
-          {!cargando && !error && menu.map((category) => {
-            // Obtiene los colores predeterminados para esta categoría.
-            const visual = categoriaVisual(category.categoria);
-
-            let claveIcono = category.icono;
-            if (claveIcono === null || claveIcono === undefined) {
-              claveIcono = "";
-            }
-
-            let colorCategoria = category.color;
-            if (
-              colorCategoria === null ||
-              colorCategoria === undefined ||
-              colorCategoria === ""
-            ) {
-              colorCategoria = visual.color;
-            }
-
-            // La clave permite a React reconocer la categoría; usa su nombre si no tiene id.
-            let claveCategoria = category.id;
-            if (claveCategoria === null || claveCategoria === undefined) {
-              claveCategoria = category.categoria;
-            }
-
-            // El icono y la nota son opcionales y solo aparecen si hay datos para mostrarlos.
-            let icono = null;
-            if (claveIcono) {
-              icono = (
-                <span className="menu-category-icono" data-icono={claveIcono}>
-                  <IconoCarta clave={claveIcono} />
+          {/* Muestra únicamente la categoría que el visitante seleccionó. */}
+          {menuCargado && (
+            <article
+              className="menu-category"
+              style={{
+                "--cat-color": visualActual.color,
+                "--cat-fondo": visualActual.fondo,
+              }}
+            >
+              <div className="menu-category-cabecera">
+                <span className="menu-category-icono">
+                  <IconoCarta clave={visualActual.clave} />
                 </span>
-              );
-            }
-
-            let nota = null;
-            if (category.nota_guarnicion) {
-              nota = <p className="menu-category-note">{category.nota_guarnicion}</p>;
-            }
-
-            return (
-              <article
-                className="menu-category"
-                key={claveCategoria}
-                style={{
-                  "--cat-color": colorCategoria,
-                  "--cat-fondo": visual.fondo,
-                }}
-              >
-                <div className="menu-category-cabecera">
-                  {icono}
-                  <div>
-                    <h3>{category.categoria}</h3>
-                    {nota}
-                  </div>
+                <div>
+                  <h3>{categoriaActual.categoria}</h3>
+                  {categoriaActual.nota_guarnicion && (
+                    <p className="menu-category-note">
+                      {categoriaActual.nota_guarnicion}
+                    </p>
+                  )}
                 </div>
+              </div>
 
-                <ul className="menu-items">
-                  {category.items.map((item) => {
-                    // Usa el id del plato como clave; si falta, usa su nombre.
-                    let claveItem = item.id;
-                    if (claveItem === null || claveItem === undefined) {
-                      claveItem = item.nombre;
-                    }
+              <ul className="menu-items">
+                {categoriaActual.items.map((item) => {
+                  // Usa el id del plato como clave; si falta, usa su nombre.
+                  let claveItem = item.id;
+                  if (claveItem === null || claveItem === undefined) {
+                    claveItem = item.nombre;
+                  }
 
-                    // La descripción y la promoción solo se muestran si existen.
-                    let descripcion = null;
-                    if (item.descripcion) {
-                      descripcion = <p className="menu-item-desc">{item.descripcion}</p>;
-                    }
-                    let detalleAdicional = null;
-                    if (item.promocion) {
-                      detalleAdicional = (
-                        <span className="menu-item-detail">{item.promocion}</span>
-                      );
-                    }
-
-                    return (
-                      <li className="menu-item" key={claveItem}>
-                        <div className="menu-item-info">
-                          <p className="menu-item-name">{item.nombre}</p>
-                          {descripcion}
-                          {detalleAdicional}
-                        </div>
-
-                        <ItemPrice item={item} />
-                      </li>
+                  // La descripción y la promoción solo se muestran si existen.
+                  let descripcion = null;
+                  if (item.descripcion) {
+                    descripcion = <p className="menu-item-desc">{item.descripcion}</p>;
+                  }
+                  let detalleAdicional = null;
+                  if (item.promocion) {
+                    detalleAdicional = (
+                      <span className="menu-item-detail">{item.promocion}</span>
                     );
-                  })}
-                </ul>
-              </article>
-            );
-          })}
+                  }
+
+                  return (
+                    <li className="menu-item" key={claveItem}>
+                      <div className="menu-item-info">
+                        <p className="menu-item-name">{item.nombre}</p>
+                        {descripcion}
+                        {detalleAdicional}
+                      </div>
+
+                      <ItemPrice item={item} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </article>
+          )}
         </div>
       </div>
     </section>
