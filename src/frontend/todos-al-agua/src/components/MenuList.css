@@ -11,7 +11,9 @@
 .menu-category-tabs {
   --menu-linea: rgba(111, 74, 47, 0.12);
   display: flex;
-  margin-top: 36px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 36px auto 0;
   padding: 0 12px;
   overflow-x: auto;
   scrollbar-width: thin;
