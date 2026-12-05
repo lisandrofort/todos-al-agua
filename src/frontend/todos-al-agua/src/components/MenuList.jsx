@@ -38,6 +38,29 @@ export default function MenuList() {
           description="Precios en pesos argentinos. Consultanos por disponibilidad, platos del día y opciones sin TACC."
         />
 
+        {/* El encabezado indica qué categoría está seleccionada. */}
+        {menuCargado && (
+          <div
+            className="menu-category-cabecera"
+            style={{
+              "--cat-color": visualActual.color,
+              "--cat-fondo": visualActual.fondo,
+            }}
+          >
+            <span className="menu-category-icono">
+              <IconoCarta clave={visualActual.clave} />
+            </span>
+            <div>
+              <h3>{categoriaActual.categoria}</h3>
+              {categoriaActual.nota_guarnicion && (
+                <p className="menu-category-note">
+                  {categoriaActual.nota_guarnicion}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
         {/* Cada botón selecciona qué categoría de platos se muestra. */}
         {menuCargado && (
           <div className="menu-category-tabs" role="group" aria-label="Categorías de la carta">
@@ -94,27 +117,7 @@ export default function MenuList() {
           )}
           {/* Muestra únicamente la categoría que el visitante seleccionó. */}
           {menuCargado && (
-            <article
-              className="menu-category"
-              style={{
-                "--cat-color": visualActual.color,
-                "--cat-fondo": visualActual.fondo,
-              }}
-            >
-              <div className="menu-category-cabecera">
-                <span className="menu-category-icono">
-                  <IconoCarta clave={visualActual.clave} />
-                </span>
-                <div>
-                  <h3>{categoriaActual.categoria}</h3>
-                  {categoriaActual.nota_guarnicion && (
-                    <p className="menu-category-note">
-                      {categoriaActual.nota_guarnicion}
-                    </p>
-                  )}
-                </div>
-              </div>
-
+            <article className="menu-category">
               <ul className="menu-items">
                 {categoriaActual.items.map((item) => {
                   // Usa el id del plato como clave; si falta, usa su nombre.
