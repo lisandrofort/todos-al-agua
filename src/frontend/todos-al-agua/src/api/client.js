@@ -26,10 +26,15 @@ if (BASE_URL.endsWith("/")) {
   BASE_URL = BASE_URL.slice(0, -1);
 }
 
+// Clave de localStorage donde se guarda el token de sesión.
 export const TOKEN_KEY = "todos-al-agua.token";
+// Evento para avisar que hubo un inicio de sesión.
 export const LOGIN_EVENT = "todos-al-agua:login";
+// Evento para avisar que una sesión protegida venció.
 export const SESSION_EXPIRED_EVENT = "todos-al-agua:session-expired";
+// Clave de sessionStorage donde se guarda el motivo del cierre de sesión.
 export const SESSION_REASON_KEY = "todos-al-agua.session-reason";
+// Valor usado en SESSION_REASON_KEY cuando la sesión venció.
 export const SESSION_REASON_VENCIDA = "vencida";
 
 // Guarda el motivo del cierre para que sobreviva a una recarga.
