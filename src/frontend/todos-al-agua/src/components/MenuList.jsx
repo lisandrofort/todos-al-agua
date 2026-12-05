@@ -58,6 +58,7 @@ export default function MenuList() {
                   className={claseBoton}
                   type="button"
                   key={claveCategoria}
+                  aria-label={category.categoria}
                   aria-pressed={indice === indiceVisible}
                   style={{
                     "--tab-color": visual.color,
@@ -66,7 +67,7 @@ export default function MenuList() {
                   onClick={() => setIndiceCategoria(indice)}
                 >
                   <IconoCarta clave={visual.clave} />
-                  <span>{category.categoria}</span>
+                  {indice === indiceVisible && <span>{category.categoria}</span>}
                 </button>
               );
             })}
