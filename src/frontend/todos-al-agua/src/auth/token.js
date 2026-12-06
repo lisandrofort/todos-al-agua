@@ -15,13 +15,18 @@ function decodificarToken(token) {
   try {
     // Convierte los símbolos de Base64URL a Base64; la "g" busca todas las apariciones.
     const base64 = payloadCodificado.replace(/-/g, "+").replace(/_/g, "/");
+    // Base64 necesita grupos de 4 caracteres; calculamos cuánto falta para completarlos.
     const modulo = base64.length % 4;
     let relleno = "";
+    // Si la longitud no es múltiplo de 4, hay que rellenar con "=" para que atob() funcione.
     if (modulo !== 0) {
       relleno = "=".repeat(4 - modulo);
     }
+    // atob() decodifica Base64 a una cadena de texto; JSON.parse() la convierte en objeto.
     const payload = JSON.parse(atob(base64 + relleno));
 
+    // Comprueba que tenga la propiedad "exp" y que no haya vencido.
+    // Rechaza el token si la expiración no es numérica, no es finita o ya venció.
     if (
       typeof payload.exp !== "number" ||
       !Number.isFinite(payload.exp) ||
