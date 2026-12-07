@@ -35,6 +35,7 @@ export function useSesion({ user, setUser, logout, cerrarSesion, setSessionExpir
   const [mostrarAviso, setMostrarAviso] = useState(false);
   const [segundosRestantes, setSegundosRestantes] = useState(0);
 
+  // La activan los eventos pointerdown, keydown y scroll mientras hay sesión.
   const marcarActividad = useCallback((evento) => {
     if (esDelDialogo(evento)) {
       return;
@@ -61,16 +62,15 @@ export function useSesion({ user, setUser, logout, cerrarSesion, setSessionExpir
     }
   }, []);
 
-  // Cerrar por inactividad y volver al inicio. replace() evita volver atrás
-  // a una ruta protegida ya sin sesión. El motivo se guarda antes de recargar
-  // para que AuthProvider pueda mostrar "sesión vencida" al iniciar.
+  // La llama el cronómetro al vencer la inactividad o el intento de extensión si falla.
+  // replace() evita volver atrás a una ruta protegida ya sin sesión.
   const cerrarYVolverAlInicio = useCallback(() => {
     guardarMotivoSesion(SESSION_REASON_VENCIDA);
     logout();
     window.location.replace("/");
   }, [logout]);
 
-  // Extender desde el botón: renueva y SÍ resetea el contador.
+  // Se activa con "Seguir conectado" en el aviso; renueva y reinicia el contador.
   const extendSession = useCallback(async () => {
     try {
       await renovarToken();

@@ -53,7 +53,7 @@ export default function AuthProvider({ children }) {
     borrarMotivoSesion();
   }, []);
 
-  // Cierre manual: no muestra el aviso de "sesión vencida".
+  // La llaman los controles "Cerrar sesión" de la interfaz; no muestra el aviso de vencimiento.
   const cerrarSesion = useCallback(() => {
     setToken(null);
     setUser(null);
@@ -62,7 +62,7 @@ export default function AuthProvider({ children }) {
     localStorage.removeItem(ACTIVIDAD_KEY);
   }, []);
 
-  // Cierre automático: sí muestra el aviso en /login (401 o inactividad).
+  // No la activa un botón: se llama por inactividad o cuando la API rechaza la sesión (401).
   const expirarSesion = useCallback(() => {
     setToken(null);
     setUser(null);
@@ -90,6 +90,7 @@ export default function AuthProvider({ children }) {
     });
   }, []);
 
+  // Se activa al enviar el formulario de login: con "Ingresar" o la tecla Enter.
   const login = useCallback(async ({ email, password }) => {
     setLoading(true);
     try {
