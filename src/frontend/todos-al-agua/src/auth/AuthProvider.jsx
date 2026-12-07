@@ -3,8 +3,9 @@ import { AuthContext } from "./AuthContext";
 import { permisosDeRol } from "./permissions";
 import { useSesion } from "./useSesion";
 import { decodificarToken } from "./token";
+import { apiAuth } from "../api/endpoints";
 import {
-  apiAuth,
+  ACTIVIDAD_KEY,
   getToken,
   setToken,
   registrarAlRenovar,
@@ -16,7 +17,8 @@ import {
   SESSION_EXPIRED_EVENT,
 } from "../api/client";
 
-const ACTIVIDAD_KEY = "todos-al-agua.last-activity";
+// Mantiene el estado global de autenticación y lo comparte con toda la interfaz.
+// La lógica detallada de tiempo, renovación y sincronización está en los hooks que coordina useSesion.
 
 // Lee el token guardado y devuelve el payload, o null si venció/no es válido.
 function leerUsuario() {
@@ -74,7 +76,7 @@ export default function AuthProvider({ children }) {
   const { mostrarAviso, segundosRestantes, extendSession } = useSesion({
     user,
     setUser,
-    logout: expirarSesion,
+    expirarSesion,
     cerrarSesion,
     setSessionExpired,
   });

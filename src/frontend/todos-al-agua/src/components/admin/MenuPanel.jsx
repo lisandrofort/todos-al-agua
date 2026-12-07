@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { apiMenu } from "../../api/client";
+import { apiMenu } from "../../api/endpoints";
 import EditorMenu from "./EditorMenu";
 
 // Este archivo solo espera a que llegue el menú de Firestore.
