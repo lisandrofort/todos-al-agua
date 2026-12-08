@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ACTIVIDAD_KEY } from "../api/client";
 
-// Registra la actividad, muestra el aviso y cierra la sesión tras la inactividad.
 const AVISO_MS = 500 * 1000; // avisar a los ~8 minutos de inactividad
 const CIERRE_MS = 600 * 1000; // cerrar a los 10 minutos de inactividad
 
@@ -18,6 +17,8 @@ function esDelDialogo(evento) {
   return evento.target.closest(".session-warning") !== null;
 }
 
+// useSesion usa este hook para medir la inactividad, mostrar el aviso y pedir el cierre al vencer.
+// Le devuelve a useSesion el estado del aviso y callbacks para sincronizar otras pestañas.
 export function useInactividad({ user, cerrarYVolverAlInicio }) {
   const ultimaActividad = useRef(0);
   const ultimoGuardado = useRef(0);
