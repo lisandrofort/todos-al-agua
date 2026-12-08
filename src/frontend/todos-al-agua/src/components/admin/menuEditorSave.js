@@ -2,7 +2,7 @@
  * Rol: validar y guardar el borrador, y actualizar los avisos y el estado del menú.
  * Flujo: useMenuEditor llama guardarMenu; este archivo coordina la API y confirma el resultado.
  */
-import { apiMenu } from "../../api/endpoints";
+import { apiMenu } from "../../api/servicios";
 import { clone, normalizeForSave, validateMenu } from "../../utils/menuUtils";
 
 // Comprueba que una categoría tenga un id para actualizarse o eliminarse.

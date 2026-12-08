@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { apiMenu } from "../api/endpoints";
+import { apiMenu } from "../api/servicios";
 
 // Carga el menú de Firestore y expone el estado de carga y los errores.
 export function useMenuState() {

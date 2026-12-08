@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { apiUsers } from "../../api/endpoints";
+import { apiUsers } from "../../api/servicios";
 import { LOGIN_EVENT } from "../../api/client";
 import { useAuth } from "../../auth/AuthContext";
 import {

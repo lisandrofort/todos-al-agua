@@ -5,7 +5,7 @@ import "./Login.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Logo from "../ui/Logo";
-import { apiAuth } from "../api/endpoints";
+import { apiAuth } from "../api/servicios";
 import { linksPara } from "../utils/navLinks";
 
 const navLinks = linksPara("restablecer");

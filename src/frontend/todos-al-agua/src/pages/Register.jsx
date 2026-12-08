@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { apiAuth } from "../api/endpoints";
+import { apiAuth } from "../api/servicios";
 import { Link, useLocation, useNavigate } from "react-router";
 import "../theme.css";
 import "./Login.css";

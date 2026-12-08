@@ -1,4 +1,4 @@
-// Organiza las rutas del backend por dominio; client.js ejecuta las peticiones.
+// Agrupa las operaciones del backend por tema; client.js ejecuta las peticiones.
 import { refreshToken, request } from "./client";
 
 function normalizarEmail(email) {
