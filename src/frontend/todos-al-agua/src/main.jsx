@@ -12,8 +12,11 @@ import "./index.css";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <AuthProvider>
+      {/* Aviso que se muestra mientras se cargan la sesión o los datos iniciales. */}
       <LoadingScreen />
+      {/* Aviso que aparece cuando la sesión está a punto de vencer. */}
       <SessionWarning />
+      {/* Interfaz principal y rutas de la aplicación. */}
       <RouterProvider router={router} />
     </AuthProvider>
   </StrictMode>,
