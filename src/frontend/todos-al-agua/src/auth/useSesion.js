@@ -1,11 +1,14 @@
-import { useCallback } from "react";
-import { guardarMotivoSesion, SESSION_REASON_VENCIDA } from "../api/client";
+import { useCallback, useEffect, useRef } from "react";
+import {
+  guardarMotivoSesion,
+  SESSION_REASON_VENCIDA,
+  TOKEN_KEY,
+} from "../api/client";
+import { decodificarToken } from "./token";
 import { useInactividad } from "./useInactividad";
 import { useRenovacionToken } from "./useRenovacionToken";
-import { useSincronizarPestanas } from "./useSincronizarPestanas";
 
-// Hook principal de sesión: AuthProvider lo usa y este coordina los hooks especializados.
-// Estos se encargan de la inactividad, la renovación del token y la sincronización entre pestañas.
+// Coordina la inactividad y la renovación; también sincroniza el token entre pestañas.
 export function useSesion({
   user, // es el payload decodificado del JWT, o null si no hay sesión
   setUser, // actualiza el payload decodificado del JWT
@@ -13,6 +16,8 @@ export function useSesion({
   cerrarSesion, // cierra la sesión sin mostrar el aviso de vencida
   setSessionExpired, // actualiza el estado de "sesión vencida" para mostrar u ocultar el aviso
 }) {
+  const ultimaActividadRef = useRef(0);
+  const sesionIniciadaRef = useRef(false);
 
   // Acción común al vencer la sesión por inactividad o al fallar la extensión.
   // se activa cuando:
@@ -24,23 +29,36 @@ export function useSesion({
     window.location.replace("/");
   }, [expirarSesion]);
 
-  const {
-    mostrarAviso,
-    segundosRestantes,
-    marcarActividad,
-    sincronizarActividadDesdeOtraPestana,
-    marcarSesionIniciadaDesdeOtraPestana,
-  } = useInactividad({ user, cerrarYVolverAlInicio });
+  const { mostrarAviso, segundosRestantes, marcarActividad } = useInactividad({
+    user,
+    cerrarYVolverAlInicio,
+    ultimaActividadRef,
+    sesionIniciadaRef,
+  });
 
   const renovarToken = useRenovacionToken({ user });
 
-  useSincronizarPestanas({
-    setUser,
-    cerrarSesion,
-    setSessionExpired,
-    sincronizarActividad: sincronizarActividadDesdeOtraPestana,
-    marcarSesionIniciada: marcarSesionIniciadaDesdeOtraPestana,
-  });
+  // Sincroniza el inicio, renovación y cierre de sesión desde otras pestañas.
+  useEffect(() => {
+    function alCambiarToken(evento) {
+      if (evento.key !== TOKEN_KEY) {
+        return;
+      }
+
+      const payload = decodificarToken(evento.newValue);
+      if (payload) {
+        ultimaActividadRef.current = Date.now();
+        sesionIniciadaRef.current = true;
+        setUser(payload);
+        setSessionExpired(false);
+      } else {
+        cerrarSesion();
+      }
+    }
+
+    window.addEventListener("storage", alCambiarToken);
+    return () => window.removeEventListener("storage", alCambiarToken);
+  }, [setUser, cerrarSesion, setSessionExpired]);
 
   const extendSession = useCallback(async () => {
     try {

@@ -17,12 +17,15 @@ function esDelDialogo(evento) {
   return evento.target.closest(".session-warning") !== null;
 }
 
-// useSesion usa este hook para medir la inactividad, mostrar el aviso y pedir el cierre al vencer.
-// Le devuelve a useSesion el estado del aviso y callbacks para sincronizar otras pestañas.
-export function useInactividad({ user, cerrarYVolverAlInicio }) {
-  const ultimaActividad = useRef(0);
+// useSesion usa este hook para medir la inactividad y mostrar el aviso.
+// Recibe las referencias del contador para que también pueda actualizarlas al cambiar el token.
+export function useInactividad({
+  user,
+  cerrarYVolverAlInicio,
+  ultimaActividadRef,
+  sesionIniciadaRef,
+}) {
   const ultimoGuardado = useRef(0);
-  const sesionIniciada = useRef(false);
   const [mostrarAviso, setMostrarAviso] = useState(false);
   const [segundosRestantes, setSegundosRestantes] = useState(0);
 
@@ -33,7 +36,7 @@ export function useInactividad({ user, cerrarYVolverAlInicio }) {
     }
 
     const ahora = Date.now();
-    ultimaActividad.current = ahora;
+    ultimaActividadRef.current = ahora;
     setMostrarAviso(false);
     setSegundosRestantes(0);
     // Escribir en localStorage dispara el evento "storage" en las otras pestañas.
@@ -41,29 +44,31 @@ export function useInactividad({ user, cerrarYVolverAlInicio }) {
       ultimoGuardado.current = ahora;
       localStorage.setItem(ACTIVIDAD_KEY, String(ahora));
     }
-  }, []);
+  }, [ultimaActividadRef]);
 
-  const sincronizarActividadDesdeOtraPestana = useCallback((actividad) => {
-    ultimaActividad.current = Number(actividad);
-    setMostrarAviso(false);
-  }, []);
+  useEffect(() => {
+    function alCambiarActividad(evento) {
+      if (evento.key === ACTIVIDAD_KEY && evento.newValue) {
+        ultimaActividadRef.current = Number(evento.newValue);
+        setMostrarAviso(false);
+      }
+    }
 
-  const marcarSesionIniciadaDesdeOtraPestana = useCallback(() => {
-    ultimaActividad.current = Date.now();
-    sesionIniciada.current = true;
-  }, []);
+    window.addEventListener("storage", alCambiarActividad);
+    return () => window.removeEventListener("storage", alCambiarActividad);
+  }, [ultimaActividadRef]);
 
   useEffect(() => {
     if (!user) {
-      sesionIniciada.current = false;
+      sesionIniciadaRef.current = false;
       return;
     }
-    if (sesionIniciada.current) {
+    if (sesionIniciadaRef.current) {
       return;
     }
-    ultimaActividad.current = Date.now();
-    sesionIniciada.current = true;
-  }, [user]);
+    ultimaActividadRef.current = Date.now();
+    sesionIniciadaRef.current = true;
+  }, [user, sesionIniciadaRef, ultimaActividadRef]);
 
   useEffect(() => {
     if (!user) {
@@ -87,7 +92,7 @@ export function useInactividad({ user, cerrarYVolverAlInicio }) {
     }
 
     const id = setInterval(() => {
-      const tiempoInactivo = Date.now() - ultimaActividad.current;
+      const tiempoInactivo = Date.now() - ultimaActividadRef.current;
 
       if (tiempoInactivo >= CIERRE_MS) {
         cerrarYVolverAlInicio();
@@ -100,13 +105,11 @@ export function useInactividad({ user, cerrarYVolverAlInicio }) {
     }, 1000);
 
     return () => clearInterval(id);
-  }, [user, cerrarYVolverAlInicio]);
+  }, [user, cerrarYVolverAlInicio, ultimaActividadRef]);
 
   return {
     mostrarAviso,
     segundosRestantes,
     marcarActividad,
-    sincronizarActividadDesdeOtraPestana,
-    marcarSesionIniciadaDesdeOtraPestana,
   };
 }
