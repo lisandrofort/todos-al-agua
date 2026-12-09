@@ -5,7 +5,6 @@ import AuthProvider from "./auth/AuthProvider";
 import SessionWarning from "./components/SessionWarning";
 import LoadingScreen from "./components/LoadingScreen";
 import router from "./routes/index.jsx";
-import "./index.css";
 
 // Un solo proveedor: el de la sesión.
 // Cada pantalla carga los datos que necesita directamente desde la API.
