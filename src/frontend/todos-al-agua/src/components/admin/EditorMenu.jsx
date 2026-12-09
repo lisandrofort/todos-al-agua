@@ -1,3 +1,7 @@
+/*
+ * Rol: mostrar el editor y conectar sus controles con useMenuEditor.
+ * Flujo: recibe el menú, muestra categorías y platos, y delega los cambios al hook.
+ */
 import { useState } from "react";
 import CategorySidebar from "./CategorySidebar";
 import DishEditor from "./DishEditor";
@@ -6,6 +10,7 @@ import useMenuEditor from "./useMenuEditor";
 import { categoriaVisual } from "../../ui/menuCategorias";
 import { itemsDe } from "../../utils/menuUtils";
 
+// Evita que un campo de texto reciba null o undefined.
 function valorOVacio(valor) {
   if (valor === null || valor === undefined) {
     return "";
@@ -13,6 +18,7 @@ function valorOVacio(valor) {
   return valor;
 }
 
+// Construye la pantalla del editor a partir de sus datos y acciones.
 export default function EditorMenu({ menu, setMenu }) {
   const editor = useMenuEditor(menu, setMenu);
   const [iconosAbiertos, setIconosAbiertos] = useState(false);
@@ -20,6 +26,11 @@ export default function EditorMenu({ menu, setMenu }) {
   const selected = editor.selected;
   const selectedIndex = editor.selectedIndex;
   const items = itemsDe(selected);
+  // Calcula el total que se muestra en el encabezado.
+  let totalItems = 0;
+  for (const category of editor.draft) {
+    totalItems = totalItems + itemsDe(category).length;
+  }
 
   let nombreCategoria = "";
   let guardado = null;
@@ -38,6 +49,7 @@ export default function EditorMenu({ menu, setMenu }) {
     textoGuardar = "Guardando...";
   }
 
+  // Conecta las acciones de cada plato con las funciones del hook.
   const propsPlatos = {
     items: items,
     onChange: function (index, patch) {
@@ -48,6 +60,7 @@ export default function EditorMenu({ menu, setMenu }) {
     },
   };
 
+  // Muestra los campos de la categoría seleccionada o el estado vacío.
   function renderContenidoCategoria() {
     if (!selected) {
       return (
@@ -146,6 +159,7 @@ export default function EditorMenu({ menu, setMenu }) {
     );
   }
 
+  // Muestra el aviso de guardado, error o descarte.
   function renderMensaje() {
     if (!editor.message) {
       return null;
@@ -179,7 +193,7 @@ export default function EditorMenu({ menu, setMenu }) {
         </div>
         <span className="admin-menu-stats">
           <strong>{editor.draft.length}</strong> categorías ·{" "}
-          <strong>{editor.totalItems}</strong> platos
+          <strong>{totalItems}</strong> platos
         </span>
       </div>
 

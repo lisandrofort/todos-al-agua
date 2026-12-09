@@ -1,8 +1,5 @@
 .menu-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: 0;
+  display: block;
   margin-top: 40px;
   overflow: hidden;
   --menu-linea: rgba(111, 74, 47, 0.12);
@@ -11,32 +8,136 @@
   background: var(--color-cantina-paper);
 }
 
+.menu-carta {
+  width: fit-content;
+  max-width: 100%;
+  margin: 36px 0 0;
+}
+
+.menu-category-tabs {
+  --menu-linea: rgba(111, 74, 47, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--menu-linea);
+  border-top: 0;
+  background: var(--color-cantina-paper);
+}
+
+.menu-category-tab {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 46px;
+  justify-content: center;
+  padding: 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-cantina-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.menu-category-tab + .menu-category-tab {
+  border-left: 1px solid var(--menu-linea);
+}
+
+.menu-category-tab:hover {
+  color: var(--tab-color);
+}
+
+.menu-category-tab.is-active {
+  border-bottom-color: var(--tab-color);
+  background: var(--tab-fondo);
+  color: var(--tab-color);
+}
+
+.menu-category-tab:focus-visible {
+  outline: 3px solid var(--color-cantina-brown);
+  outline-offset: 2px;
+}
+
+.menu-category-tab svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.menu-grid--selected {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0;
+  border-top: 0;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
 .menu-category {
+  width: 100%;
   padding: 24px;
-  border-right: 1px solid var(--menu-linea);
-  border-bottom: 1px solid var(--menu-linea);
+  border: 0;
   background: var(--color-cantina-paper);
 }
 
 .menu-empty {
-  grid-column: 1 / -1;
   padding: 32px;
   text-align: center;
   color: var(--color-cantina-muted);
 }
 
-/* La última columna no necesita borde: ya está el borde del panel. */
-.menu-category:nth-child(3n) {
-  border-right: 0;
+.menu-error {
+  padding: 32px;
+  text-align: center;
+  color: var(--color-cantina-muted);
+}
+
+.menu-loading {
+  display: flex;
+  min-height: 180px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--color-cantina-muted);
+}
+
+.menu-loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--menu-linea);
+  border-top-color: var(--color-cantina-brown);
+  border-radius: 50%;
+  animation: menu-loading-giro 0.8s linear infinite;
+}
+
+@keyframes menu-loading-giro {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .menu-category-cabecera {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin: -24px -24px 18px;
+  width: 100%;
+  margin: 0;
   padding: 20px 24px;
-  border-bottom: 1px solid var(--menu-linea);
+  border: 1px solid var(--menu-linea);
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   background: var(--cat-fondo, #f6f0e8);
 }
 
@@ -56,7 +157,7 @@
   height: 32px;
 }
 
-.menu-category h3 {
+.menu-category-cabecera h3 {
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -109,6 +210,18 @@
   color: var(--color-cantina-muted);
 }
 
+.menu-item-detail {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(216, 161, 60, 0.22);
+  color: var(--color-cantina-brown-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
 .menu-item-price {
   flex: none;
   font-size: 13px;
@@ -118,31 +231,20 @@
   color: var(--color-cantina-brown);
 }
 
-@media (max-width: 1000px) {
-  .menu-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .menu-category:nth-child(3n) {
-    border-right: 1px solid var(--menu-linea);
-  }
-
-  .menu-category:nth-child(2n) {
-    border-right: 0;
-  }
-}
-
 @media (max-width: 640px) {
-  .menu-grid {
-    grid-template-columns: 1fr;
+  .menu-carta {
+    margin-top: 28px;
   }
 
-  .menu-category:nth-child(3n),
-  .menu-category:nth-child(2n) {
-    border-right: 1px solid var(--menu-linea);
+  .menu-category-tabs {
+    margin-top: 0;
   }
 
   .menu-category {
-    border-right: 0;
+    padding: 20px;
+  }
+
+  .menu-category-cabecera {
+    padding: 18px 20px;
   }
 }

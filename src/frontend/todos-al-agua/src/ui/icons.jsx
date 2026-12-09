@@ -20,7 +20,7 @@ import {
   faWheatAwnCircleExclamation,
   faWineGlass,
 } from "@fortawesome/free-solid-svg-icons";
-import { Utensils } from "lucide-react";
+import { Fish, Utensils } from "lucide-react";
 
 // Plantilla común de los SVG dibujados a mano.
 function Icon({
@@ -157,13 +157,7 @@ export function Icono({ nombre, ...props }) {
         </Icon>
       );
     case "fish":
-      return (
-        <Icon {...props}>
-          <path d="M4 12c3-4 8-6 12-5 2 .5 3.5 1.5 4.5 3-1 1.5-2.5 2.5-4.5 3-4 1-9-1-12-1Z" />
-          <path d="m20 10 2-2v8l-2-2" />
-          <circle cx="9" cy="11" r="0.9" fill="currentColor" stroke="none" />
-        </Icon>
-      );
+      return <Fish {...props} aria-hidden="true" />;
     case "pizza":
       return (
         <Icon {...props}>

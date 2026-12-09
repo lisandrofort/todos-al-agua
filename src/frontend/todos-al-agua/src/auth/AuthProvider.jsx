@@ -3,8 +3,9 @@ import { AuthContext } from "./AuthContext";
 import { permisosDeRol } from "./permissions";
 import { useSesion } from "./useSesion";
 import { decodificarToken } from "./token";
+import { apiAuth } from "../api/servicios";
 import {
-  apiAuth,
+  ACTIVIDAD_KEY,
   getToken,
   setToken,
   registrarAlRenovar,
@@ -16,7 +17,13 @@ import {
   SESSION_EXPIRED_EVENT,
 } from "../api/client";
 
-const ACTIVIDAD_KEY = "todos-al-agua.last-activity";
+// Mantiene el estado global de autenticación y lo comparte con toda la interfaz.
+// La lógica detallada de tiempo, renovación y sincronización está en los hooks que coordina useSesion.
+// Se encarga de:
+// - Guardar el token en localStorage y el motivo de cierre en sessionStorage.
+// - Mantener el usuario decodificado en memoria.
+// - Exponer la acción de login y logout.
+// - Exponer si la sesión venció, para mostrar un aviso al usuario.
 
 // Lee el token guardado y devuelve el payload, o null si venció/no es válido.
 function leerUsuario() {
@@ -33,6 +40,7 @@ function leerUsuario() {
 }
 
 // El aviso de "sesión vencida" se guardó antes de recargar la página.
+// retorna true si hay sesión vencida, false si no hay aviso o ya se consumió.
 function leerSessionExpired() {
   const motivo = leerMotivoSesion();
 
@@ -53,7 +61,7 @@ export default function AuthProvider({ children }) {
     borrarMotivoSesion();
   }, []);
 
-  // Cierre manual: no muestra el aviso de "sesión vencida".
+  // La llaman los controles "Cerrar sesión" de la interfaz; no muestra el aviso de vencimiento.
   const cerrarSesion = useCallback(() => {
     setToken(null);
     setUser(null);
@@ -62,7 +70,7 @@ export default function AuthProvider({ children }) {
     localStorage.removeItem(ACTIVIDAD_KEY);
   }, []);
 
-  // Cierre automático: sí muestra el aviso en /login (401 o inactividad).
+  // No la activa un botón: se llama por inactividad o cuando la API rechaza la sesión (401).
   const expirarSesion = useCallback(() => {
     setToken(null);
     setUser(null);
@@ -74,7 +82,7 @@ export default function AuthProvider({ children }) {
   const { mostrarAviso, segundosRestantes, extendSession } = useSesion({
     user,
     setUser,
-    logout: expirarSesion,
+    expirarSesion,
     cerrarSesion,
     setSessionExpired,
   });
@@ -90,6 +98,7 @@ export default function AuthProvider({ children }) {
     });
   }, []);
 
+  // Se activa al enviar el formulario de login: con "Ingresar" o la tecla Enter.
   const login = useCallback(async ({ email, password }) => {
     setLoading(true);
     try {

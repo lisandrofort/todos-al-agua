@@ -1,3 +1,4 @@
+// Muestra el precio en pesos argentinos, redondeado al peso; si falta, indica que se consulte.
 export function formatPrice(value) {
   if (value === null || value === undefined) {
     return "Consultar";

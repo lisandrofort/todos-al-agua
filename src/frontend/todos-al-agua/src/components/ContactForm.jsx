@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { apiContact } from "../api/client";
+import { apiContact } from "../api/servicios";
 import "./Contact.css";
 
 const VACIO = { nombre: "", email: "", mensaje: "" };

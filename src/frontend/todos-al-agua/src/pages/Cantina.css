@@ -273,4 +273,10 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  /* El spinner mantiene movimiento para que la espera siga siendo visible. */
+  .cantina .menu-loading-spinner {
+    animation-duration: 0.8s !important;
+    animation-iteration-count: infinite !important;
+  }
 }

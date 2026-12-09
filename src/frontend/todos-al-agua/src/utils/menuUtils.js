@@ -1,5 +1,3 @@
-import { formatPrice } from "./formatPrice";
-
 export function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
@@ -25,47 +23,6 @@ export function itemsDe(categoria) {
     return categoria.items;
   }
   return [];
-}
-
-// Convierte precios antiguos por tamaño en una nota de texto y los quita del plato.
-export function convertirPreciosPorTamano(menu) {
-  if (!Array.isArray(menu)) {
-    return [];
-  }
-
-  const menuActualizado = [];
-  for (const categoria of menu) {
-    const categoriaActualizada = { ...categoria };
-    const itemsActualizados = [];
-
-    for (const item of itemsDe(categoria)) {
-      const itemActualizado = { ...item };
-      if (item.precios !== null && item.precios !== undefined) {
-        const detalles = [];
-        if (!estaVacio(item.precios.chica)) {
-          detalles.push("Chica: " + formatPrice(item.precios.chica));
-        }
-        if (!estaVacio(item.precios.grande)) {
-          detalles.push("Grande: " + formatPrice(item.precios.grande));
-        }
-
-        if (detalles.length > 0) {
-          let descripcion = texto(item.descripcion);
-          if (descripcion !== "") {
-            descripcion = descripcion + " · ";
-          }
-          itemActualizado.descripcion = descripcion + detalles.join(" / ");
-        }
-        delete itemActualizado.precios;
-      }
-      itemsActualizados.push(itemActualizado);
-    }
-
-    categoriaActualizada.items = itemsActualizados;
-    menuActualizado.push(categoriaActualizada);
-  }
-
-  return menuActualizado;
 }
 
 export function toPrice(value) {
@@ -133,10 +90,12 @@ export function validateMenu(menu) {
 }
 
 export function normalizeForSave(menu) {
-  const menuConvertido = convertirPreciosPorTamano(menu);
   const menuNormalizado = [];
+  if (!Array.isArray(menu)) {
+    return menuNormalizado;
+  }
 
-  for (const category of menuConvertido) {
+  for (const category of menu) {
     const categoryNormalizada = {
       ...category,
       categoria: texto(category.categoria),

@@ -6,8 +6,7 @@ const PANIFICADORA = { href: "/panificadora", label: "Panificadora" };
 const HUERTA = { href: "/huerta", label: "Huerta" };
 const LOGIN = { href: "/login", label: "Iniciar sesión" };
 
-// La navegación es la misma en todo el sitio: los botones no se mueven
-// ni desaparecen; NavLink marca cuál está activo.
+// Oculta los enlaces de acceso al tener sesión y agrega Admin con permiso.
 const NAV_LINKS = [HOME, CANTINA, PANIFICADORA, HUERTA, LOGIN];
 
 export function linksPara() {
@@ -15,13 +14,25 @@ export function linksPara() {
 }
 
 export function visibleNavLinks(links, user, canAccessAdmin) {
+  let visibleLinks = links;
+  if (user) {
+    visibleLinks = [];
+    for (const link of links) {
+      if (!AUTH_LINKS.includes(link.href)) {
+        visibleLinks.push(link);
+      }
+    }
+  }
+
   if (!canAccessAdmin) {
-    return links;
+    return visibleLinks;
   }
-  if (links.some((link) => link.href === "/admin")) {
-    return links;
+  for (const link of visibleLinks) {
+    if (link.href === "/admin") {
+      return visibleLinks;
+    }
   }
-  return [...links, { href: "/admin", label: "Admin" }];
+  return [...visibleLinks, { href: "/admin", label: "Admin" }];
 }
 
 export function visibleCta(cta, user) {
