@@ -144,16 +144,16 @@ export default function AuthProvider({ children }) {
 
   const value = useMemo(
     () => ({
-      user,
-      login,
-      logout: cerrarSesion,
-      loading,
-      sessionExpired,
-      isAuthenticated: Boolean(user),
-      hasPermission,
-      showSessionWarning: mostrarAviso,
-      segundosRestantes,
-      extendSession,
+      user, // datos del usuario conectado
+      login, // función para iniciar sesión
+      logout: cerrarSesion, // función para cerrar sesión manualmente
+      loading, // indica si se está procesando el inicio de sesión
+      sessionExpired, // indica si la sesión venció
+      isAuthenticated: Boolean(user), // indica si hay un usuario conectado
+      hasPermission, // comprueba si el usuario tiene un permiso
+      showSessionWarning: mostrarAviso, // indica si se muestra el aviso de inactividad
+      segundosRestantes, // tiempo que falta para cerrar la sesión por inactividad
+      extendSession, // renueva la sesión desde el aviso
     }),
     [
       user,
