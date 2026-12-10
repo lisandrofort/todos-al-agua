@@ -1,8 +1,13 @@
+// Funciones auxiliares del editor administrativo del menú.
+// Las usan sus componentes y acciones para copiar, leer, validar y preparar los datos.
+// No son funciones de botones: las llamadas ocurren dentro de la lógica del editor.
+
+// Crea una copia independiente del valor usando serialización JSON.
 export function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-// Devuelve el texto limpio sin explotar si el campo viene nulo o ausente.
+// Convierte un valor a texto limpio; si falta, devuelve una cadena vacía.
 function texto(value) {
   if (value === null || value === undefined) {
     return "";
@@ -10,6 +15,7 @@ function texto(value) {
   return String(value).trim();
 }
 
+// Indica si el valor está vacío o no fue proporcionado.
 function estaVacio(value) {
   if (value === null || value === undefined || value === "") {
     return true;
@@ -17,7 +23,7 @@ function estaVacio(value) {
   return false;
 }
 
-// Los items pueden faltar en datos viejos: siempre devolvemos un arreglo.
+// Devuelve los platos de una categoría, o un arreglo vacío si no tiene.
 export function itemsDe(categoria) {
   if (categoria !== null && categoria !== undefined && categoria.items) {
     return categoria.items;
@@ -25,6 +31,7 @@ export function itemsDe(categoria) {
   return [];
 }
 
+// Convierte un precio vacío en null y los demás valores a número.
 export function toPrice(value) {
   if (estaVacio(value)) {
     return null;
@@ -32,6 +39,7 @@ export function toPrice(value) {
   return Number(value);
 }
 
+// Comprueba que el precio sea un número finito y no negativo.
 function isValidPrice(value) {
   if (estaVacio(value)) {
     return false;
@@ -40,7 +48,7 @@ function isValidPrice(value) {
   return Number.isFinite(parsed) && parsed >= 0;
 }
 
-// El precio único puede quedar vacío; en ese caso se guarda como null.
+// Acepta el precio simple vacío o comprueba que sea un precio válido.
 function isValidPrecioSimple(value) {
   if (estaVacio(value)) {
     return true;
@@ -48,6 +56,7 @@ function isValidPrecioSimple(value) {
   return isValidPrice(value);
 }
 
+// Revisa la estructura, los nombres y los precios del menú; devuelve un mensaje si hay errores.
 export function validateMenu(menu) {
   if (!Array.isArray(menu)) {
     return "El menú no es válido.";
@@ -89,6 +98,7 @@ export function validateMenu(menu) {
   return "";
 }
 
+// Limpia categorías y platos y prepara sus campos para guardarlos en la API.
 export function normalizeForSave(menu) {
   const menuNormalizado = [];
   if (!Array.isArray(menu)) {
