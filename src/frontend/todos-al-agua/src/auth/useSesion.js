@@ -1,3 +1,19 @@
+/**
+ * Rol: Hook coordinador de la lógica de sesión usada por AuthProvider.
+ * De qué se encarga:
+ * - Combinar el control de inactividad con la renovación automática del token.
+ * - Sincronizar cambios del token entre pestañas.
+ * - Preparar la acción para que el usuario extienda su sesión desde el aviso.
+ * Qué NO hace:
+ * - No dibuja el aviso ni el resto de la interfaz.
+ * - No implementa el cronómetro ni la renovación automática; los delega a hooks especializados.
+ * Entradas (Recibe):
+ * - user y las funciones para actualizarlo, cerrar la sesión y actualizar su estado de vencimiento;
+ *   AuthProvider le pasa estos valores.
+ * Salidas (Entrega):
+ * - mostrarAviso, segundosRestantes y extendSession; AuthProvider los publica en AuthContext
+ *   para que los componentes de la interfaz puedan usarlos.
+ */
 import { useCallback, useEffect, useRef } from "react";
 import {
   guardarMotivoSesion,
@@ -16,8 +32,9 @@ export function useSesion({
   cerrarSesion, // cierra la sesión sin mostrar el aviso de vencida
   setSessionExpired, // actualiza el estado de "sesión vencida" para mostrar u ocultar el aviso
 }) {
-  const ultimaActividadRef = useRef(0);
-  const sesionIniciadaRef = useRef(false);
+
+  const ultimaActividadRef = useRef(0); // Guarda la hora exacta (en milisegundos, ej: Date.now()) del último clic, tecla o scroll
+  const sesionIniciadaRef = useRef(false); // Bandera (true/false) para saber si el reloj de inactividad ya arrancó para esta sesión
 
   // Acción común al vencer la sesión por inactividad o al fallar la extensión.
   // se activa cuando:
@@ -29,6 +46,10 @@ export function useSesion({
     window.location.replace("/");
   }, [expirarSesion]);
 
+  // Extraemos las siguientes funciones de useInactividad para exponerlas en el contexto:
+  // - mostrarAviso: true si la sesión está por vencer y hay que avisar al usuario.
+  // - segundosRestantes: segundos que faltan para que la sesión venza.
+  // - marcarActividad: reinicia el reloj de inactividad (se llama al hacer clic, scroll o tecla).
   const { mostrarAviso, segundosRestantes, marcarActividad } = useInactividad({
     user,
     cerrarYVolverAlInicio,

@@ -1,3 +1,19 @@
+/**
+ * Rol: Proveedor global que mantiene y comparte el estado de autenticación.
+ * De qué se encarga:
+ * - Recuperar el usuario desde el token guardado y mantener el estado de sesión.
+ * - Iniciar y cerrar sesión, y reaccionar al vencimiento del token.
+ * - Compartir usuario, permisos, avisos y acciones de sesión con los componentes hijos.
+ * Qué NO hace:
+ * - No implementa el cronómetro de inactividad ni la renovación automática; usa useSesion.
+ * - No envía directamente las peticiones HTTP; usa los servicios de api/servicios.js.
+ * Entradas (Recibe):
+ * - children, los componentes de la aplicación que main.jsx monta dentro del proveedor.
+ * - También consume servicios de autenticación y almacenamiento, además del hook useSesion.
+ * Salidas (Entrega):
+ * - AuthContext con el usuario, el estado de autenticación, permisos y acciones como login y logout;
+ *   los componentes hijos lo consumen mediante useAuth.
+ */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AuthContext } from "./AuthContext";
 import { permisosDeRol } from "./permissions";
@@ -79,6 +95,10 @@ export default function AuthProvider({ children }) {
     localStorage.removeItem(ACTIVIDAD_KEY);
   }, []);
 
+  // Extraemos las siguientes funciones de useSesion para exponerlas en el contexto:
+  // - mostrarAviso: true si la sesión está por vencer y hay que avisar al usuario.
+  // - segundosRestantes: segundos que faltan para que la sesión venza.
+  // - extendSession: renueva el token y reinicia el reloj de inactividad.
   const { mostrarAviso, segundosRestantes, extendSession } = useSesion({
     user,
     setUser,
