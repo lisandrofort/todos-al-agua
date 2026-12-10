@@ -1,20 +1,9 @@
 /**
- * Rol: Proveedor global que mantiene y comparte el estado de autenticación.
- * De qué se encarga:
+ * De qué se encarga AuthProvider:
  * - Guardar el token y el motivo de cierre en localStorage y sessionStorage.
  * - Recuperar el usuario desde el token y mantenerlo en el estado de la aplicación.
  * - Iniciar y cerrar sesión, y registrar si venció para mostrar el aviso correspondiente.
  * - Compartir el usuario, los permisos, los avisos y las acciones con los componentes hijos.
- * Qué NO hace:
- * - No implementa el cronómetro, la renovación ni la sincronización entre pestañas; coordina
- *   esas tareas mediante useSesion y los hooks especializados.
- * - No implementa las peticiones HTTP; usa los servicios de api/servicios.js.
- * Entradas (Recibe):
- * - children, los componentes de la aplicación que main.jsx monta dentro del proveedor.
- * - Consume también los servicios de autenticación y almacenamiento, además de useSesion.
- * Salidas (Entrega):
- * - AuthContext con el usuario, el estado de autenticación, permisos y acciones como login y logout;
- *   los componentes hijos lo consumen mediante useAuth.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AuthContext } from "./AuthContext";
