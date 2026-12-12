@@ -111,8 +111,8 @@ export default function AuthProvider({ children }) {
       setSessionExpired(false);
       borrarMotivoSesion();
       localStorage.setItem(ACTIVIDAD_KEY, String(Date.now()));
-      window.dispatchEvent(new Event(LOGIN_EVENT));
-    } finally {
+      window.dispatchEvent(new Event(LOGIN_EVENT)); // avisa a UsersPanel en esta pestaña para que actualice la lista.
+    } finally { // Se ejecuta incluso si falla la petición.
       setLoading(false);
     }
   }, []);

@@ -15,6 +15,7 @@
  *   necesaria con AuthProvider para que llegue a los componentes de la interfaz.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
+// Clave de localStorage con la hora de la última actividad, compartida entre pestañas.
 import { ACTIVIDAD_KEY } from "../api/client";
 
 const AVISO_MS = 500 * 1000; // avisar a los ~8 minutos de inactividad
