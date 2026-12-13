@@ -27,14 +27,16 @@ function esDelDialogo(evento) {
     return false;
   }
   // verifica que el evento tenga el target
+  // el target contiene el elemento del DOM donde ocurrió el evento (ej: un botón, un input, etc.)
   if (evento.target === null || evento.target === undefined) {
     return false;
   }
   // verifica que el eveto tenga el método closest
+  // el método closest busca un ancestro del elemento que coincida
   if (typeof evento.target.closest !== "function") {
     return false;
   }
-  // verifica que el evento haya ocurrido dentro del dialogo de aviso
+  // verifica que el evento haya ocurrido dentro del dialogo de aviso, haciendo que no se cuente como actividad del usuario
   return evento.target.closest(".session-warning") !== null;
 }
 
@@ -53,7 +55,8 @@ export function useInactividad({
 
   // Marca la actividad del usuario y guarda la hora en localStorage para que otras pestañas también la vean.
   const marcarActividad = useCallback((evento) => {
-    // Ignora los eventos del aviso para que no desaparezca antes del clic.
+    // Ignora el pointerdown dentro del aviso para que no se oculte antes del click del botón.
+    // "Seguir conectado" registra la actividad después, cuando extiende la sesión.
     if (esDelDialogo(evento)) {
       return;
     }
@@ -64,36 +67,41 @@ export function useInactividad({
     setSegundosRestantes(0);
     // Escribir en localStorage dispara el evento "storage" en las otras pestañas.
     // Limita a 1 vez por segundo para no saturar el storage y el evento.
-    if (ahora - ultimoGuardado.current > 1000) {
+    if (ahora - ultimoGuardado.current > 1000) {// calcula si pasó más de 1 segundo desde la última vez que se guardó la actividad
       ultimoGuardado.current = ahora;
-      localStorage.setItem(ACTIVIDAD_KEY, String(ahora));
+      localStorage.setItem(ACTIVIDAD_KEY, String(ahora)); // guarda la hora de la última actividad en localStorage para que otras pestañas puedan leerla
     }
   }, [ultimaActividadRef]);
 
   useEffect(() => {
     function alCambiarActividad(evento) {
-      if (evento.key === ACTIVIDAD_KEY && evento.newValue) {
-        ultimaActividadRef.current = Number(evento.newValue);
-        setMostrarAviso(false);
+      // evento.key es el nombre de la clave que cambió en localStorage
+      // Si cambia la hora de actividad, evento.key contiene el valor de ACTIVIDAD_KEY:
+      // "todos-al-agua.last-activity".
+      if (evento.key === ACTIVIDAD_KEY && evento.newValue) { // verifica que la clave sea la de la última actividad y que se le esté por asignar un valor (evento.newValue no es null ni undefined)
+        ultimaActividadRef.current = Number(evento.newValue); // asignamos el valor de la última actividad a la referencia, convirtiéndolo a número
+        setMostrarAviso(false); // seteamos mostrarAviso en false para ocultar el aviso de inactividad
       }
     }
 
     window.addEventListener("storage", alCambiarActividad);
-    return () => window.removeEventListener("storage", alCambiarActividad);
+    return () => window.removeEventListener("storage", alCambiarActividad); // hace que borre el listener cuando se desmonta el componente para evitar fugas de memoria
   }, [ultimaActividadRef]);
 
+  // Cuando se inicia la sesión, se marca la actividad para que el reloj de inactividad arranque.
   useEffect(() => {
     if (!user) {
-      sesionIniciadaRef.current = false;
+      sesionIniciadaRef.current = false; // resetea la bandera de sesión iniciada cuando no hay usuario para que el reloj no empieze a contar hasta que haya un usuario
       return;
     }
-    if (sesionIniciadaRef.current) {
+    if (sesionIniciadaRef.current) { // si la bandera de sesión iniciada es true, significa que el reloj ya arrancó para esta sesión, por lo que no hace falta reiniciarlo
       return;
     }
     ultimaActividadRef.current = Date.now();
     sesionIniciadaRef.current = true;
   }, [user, sesionIniciadaRef, ultimaActividadRef]);
 
+  // si hay un usuario activo, se registran los sensores de actividad (click, scroll, tecla) para reiniciar el reloj de inactividad.
   useEffect(() => {
     if (!user) {
       return undefined;
@@ -103,7 +111,7 @@ export function useInactividad({
     window.addEventListener("keydown", marcarActividad);
     window.addEventListener("scroll", marcarActividad);
 
-    return () => {
+    return () => { // se les habilita un listener para que cuando se desmonte el componente, se eliminen los listeners de actividad para evitar fugas de memoria
       window.removeEventListener("pointerdown", marcarActividad);
       window.removeEventListener("keydown", marcarActividad);
       window.removeEventListener("scroll", marcarActividad);
