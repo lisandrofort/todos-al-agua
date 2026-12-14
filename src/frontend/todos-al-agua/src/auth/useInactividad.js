@@ -29,26 +29,32 @@ export function useInactividad({
   const [mostrarAviso, setMostrarAviso] = useState(false);
   const [segundosRestantes, setSegundosRestantes] = useState(0);
 
-  const marcarActividad = useCallback((evento) => {
-    // Ignora los eventos del aviso para que no desaparezca antes del clic.
-    if (esDelDialogo(evento)) {
-      return;
-    }
+  // detecta actividad del usuario y la marca para reiniciar el contador de inactividad al valor actual, que puede ser 0 o el tiempo de la última actividad.
+  const marcarActividad = useCallback(
+    (evento) => {
+      // Ignora los eventos del aviso para que no desaparezca antes del click.
+      if (esDelDialogo(evento)) {
+        return;
+      }
 
-    const ahora = Date.now();
-    ultimaActividadRef.current = ahora;
-    setMostrarAviso(false);
-    setSegundosRestantes(0);
-    // Escribir en localStorage dispara el evento "storage" en las otras pestañas.
-    if (ahora - ultimoGuardado.current > 1000) {
-      ultimoGuardado.current = ahora;
-      localStorage.setItem(ACTIVIDAD_KEY, String(ahora));
-    }
-  }, [ultimaActividadRef]);
+      const ahora = Date.now();
+      ultimaActividadRef.current = ahora;
+      setMostrarAviso(false);
+      setSegundosRestantes(0);
+      // Escribir en localStorage dispara el evento "storage" en las otras pestañas.
+      if (ahora - ultimoGuardado.current > 1000) {
+        ultimoGuardado.current = ahora;
+        localStorage.setItem(ACTIVIDAD_KEY, String(ahora));
+      }
+    },
+    [ultimaActividadRef],
+  );
 
+  // Sincroniza la actividad entre pestañas: si otra pestaña detecta actividad, reinicia el contador de inactividad en esta pestaña.
   useEffect(() => {
     function alCambiarActividad(evento) {
       if (evento.key === ACTIVIDAD_KEY && evento.newValue) {
+        // ACTIVIDAD_KEY es la clave que usamos para sincronizar la actividad entre pestañas y almacena un valor numérico (timestamp) de la última actividad del usuario.
         ultimaActividadRef.current = Number(evento.newValue);
         setMostrarAviso(false);
       }
@@ -58,6 +64,7 @@ export function useInactividad({
     return () => window.removeEventListener("storage", alCambiarActividad);
   }, [ultimaActividadRef]);
 
+  // Inicializa el contador de inactividad al cargar la página, si hay sesión iniciada.
   useEffect(() => {
     if (!user) {
       sesionIniciadaRef.current = false;
@@ -70,6 +77,8 @@ export function useInactividad({
     sesionIniciadaRef.current = true;
   }, [user, sesionIniciadaRef, ultimaActividadRef]);
 
+  // añade los listeners de actividad del usuario (click, scroll, teclado) para reiniciar el contador de inactividad.
+  // Si no hay sesión iniciada, no hace nada.
   useEffect(() => {
     if (!user) {
       return undefined;
@@ -86,6 +95,7 @@ export function useInactividad({
     };
   }, [user, marcarActividad]);
 
+  // funcion que se ejecuta cada segundo (1000ms) para comprobar si ha pasado el tiempo de inactividad y mostrar el aviso o cerrar la sesión.
   useEffect(() => {
     if (!user) {
       return undefined;
@@ -95,16 +105,19 @@ export function useInactividad({
       const tiempoInactivo = Date.now() - ultimaActividadRef.current;
 
       if (tiempoInactivo >= CIERRE_MS) {
+        // si es mayor al tiempo de cierre, cierra la sesión y vuelve al inicio
         cerrarYVolverAlInicio();
       } else if (tiempoInactivo >= AVISO_MS) {
+        // si es mayor al tiempo de aviso, muestra el aviso y calcula los segundos restantes para cerrar la sesión
         setMostrarAviso(true);
         setSegundosRestantes(
+          // Math.ceil para redondear hacia arriba y Math.max para que no sea negativo si el tiempoInactivo es mayor al CIERRE_MS.
           Math.max(0, Math.ceil((CIERRE_MS - tiempoInactivo) / 1000)),
         );
       }
     }, 1000);
 
-    return () => clearInterval(id);
+    return () => clearInterval(id); // limpia el intervalo al desmontar el componente o al cambiar el usuario.
   }, [user, cerrarYVolverAlInicio, ultimaActividadRef]);
 
   return {

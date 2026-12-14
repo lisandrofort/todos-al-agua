@@ -16,8 +16,8 @@ export function useSesion({
   cerrarSesion, // cierra la sesión sin mostrar el aviso de vencida
   setSessionExpired, // actualiza el estado de "sesión vencida" para mostrar u ocultar el aviso
 }) {
-  const ultimaActividadRef = useRef(0);
-  const sesionIniciadaRef = useRef(false);
+  const ultimaActividadRef = useRef(0); // tiempo ms última actividad del usuario, para avisar y cerrar por inactividad
+  const sesionIniciadaRef = useRef(false); // true si la sesión está iniciada, false si no hay sesión o ya se cerró
 
   // Acción común al vencer la sesión por inactividad o al fallar la extensión.
   // se activa cuando:
@@ -36,6 +36,7 @@ export function useSesion({
     sesionIniciadaRef,
   });
 
+  // funcion asíncrona que renueva el token y actualiza el payload decodificado del JWT.
   const renovarToken = useRenovacionToken({ user });
 
   // Sincroniza el inicio, renovación y cierre de sesión desde otras pestañas.

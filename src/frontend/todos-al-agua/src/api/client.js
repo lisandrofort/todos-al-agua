@@ -1,5 +1,5 @@
 // Base de la API: prepara peticiones, gestiona tokens y guarda datos de sesión.
-// Los endpoints concretos están definidos en endpoints.js.
+// Los servicios y endpoints concretos están definidos en servicios.js.
 
 // URL del backend (producción o local).
 let BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
@@ -141,8 +141,8 @@ export async function request(
 }
 
 // Un solo refresh en vuelo: varias peticiones comparten la misma renovación.
-let renovacionEnCurso = null;
-const callbacksAlRenovar = [];
+let renovacionEnCurso = null; // los valores pueden ser null (no hay refresh en curso) o una promesa (refresh en curso).
+const callbacksAlRenovar = []; // lista de funciones que se llaman cuando se renueva el token, para actualizar el payload decodificado del JWT en AuthProvider.
 
 // Registra quién debe enterarse del token nuevo (AuthProvider actualiza user).
 // Devuelve una función para dar de baja el callback.
@@ -168,12 +168,12 @@ export function refreshToken() {
 
   // reintentar=false evita un bucle; notificar=false evita el doble cierre.
   renovacionEnCurso = request(
-    "/users/refresh",
-    "POST",
-    null,
-    true,
-    false,
-    false,
+    "/users/refresh", // endpoint de renovación del JWT
+    "POST", // método HTTP
+    null, // datos (body) de la petición
+    true, // necesitaToken: true porque el refresh requiere el JWT actual
+    false, // reintentar: false porque no queremos reintentar el refresh
+    false, // notificar: false porque el 401 original ya avisa una vez
   )
     .then((datos) => {
       const tokenNuevo = datos.token;

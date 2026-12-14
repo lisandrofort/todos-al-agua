@@ -19,9 +19,11 @@ export function useRenovacionToken({ user }) {
       return undefined;
     }
 
+    // bucle que se ejecuta cada 5 segundos para comprobar si el token está a punto de expirar y renovarlo si es necesario.
     const id = setInterval(async () => {
-      const tiempoRestante = user.exp * 1000 - Date.now();
-      if (tiempoRestante < RENOVAR_MS) {
+      // Date.now() devuelve el tiempo en ms de 13 digitos
+      const tiempoRestante = user.exp * 1000 - Date.now(); // calcula el tiempo restante en ms hasta la expiración del token
+      if (tiempoRestante < RENOVAR_MS) { //  si el tiempo restante es menor a RENOVAR_MS (5 min), renueva el token.
         try {
           await renovarToken();
         } catch {
@@ -30,7 +32,7 @@ export function useRenovacionToken({ user }) {
       }
     }, 5000);
 
-    return () => clearInterval(id);
+    return () => clearInterval(id); // cancelamos su repeticion periodica al desmontar el componente o al cambiar el usuario y liberamos la memoria.
   }, [user, renovarToken]);
 
   return renovarToken;
