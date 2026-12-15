@@ -1,3 +1,4 @@
+// renueva el JWT. Su función llama a refreshToken() en client.js. Además, cada cinco segundos revisa cuánto le queda al token y, si quedan menos de cinco minutos, intenta renovarlo.
 import { useCallback, useEffect } from "react";
 import { refreshToken } from "../api/client";
 import { decodificarToken } from "./token";

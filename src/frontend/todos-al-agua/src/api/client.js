@@ -50,8 +50,7 @@ export function setToken(token) {
   localStorage.setItem(TOKEN_KEY, token);
 }
 
-// Prepara el cuerpo. Solo null/undefined significan "sin datos":
-// 0, false y "" son valores válidos y deben enviarse.
+// Serializa el cuerpo; solo null/undefined significan "sin datos" (0, false y "" sí se envían).
 function armarCuerpo(datos) {
   if (datos === null || datos === undefined) {
     return undefined;
@@ -59,14 +58,14 @@ function armarCuerpo(datos) {
   return JSON.stringify(datos);
 }
 
-// Prepara las cabeceras. El Content-Type va solo cuando hay cuerpo.
+// Prepara las cabeceras: indica JSON si hay cuerpo y agrega el JWT si la ruta lo requiere.
 function armarCabeceras(necesitaToken, cuerpo) {
-  const cabeceras = {};
+  const cabeceras = {}; // para almacenar las cabeceras de la petición HTTP
   if (cuerpo !== undefined) {
-    cabeceras["Content-Type"] = "application/json";
+    cabeceras["Content-Type"] = "application/json"; // key Content-Type: value application/json
   }
 
-  if (!necesitaToken) return cabeceras;
+  if (!necesitaToken) return cabeceras; // si no necesita token, devolvemos las cabeceras tal cual ya armadas.
 
   const token = getToken();
   if (!token) return cabeceras;
@@ -75,7 +74,7 @@ function armarCabeceras(necesitaToken, cuerpo) {
   return cabeceras;
 }
 
-// Llama al servidor. Si falla la red, da un mensaje claro.
+// Envía la petición al backend y convierte los errores de red en un mensaje entendible.
 async function llamar(ruta, metodo, cabeceras, cuerpo) {
   try {
     return await fetch(BASE_URL + ruta, {
@@ -88,8 +87,10 @@ async function llamar(ruta, metodo, cabeceras, cuerpo) {
   }
 }
 
-// Lee la respuesta. Si está bien devuelve datos; si no, tira error.
-// notificar=false se usa en el refresh: el 401 original ya avisa una vez.
+// Convierte la respuesta HTTP a datos: devuelve el JSON si tuvo éxito o lanza un error si falló.
+// Si el cuerpo no contiene JSON válido, usa {} para poder manejar también respuestas vacías.
+// En un 401 protegido, notifica el vencimiento solo si notificar es true; el refresh lo desactiva
+// para que quien inició la renovación gestione el fallo y no se duplique el aviso.
 async function verificar(respuesta, necesitaToken, notificar) {
   const datos = await respuesta.json().catch(() => ({}));
 
@@ -104,7 +105,9 @@ async function verificar(respuesta, necesitaToken, notificar) {
   throw new Error("Error " + respuesta.status);
 }
 
-// Motor: cuatro pasos, sin condiciones adentro.
+// Ejecuta una petición completa y devuelve sus datos ya parseados por verificar().
+// En rutas protegidas, un 401 puede provocar un refresh y un único reintento.
+// reintentar evita que el propio refresh entre en un bucle; notificar controla el aviso final de 401.
 export async function request(
   ruta,
   metodo,
@@ -121,8 +124,7 @@ export async function request(
     cuerpo,
   );
 
-  // Un 401 puede deberse a que el JWT venció durante la petición: se renueva
-  // una vez y se repite. Si el refresh también falla, verificar() cierra sesión.
+  // Si el refresh falla, se conserva la respuesta original para que verificar() gestione su 401.
   if (necesitaToken && respuesta.status === 401 && reintentar && getToken()) {
     try {
       await refreshToken();
@@ -140,12 +142,12 @@ export async function request(
   return verificar(respuesta, necesitaToken, notificar);
 }
 
-// Un solo refresh en vuelo: varias peticiones comparten la misma renovación.
-let renovacionEnCurso = null; // los valores pueden ser null (no hay refresh en curso) o una promesa (refresh en curso).
-const callbacksAlRenovar = []; // lista de funciones que se llaman cuando se renueva el token, para actualizar el payload decodificado del JWT en AuthProvider.
+// Guarda la promesa del refresh actual para que las llamadas simultáneas compartan una sola petición.
+let renovacionEnCurso = null;
+// Funciones suscritas para enterarse del token nuevo y sincronizar el estado de autenticación.
+const callbacksAlRenovar = [];
 
-// Registra quién debe enterarse del token nuevo (AuthProvider actualiza user).
-// Devuelve una función para dar de baja el callback.
+// Suscribe una función para recibir cada token renovado; devuelve otra función para cancelar la suscripción.
 export function registrarAlRenovar(callback) {
   if (typeof callback !== "function") {
     return () => {};
@@ -160,20 +162,21 @@ export function registrarAlRenovar(callback) {
   };
 }
 
-// Renueva el token con una sola petición compartida entre todos los llamados.
+// Pide un JWT nuevo; las llamadas simultáneas comparten la promesa y no duplican el refresh.
+// Al tener éxito, guarda el token y avisa a los suscriptores para que actualicen su estado.
 export function refreshToken() {
   if (renovacionEnCurso !== null) {
     return renovacionEnCurso;
   }
 
-  // reintentar=false evita un bucle; notificar=false evita el doble cierre.
+  // No se reintenta este endpoint; el refresh tampoco emite el aviso de sesión vencida por sí mismo.
   renovacionEnCurso = request(
     "/users/refresh", // endpoint de renovación del JWT
     "POST", // método HTTP
     null, // datos (body) de la petición
     true, // necesitaToken: true porque el refresh requiere el JWT actual
     false, // reintentar: false porque no queremos reintentar el refresh
-    false, // notificar: false porque el 401 original ya avisa una vez
+    false, // notificar: false porque el llamador gestiona el fallo del refresh
   )
     .then((datos) => {
       const tokenNuevo = datos.token;
@@ -184,6 +187,7 @@ export function refreshToken() {
       return { token: tokenNuevo };
     })
     .finally(() => {
+      // Libera el turno tanto si el refresh tuvo éxito como si falló.
       renovacionEnCurso = null;
     });
 

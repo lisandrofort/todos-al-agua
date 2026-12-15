@@ -1,3 +1,4 @@
+// coordina la sesión. Recibe user y las funciones para actualizarlo o cerrar la sesión. También conecta useInactividad, que detecta inactividad y controla el aviso previo al cierre, y obtiene renovarToken de useRenovacionToken
 import { useCallback, useEffect, useRef } from "react";
 import {
   guardarMotivoSesion,

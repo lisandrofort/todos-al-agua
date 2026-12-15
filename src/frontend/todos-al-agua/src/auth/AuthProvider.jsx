@@ -1,3 +1,4 @@
+// Mantiene la sesión. Guarda el token, conserva el usuario (user) en el estado de React y comparte funciones y datos de sesión con la interfaz. Para eso llama a useSesion
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AuthContext } from "./AuthContext";
 import { permisosDeRol } from "./permissions";
